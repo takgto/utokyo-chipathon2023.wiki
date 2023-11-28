@@ -31,9 +31,13 @@ cp /Users/x-nics-kuroda/Downloads/work_best_weights/yolov3-608_best_weights/yolo
 **PCのディスクトップ上のDocker DesktopのアイコンをダブルクリックしてDockerを起動する(数分かかる）**
 
 docker imagesとタイプして、次のように表示されればOK
+
 REPOSITORY            TAG       IMAGE ID       CREATED         SIZE
+
 my_vitis-ai-cpu       latest    2979897c870f   2 months ago    21GB
+
 xilinx/vitis-ai-cpu   latest    ce8bcd022376   8 months ago    18.8GB
+
 ```bash
 cd ~/Vitis-AI
 docker load -i vitis-ai-cpu.tar
