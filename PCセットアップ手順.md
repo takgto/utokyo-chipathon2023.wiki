@@ -28,8 +28,9 @@ cp /mnt/c/Users/x-nics-kuroda/Downloads/work/yolov3-608_best_weights/yolov3-608_
 cp /Users/x-nics-kuroda/Downloads/work_best_weights/yolov3-608_best_weights/yolov3-608_best.weights　/home/x-nics-kuroda/Vitis-AI/yolov3-dlab/work/backup
 ```
 ## 5. Docker起動
+**PCのディスクトップ上のDocker DesktopのアイコンをダブルクリックしてDockerを起動する**
 ```bash
-cd 
+cd ~/Vitis-AI
 docker load -i vitis-ai-cpu.tar
 cd my_vitisai
 ./docker_run.sh xilinx/vitis-ai-cpu:latest
