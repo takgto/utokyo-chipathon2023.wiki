@@ -37,26 +37,11 @@ my_vitis-ai-cpu       latest    2979897c870f   2 months ago    21GB
 xilinx/vitis-ai-cpu   latest    ce8bcd022376   8 months ago    18.8GB  
 ```bash
 cd ~/Vitis-AI
-docker load -i vitis-ai-cpu.tar
-cd my_vitisai
-./docker_run.sh xilinx/vitis-ai-cpu:latest
+./docker_run.sh my_vitis-ai-cpu:latest
 ```
 ## 6. Conda環境立ち上げ
 ```bash
 conda activate vitis-ai-tensorflow2
-pip install dm-tree~=0.1.1
-pip install tensorflow==2.8.0
-cd /workspace/src/Vitis-AI-Quantizer/vai_q_tensorflow2.x/pkgs
-pip install --force-reinstall *.whl
-pip install keras_applications 
-```
-### pkgsディレクトリがないと言われた場合
-以下をDocker内で実行すればok
-```bash
-cd ~/Vitis-AI/src/Vitis-AI-Quantizer/vai_q_tensorflow2.x
-export SRC_DIR=$(pwd)
-cd /workspace/src/Vitis-AI-Quantizer/vai_q_tensorflow2.x 
-sh vai_q_tensorflow2_cpu_feedstock/build.sh 
 ```
 ## 7.darknet2keras
 ```bash
