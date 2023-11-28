@@ -58,5 +58,7 @@ python my_quantizer.py -i
 
 ## 9. compile model for fpga
 ```bash
-cd /workspace/yolov3-dlab/scripts_tf2/compile_yolov3.sh
+cd /workspace/yolov3-dlab/scripts_tf2
+./compile_yolov3.sh
+# /workspace/yolov3-dlab/yolov3_quantized2に、dpu_yolov3-608.xmodel、meta.json、md5sum.txtが新たに作られます。これら３つのファイルは後にKV260に転送します。
 ```
