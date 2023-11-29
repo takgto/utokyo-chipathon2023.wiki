@@ -79,8 +79,9 @@ cd ~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3
 cp ~/data/COCO_mydata/val2017/000000020904.jpg .
 ./test_jpeg_yolov3 dpu_yolov3-608 000000020904.jpg
 ```
-
 この画像を見たい場合はVSCode、もしくはMobaXterm（ssh接続）で開くことで見えます。
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/c02fb4bc-f964-46a4-bb29-203b22e29adc)
+
 
 ## 5. 動画推論
 ここではVART(Vitis-AI Runtime Library)を使ったコードをコンパイルします（4.のコードはXilinxの提供するAPIを使うためソースコードレベルの変更が容易ではありません）。
