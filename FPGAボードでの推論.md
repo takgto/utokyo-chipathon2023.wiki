@@ -9,7 +9,7 @@ source ./init260.sh
 # dpuの最適化をする
 ./dpu_sw_optimize/zynqmp/zynqmp_dpu_optimize.sh
 ```
-## 3. 推論準備
+## 3. FPGAで推論するための準備
 ```bash
 cd /usr/share/vitis_ai_library/models
 mkdir dpu_yolov3-608
