@@ -80,7 +80,7 @@ cp ~/data/COCO_mydata/val2017/000000020904.jpg .
 ./test_jpeg_yolov3 dpu_yolov3-608 000000020904.jpg
 ```
 
-この画像を見たい場合はVSCode、もしくはssh接続したMobaXtermで開くことで見えます。
+この画像を見たい場合はVSCode、もしくはMobaXterm（ssh接続）で開くことで見えます。
 
 ## 5. 動画推論
 ここではVART(Vitis-AI Runtime Library)を使ったコードをコンパイルします（4.のコードはXilinxの提供するAPIを使うためソースコードレベルの変更が容易ではありません）。
@@ -94,7 +94,7 @@ make.shの結果、yolov3(１つ上のカレントディレクトリの名前）
 ```bash
 ./yolov3 dpu_yolov3-608.xmodel ./video/adas.webm
 ```
-もしVSCodeで動画が見えない場合はMobaXtermで実行してください。
+もしVSCodeで動画が見えない場合はMobaXterm（ssh接続）で実行してください。
 
 ## 6. 精度検証
 以下でmAPを計算します。
