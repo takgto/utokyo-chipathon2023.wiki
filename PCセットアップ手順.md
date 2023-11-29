@@ -47,8 +47,8 @@ conda activate vitis-ai-tensorflow2
 ```bash
 cd /workspace/yolov3-dlab/scripts_tf2
 ./convert_yolov3.sh
-# /workspace/yolov3-dlab/keras_modelにdpu_yolov3-608.h5というファイルが生成されるはずです。もし無い場合はTAにお声がけください。
 ```
+/workspace/yolov3-dlab/keras_modelに`dpu_yolov3-608.h5`というファイルが生成されるはずです。もし無い場合はTAにお声がけください。
 ## 8. quantize keras model
 ```bash
 cd /workspace/yolov3-dlab/scripts_tf2
