@@ -60,4 +60,4 @@ python my_quantizer.py -i
 cd /workspace/yolov3-dlab/scripts_tf2
 ./compile_yolov3.sh
 ```
-/workspace/yolov3-dlab/yolov3_quantized2に、`dpu_yolov3-608.xmodel、meta.json、md5sum.txt`が新たに作られます。これら３つのファイルは後にKV260に転送します。
+/workspace/yolov3-dlab/yolov3_quantized2に、`dpu_yolov3-608.xmodel、meta.json、md5sum.txt`の３つのファイルが生成されます。これら３つのファイルは後にFPGAボードに転送します。
