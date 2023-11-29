@@ -21,9 +21,9 @@ PC(WSL)上で、
 cd /workspace/yolov3-dlab/yolov3_quantized2
 scp dpu_yolov3-608.xmodel root@192.168.1.100:/usr/share/vitis_ai_library/models/dpu_yolov3-608
 ```
-passwordを聞かれるので`root`と入力する。
+パスワードを聞かれるので入力してください。
 
-FPGA上で、prototxtをコピーします
+次に、FPGA上で、prototxtをコピーします
 ```bash
 cd ./dpu_yolov3-608
 cp ../yolov3_coco_416_tf2/yolov3_coco_416_tf2.prototxt dpu_yolov3-608.prototxt
@@ -47,7 +47,7 @@ Host kv260
 
 VSCodeの下側からシェルを出し、`code /usr/share/vitis_ai_library/models/dpu_yolov3-608`と入力し、新しいフォルダでVSCodeを開きます。
 
-あとは`dpu_yolov3-608.txt`の`num_classes: 80`を`num_classes: 3`に変更してください。
+あとは`dpu_yolov3-608.prototxt`の`num_classes: 80`を`num_classes: 3`に変更してください。
 
 ###注意
 ディレクトリ名とファイル名(拡張子なし)は一致させてください。
