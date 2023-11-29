@@ -1,4 +1,3 @@
-# FPGAで実行する
 ## 1. MobaXtermでSerial接続
 MobaXtermを立ち上げSessionからSerialで接続する。
 
