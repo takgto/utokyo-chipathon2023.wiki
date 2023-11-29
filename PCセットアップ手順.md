@@ -25,8 +25,9 @@ cp /mnt/c/Users/x-nics-kuroda/Downloads/work/yolov3-608_best_weights/yolov3-608_
 ```
 **学習が終わらなかった場合には、Windowsの/Users/x-nics-kuroda/Downloads/work_best_weightsにあらかじめ用意されたyolov3-608_best.weghtsをコピーする**
 ```bash
-cp /mnt/c/Users/x-nics-kuroda/Downloads/work_best_weights/yolov3-608_best.weights /home/guest/Vitis-AI/yolov3-dlab/work/backup
+cp /mnt/c/Users/x-nics-kuroda/Downloads/work_best_weights/yolov3-608_best.weights /home/x-nics-kuroda/Vitis-AI/yolov3-dlab/work/backup
 ```
+ユーザー名の`x-nics-kuroda`は`guest`の場合もあるので確認してから実行してください。
 ## 5. Docker起動
 **PCのディスクトップ上のDocker DesktopのアイコンをダブルクリックしてDockerを起動する(数分かかる）**
 
