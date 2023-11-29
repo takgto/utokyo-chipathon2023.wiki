@@ -95,6 +95,7 @@ make.shの結果、yolov3(１つ上のカレントディレクトリの名前）
 ./yolov3 dpu_yolov3-608.xmodel ./video/adas.webm
 ```
 もしVSCodeで動画が見えない場合はMobaXterm（ssh接続）で実行してください。
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/01600ac4-6048-49df-b40a-587027e01052)
 
 ## 6. 精度検証
 以下でmAPを計算します。
