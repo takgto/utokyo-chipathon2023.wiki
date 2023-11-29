@@ -58,16 +58,12 @@ VSCodeの下側からシェルを出し、`code /usr/share/vitis_ai_library/mode
 
 ## 4. 画像推論
 モデルをビルドします。FPGA上で
-```bash
-cd ~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3
-./build.sh
-```
-で全ての*.cppファイルをコンパイルしますが、時間がかかります。とりあえず、`test_jpeg_yolov3.cpp`と`test_file_yolov3.cpp`をコンパイルしましょう。
+`test_jpeg_yolov3.cpp`と`test_file_yolov3.cpp`をコンパイルしましょう。
 ```bash
 ./make.sh test_jpeg_yolov3.cpp
 ./make.sh test_file_yolov3.cpp
 ```
-できる実行ファイルは拡張し無しの`test_jpeg_yolov3`と`test_file_yolov3`となります。
+できる実行ファイルは拡張子無しの`test_jpeg_yolov3`と`test_file_yolov3`となります。
 
 次に、FPGA（に接続したMobaXTermやVSCode）で
 ```bash
@@ -84,14 +80,17 @@ cp ~/data/COCO_mydata/val2017/000000020904.jpg .
 ./test_jpeg_yolov3 dpu_yolov3-608 000000020904.jpg
 ```
 
-この画像を見たい場合はVSCodeで開くことで見えます。
+この画像を見たい場合はVSCode、もしくはssh接続したMobaXtermで開くことで見えます。
 
 ## 5. 動画推論
-
+ここではVART(Vitis-AI Runtime Library)を使ったコードをコンパイルします（4.のコードはXilinxの提供するAPIを使うためソースコードレベルの変更が容易ではありません）。
 ```bash
 cd ~/Vitis-AI/examples/VART/yolov3
 ln –s /usr/share/vitis_ai_library/models/dpu_yolov3-608/dpu_yolov3-608.xmodel dpu_yolov3-608.xmodel
-./build.sh
+./make.sh yolov3_video_subject1.cpp
+```
+make.shの結果、yolov3(１つ上のカレントディレクトリの名前）が実行ファイルとしてできます。
+```bash
 ./yolov3 dpu_yolov3-608.xmodel ./video/adas.webm
 ```
 もしVSCodeで動画が見えない場合はMobaXtermで実行してください。
