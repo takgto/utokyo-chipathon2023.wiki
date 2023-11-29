@@ -106,4 +106,4 @@ cd mAP
 python3 main.py -na
 ```
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/d11f1e02-188c-427c-b7e7-82078d781888)
-## 一番左の画像をキャプチャしてアップロードすること。
+### 一番左の画像をキャプチャしてアップロードすること。
