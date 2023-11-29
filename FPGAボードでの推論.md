@@ -14,13 +14,15 @@ source ./init260.sh
 cd /usr/share/vitis_ai_library/models
 mkdir dpu_yolov3-608
 ```
-PCから今作ったディレクトリに`xmodel`, `md5sum.txt`, `meta.json` の3つを転送しましょう。順調に作業が進んでいれば`/workspace/yolov3-dlab/yolov3_quantized2`に存在しているはずです。  
+PCから今作ったディレクトリに`xmodel`, `md5sum.txt`, `meta.json` の3つを転送しましょう。順調に作業が進んでいれば`/workspace/yolov3-dlab/yolov3_quantized2`に存在しているはずです。
+
 PC(WSL)上で、
 ```bash
 cd /workspace/yolov3-dlab/yolov3_quantized2
 scp dpu_yolov3-608.xmodel root@192.168.1.100:/usr/share/vitis_ai_library/models/dpu_yolov3-608
 ```
-passwordを聞かれるので`root`と入力する。  
+passwordを聞かれるので`root`と入力する。
+
 FPGA上で、prototxtをコピーします
 ```bash
 cd ./dpu_yolov3-608
