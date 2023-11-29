@@ -58,11 +58,16 @@ VSCodeの下側からシェルを出し、`code /usr/share/vitis_ai_library/mode
 
 ## 4. 画像推論
 モデルをビルドします。FPGA上で
-```
+```bash
 cd ~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3
 ./build.sh
 ```
-を実行します。結構時間がかかるので、焦らず待ちましょう。
+で全ての*.cppファイルをコンパイルしますが、時間がかかります。とりあえず、`test_jpeg_yolov3.cpp`と`test_file_yolov3.cpp`をコンパイルしましょう。
+```bash
+./make.sh test_jpeg_yolov3.cpp
+./make.sh test_file_yolov3.cpp
+```
+できる実行ファイルは拡張し無しの`test_jpeg_yolov3`と`test_file_yolov3`となります。
 
 次に、FPGA（に接続したMobaXTermやVSCode）で
 ```bash
