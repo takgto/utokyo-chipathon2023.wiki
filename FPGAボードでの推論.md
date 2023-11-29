@@ -86,7 +86,7 @@ cp ~/data/COCO_mydata/val2017/000000020904.jpg .
 
 この画像を見たい場合はVSCodeで開くことで見えます。
 
-## 5. 画像推論
+## 5. 動画推論
 
 ```bash
 cd ~/Vitis-AI/examples/VART/yolov3
