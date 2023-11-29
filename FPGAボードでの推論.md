@@ -51,6 +51,10 @@ VSCodeの下側からシェルを出し、`code /usr/share/vitis_ai_library/mode
 
 ###注意
 ディレクトリ名とファイル名(拡張子なし)は一致させてください。
+例えば、
+`/usr/share/vitis_ai_library/models/my_dpu_yolov3`としたら、その下のファイル名は、
+`my_dpu_yolov3.xmodel, my_dpu_yolov3.prototxt, md5sum.txt, meta.json`
+とする必要があります。
 
 ## 4. 画像推論
 モデルをビルドします。FPGA上で
