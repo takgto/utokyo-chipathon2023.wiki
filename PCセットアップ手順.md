@@ -53,12 +53,11 @@ cd /workspace/yolov3-dlab/scripts_tf2
 ```bash
 cd /workspace/yolov3-dlab/scripts_tf2
 python my_quantizer.py -i
-# /workspace/yolov3-dlab/yolov3_quantized2にquantized_dpu_yolov3-608.h5というファイルが生成されるはずです。もし無い場合はTAにお声がけください。
 ```
-
+# /workspace/yolov3-dlab/yolov3_quantized2にquantized_dpu_yolov3-608.h5というファイルが生成されるはずです。もし無い場合はTAにお声がけください。
 ## 9. compile model for fpga
 ```bash
 cd /workspace/yolov3-dlab/scripts_tf2
 ./compile_yolov3.sh
-# /workspace/yolov3-dlab/yolov3_quantized2に、dpu_yolov3-608.xmodel、meta.json、md5sum.txtが新たに作られます。これら３つのファイルは後にKV260に転送します。
 ```
+# /workspace/yolov3-dlab/yolov3_quantized2に、dpu_yolov3-608.xmodel、meta.json、md5sum.txtが新たに作られます。これら３つのファイルは後にKV260に転送します。
