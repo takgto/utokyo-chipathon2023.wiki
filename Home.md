@@ -2,7 +2,7 @@
 
 - [FPGAとは]
 - [FPGA初期化手順]
-- [PC初期化手順](
+- [PCセットアップ手順](https://github.com/takgto/utokyo-chipathon2023/wiki/FPGA%E3%83%9C%E3%83%BC%E3%83%89%E3%81%A7%E3%81%AE%E6%8E%A8%E8%AB%96)
 - [手順書]
 - [Linuxコマンド入門]
 - [Vim入門]
