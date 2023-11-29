@@ -89,7 +89,8 @@ cd ~/Vitis-AI/examples/VART/yolov3
 ln –s /usr/share/vitis_ai_library/models/dpu_yolov3-608/dpu_yolov3-608.xmodel dpu_yolov3-608.xmodel
 ./make.sh yolov3_video_subject1.cpp
 ```
-make.shの結果、yolov3(１つ上のカレントディレクトリの名前）が実行ファイルとしてできます。
+make.shの結果、yolov3(１つ上のカレントディレクトリの名前）が実行ファイルとしてできます。  
+動画推論を実行するため次のコマンドをタイプします。
 ```bash
 ./yolov3 dpu_yolov3-608.xmodel ./video/adas.webm
 ```
