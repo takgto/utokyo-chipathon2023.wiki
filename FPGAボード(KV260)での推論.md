@@ -58,6 +58,7 @@ VSCodeの下側からシェルを出し、`code /usr/share/vitis_ai_library/mode
 モデルをビルドします。FPGA上で
 `test_jpeg_yolov3.cpp`と`test_file_yolov3.cpp`をコンパイルしましょう。
 ```bash
+cd ~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3 (もしくはyolov3s）
 ./make.sh test_jpeg_yolov3.cpp
 ./make.sh test_file_yolov3.cpp
 ```
