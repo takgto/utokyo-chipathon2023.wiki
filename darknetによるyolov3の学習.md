@@ -6,7 +6,7 @@
 
 ## 2. Google Colaboratoryに接続し、ファイルからノートブックを新規作成する
 ※ 今回のNotebookは以下のgithubを参考にした。  
-　　Yolo v4, v3 and v2 for Windows and Linux
+　　Yolo v4, v3 and v2 for Windows and Linux  
 　　https://github.com/AlexeyAB/darknet
 
 ## 3. マイドライブをマウントする
