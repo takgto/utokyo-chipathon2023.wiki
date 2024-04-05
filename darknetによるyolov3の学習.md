@@ -45,3 +45,10 @@ os.getcwd()
 ## 6. 学習結果の確認
 /darknet/cahrt.png に学習結果がグラフ化されているので確認すること
 
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/26f82463-c4af-4196-99e8-f115e6301f69)
+
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/26f82463-c4af-4196-99e8-f115e6301f69)
+
+入力が416×416より大きいサイズ(32の倍数)の場合、colabではmAPの計算は別途行う必要がある。
+
+## 7. 学習結果の計算(入力が416×416より大きい時)
