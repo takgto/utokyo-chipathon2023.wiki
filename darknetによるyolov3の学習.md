@@ -52,3 +52,18 @@ os.getcwd()
 入力が416×416より大きいサイズ(32の倍数)の場合、colabではmAPの計算は別途行う必要がある。
 
 ## 7. 学習結果の計算(入力が416×416より大きい時)
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/088447c4-09ea-4738-ba7d-9fe7f6ee0033)
+
+出力の最後の方にmAPが表示される。
+ calculation mAP (mean average precision)...
+detections_count = 107068, unique_truth_count = 8698  
+class_id = 0, name = person, ap = 10.20%   	 (TP = 151, FP = 199) 
+class_id = 1, name = bicycle, ap = 2.85%   	 (TP = 0, FP = 0) 
+class_id = 2, name = car, ap = 16.41%   	 (TP = 246, FP = 179) 
+
+ for conf_thresh = 0.25, precision = 0.51, recall = 0.05, F1-score = 0.08 
+ for conf_thresh = 0.25, TP = 397, FP = 378, FN = 8301, average IoU = 32.82 % 
+
+ IoU threshold = 50 %, used Area-Under-Curve for each unique Recall 
+ **mean average precision (mAP@0.50) = 0.098192, or 9.82 %** 
+Total Detection Time: 266 Seconds
