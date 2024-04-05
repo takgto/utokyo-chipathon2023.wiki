@@ -40,5 +40,5 @@ os.getcwd()
 ```bash
 !./darknet detector train work/obj.data work/yolov3-608.cfg darknet53.conv.74 -dont_show
 ```
-** 全ての学習を行うためには３時間ほどかかる。**  
+**全ての学習を行うためには３時間ほどかかる。**  
 
