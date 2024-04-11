@@ -50,8 +50,9 @@ os.getcwd()
 入力が416×416より大きいサイズ(32の倍数)の場合、colabではmAPの計算は別途行う必要がある。
 
 ## 7. 学習結果の計算(入力が416×416より大きい時)
-![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/088447c4-09ea-4738-ba7d-9fe7f6ee0033)
-
+```bash
+!./darknet detector map work/obj.data work/yolov3-608.cfg work/backup/yolov3-608_1000.weights -dont_show -ext_output < work/val.txt
+```
 出力の最後の方にmAPが表示される。
  calculation mAP (mean average precision)...  
 detections_count = 107068, unique_truth_count = 8698  
