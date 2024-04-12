@@ -47,7 +47,7 @@ Host kv260
 ```
 追加したらさっきと同じように、左下の青色矢印からホストに接続するを押し、kv260を選びます。OSの選択が出てきたらLinuxを、パスワードを要求されたらパスワードを入れてください。
 
-VSCodeの下側からシェルを出し、`code /usr/share/vitis_ai_library/models/dpu_yolov3-608`と入力し、新しいフォルダでVSCodeを開きます。
+VSCodeの下側からターミナルを表示し、`code /usr/share/vitis_ai_library/models/dpu_yolov3-608`と入力し、新しいフォルダでVSCodeを開きます。
 
 あとは`dpu_yolov3-608.prototxt`の`num_classes: 80`を`num_classes: 3`に変更してください。
 
