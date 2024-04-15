@@ -51,12 +51,12 @@ VSCodeの下側からターミナルを表示し、`code /usr/share/vitis_ai_lib
 
 あとは`dpu_yolov3-608.prototxt`の`num_classes: 80`を`num_classes: 3`に変更してください。
 
-###注意
+**注意
 ディレクトリ名とファイル名(拡張子なし)は一致させてください。
 例えば、
 `/usr/share/vitis_ai_library/models/my_dpu_yolov3`としたら、その下のファイル名は、
 `my_dpu_yolov3.xmodel, my_dpu_yolov3.prototxt, md5sum.txt, meta.json`
-とする必要があります。
+とする必要があります。**
 
 ## 4. 画像推論
 モデルをビルドします。FPGA上で
