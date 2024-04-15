@@ -5,12 +5,12 @@
 ※ 40分ほど時間が掛かります。
 
 ## 2. Google Colaboratoryに接続し、ファイルからノートブックを新規作成する
-※ 今回のNotebookは以下のgithubを参考にした。  
+※ 今回のNotebookは以下のgithubを参考にしました。  
 　　Yolo v4, v3 and v2 for Windows and Linux  
 　　https://github.com/AlexeyAB/darknet
 
 ## 3. マイドライブをマウントする
-Notebookに以下のコードを記載し実行する。
+Notebookに以下のコードを記載し実行します。
 ```bash
 import os
 from google.colab import drive
@@ -43,17 +43,17 @@ os.getcwd()
 **全ての学習を行うためには３時間ほどかかる。**  
 
 ## 6. 学習結果の確認
-/darknet/cahrt.png に学習結果がグラフ化されているので確認すること
+/darknet/cahrt.png に学習結果がグラフ化されているので確認すること。
 
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/26f82463-c4af-4196-99e8-f115e6301f69)
 
-入力が416×416より大きいサイズ(32の倍数)の場合、colabではmAPの計算は別途行う必要がある。
+入力が416×416より大きいサイズ(32の倍数)の場合、colabではmAPの計算は別途行う必要があります。
 
 ## 7. 学習結果の計算(入力が416×416より大きい時)
 ```bash
 !./darknet detector map work/obj.data work/yolov3-608.cfg work/backup/yolov3-608_1000.weights -dont_show -ext_output < work/val.txt
 ```
-出力の最後の方にmAPが表示される。
+出力の最後の方にmAPが表示されます。
  calculation mAP (mean average precision)...  
 detections_count = 107068, unique_truth_count = 8698  
 class_id = 0, name = person, ap = 10.20%   	 (TP = 151, FP = 199)   
