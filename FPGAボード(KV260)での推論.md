@@ -51,7 +51,7 @@ VSCodeの下側からターミナルを表示し、`code /usr/share/vitis_ai_lib
 
 あとは`dpu_yolov3-608.prototxt`の`num_classes: 80`を`num_classes: 3`に変更してください。
 
-**注意
+**注意  
 ディレクトリ名とファイル名(拡張子なし)は一致させてください。
 例えば、
 `/usr/share/vitis_ai_library/models/my_dpu_yolov3`としたら、その下のファイル名は、
