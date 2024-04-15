@@ -1,5 +1,5 @@
 ## 1. MobaXtermでSerial接続
-MobaXtermを立ち上げSessionからSerialで接続する。
+MobaXtermを立ち上げSessionからSerialで接続します。
 
 COM4もしくはCOM7など、2つ見えているうちの小さいほうの番号のポートを選び、Speedは115200bps。
 ## 2. IPアドレスなどを設定する
