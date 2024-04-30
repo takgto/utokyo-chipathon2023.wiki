@@ -9,7 +9,7 @@ Googleアカウントにログインした状態で以下のサイトにアク�
 https://colab.research.google.com/notebooks/intro.ipynb
 
 『ファイル』から『ノートブックを新規作成』をクリックします。
-![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/2b52460c-4e55-4baf-9872-a3414a28f992)
+|![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/2b52460c-4e55-4baf-9872-a3414a28f992)|
 
 以下のような画面が開きます。
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/2305de1f-1d67-4cdc-a1e6-2041ac22ea4d)
