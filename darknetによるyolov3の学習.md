@@ -4,13 +4,33 @@
 各自に配布したPCのローカルドライブに保存されていますので、マイドライブへアップしましょう。
 ※ 40分ほど時間が掛かります。
 
-## 2. Google Colaboratoryに接続し、ファイルからノートブックを新規作成する
+## 2. Google Colaboratoryに接続
+Googleアカウントにログインした状態で以下のサイトにアクセスします。
+https://colab.research.google.com/notebooks/intro.ipynb
+
+『ファイル』から『ノートブックを新規作成』をクリックします。
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/2b52460c-4e55-4baf-9872-a3414a28f992)
+
+以下のような画面が開きます。
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/2305de1f-1d67-4cdc-a1e6-2041ac22ea4d)
+
+コードセルはPythonでソースコードを記述して実行する場所です。テキストセルはメモ等を記入する場所です。
+コードセルにソースコードのコメントを記入することもできます。
+左端の![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/1668af34-683b-4aa1-9ce9-14a54acda6c2)をクリックすると該当セルのコードを実行します。
+
+作成したノートブックは「My Drive」の「Colab Notebooks」から確認できます。
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/97dfa816-66f7-45bb-8047-87f9db0813ee)
+
 ※ 今回のNotebookは以下のgithubを参考にしました。  
 　　Yolo v4, v3 and v2 for Windows and Linux  
 　　https://github.com/AlexeyAB/darknet
 
-## 3. マイドライブをマウントする
-Notebookに以下のコードを記載し実行します。
+## 3. ランタイプを変更する
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/640a800c-5533-4eba-8ba9-3f15e974b0ea)  
+
+
+## 4. マイドライブをマウントする
+ノートブックのコードセルに以下のコードを記載し実行します。
 ```bash
 import os
 from google.colab import drive
@@ -25,6 +45,7 @@ os.getcwd()
 ```
 
 ## 4. コンパイルする
+ノートブックのコードセルに以下のコードを記載し実行します。
 ```bash
 !make
 ```
@@ -32,9 +53,6 @@ os.getcwd()
 ```bash
 !chmod +x ./darknet
 ```
-
-## 4. ランタイプを変更する
-![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/640a800c-5533-4eba-8ba9-3f15e974b0ea)  
 
 ## 5. 学習の実行
 ```bash
