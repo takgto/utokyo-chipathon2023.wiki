@@ -5,7 +5,7 @@
 ※ 40分ほど時間が掛かります。
 
 ## 2. Google Colaboratoryに接続
-Googleアカウントにログインした状態で以下のサイトにアクセスします。
+Googleアカウントにログインした状態で以下のサイトにアクセスします。  
 ![Google Colaboratory](https://colab.research.google.com/notebooks/intro.ipynb)
 
 『ファイル』から『ノートブックを新規作成』をクリックします。
