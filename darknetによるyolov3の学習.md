@@ -7,7 +7,7 @@
 ## 2. Google Colaboratoryに接続
 Googleアカウントにログインした状態で以下のサイトにアクセスします。  
 https://colab.research.google.com/notebooks/intro.ipynb
-（同じタブで開きます）
+（別タブで開きたい場合はCtrlを押しながらクリックしてください）
 
 『ファイル』から『ノートブックを新規作成』をクリックします。
 | ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/2b52460c-4e55-4baf-9872-a3414a28f992) |
