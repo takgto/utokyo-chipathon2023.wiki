@@ -13,7 +13,8 @@ https://colab.research.google.com/notebooks/intro.ipynb
 |---|
 
 以下のような画面が開きます。
-![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/2305de1f-1d67-4cdc-a1e6-2041ac22ea4d)
+| ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/2305de1f-1d67-4cdc-a1e6-2041ac22ea4d) |
+|---|
 
 コードセルはPythonでソースコードを記述して実行する場所です。テキストセルはメモ等を記入する場所です。
 コードセルにソースコードのコメントを記入することもできます。
