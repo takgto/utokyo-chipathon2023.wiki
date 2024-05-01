@@ -19,7 +19,7 @@ https://colab.research.google.com/notebooks/intro.ipynb
 
 コードセルはPythonでソースコードを記述して実行する場所です。テキストセルはメモ等を記入する場所です。
 コードセルにソースコードのコメントを記入することもできます。
-左端の![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/1668af34-683b-4aa1-9ce9-14a54acda6c2)をクリックすると該当セルのコードを実行します。
+![326708796-1668af34-683b-4aa1-9ce9-14a54acda6c2](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/de3544e6-8b28-42a9-9c00-468f20a516e6)をクリックすると該当セルのコードを実行します。
 
 作成したノートブックは「My Drive」の「Colab Notebooks」から確認できます。
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/97dfa816-66f7-45bb-8047-87f9db0813ee)
