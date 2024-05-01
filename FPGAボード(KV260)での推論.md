@@ -20,21 +20,26 @@ eth0の下にinet 192.168.1.100
 ```bash
 ./dpu_sw_optimize/zynqmp/zynqmp_dpu_optimize.sh
 ```
+
 ## 3. FPGAで推論するための準備
+MobaXtermで新しいSessionを開き、SSHで接続します。  
+Remote hostに192.168.1.100を入力します。Specify usernameのチェックを入れて、空欄にrootを入力します。  
+
+次のコマンドをMobaXtermのSSHコンソールに入力してディレクトリを生成します。
 ```bash
 cd /usr/share/vitis_ai_library/models
 mkdir dpu_yolov3-608
 ```
-PCから今作ったディレクトリに`xmodel`, `md5sum.txt`, `meta.json` の3つを転送しましょう。順調に作業が進んでいれば`/workspace/yolov3-dlab/yolov3_quantized2`に存在しているはずです。
+PCから今作ったディレクトリに`xmodel`, `md5sum.txt`, `meta.json` の3つを転送します。順調に作業が進んでいれば3つのファイルは`/workspace/yolov3-dlab/yolov3_quantized2`に存在しているはずです。
 
-PC(WSL)上で、
+Ubuntuコンソール(WSL)に以下のように入力します。
 ```bash
 cd /workspace/yolov3-dlab/yolov3_quantized2
 scp dpu_yolov3-608.xmodel root@192.168.1.100:/usr/share/vitis_ai_library/models/dpu_yolov3-608
 ```
-パスワードを聞かれるので入力してください。 **`md5sum.txt`, `meta.json` も同様に転送します。**  
+パスワードを聞かれるのでrootと入力してください。 **`md5sum.txt`, `meta.json` も同様に転送します。**  
 
-次に、FPGA上で、prototxtをコピーします
+次に、FPGA上で、dpu_yolov3-608ディレクトリにprototxtをコピーします。以下のコマンドをSSHコンソールに入力します。
 ```bash
 cd ./dpu_yolov3-608
 cp ../yolov3_coco_416_tf2/yolov3_coco_416_tf2.prototxt dpu_yolov3-608.prototxt
