@@ -1,16 +1,22 @@
 ## 1. MobaXtermでSerial接続
 MobaXtermを立ち上げSessionからSerialで接続します。
 
-COM4もしくはCOM7など、2つ見えているうちの小さいほうの番号のポートを選び、Speedは115200bps。
+COM4もしくはCOM7など、2つ見えているうちの小さいほうの番号のポートを選び、Speedは115200bps。  
+
 ## 2. IPアドレスなどを設定する
+次のコマンドをMobaXtermのSerialコンソールに入力します。
 ```bash
 source ./init260.sh
 ```
-ifconfigとタイプして次のipが表示されることを確認する。
+以下のコマンドをタイプしてipが表示されることを確認する。
+```bash
+ifconfig
+```
 eth0の下にinet 192.168.1.100
 もし含まれていない場合、イーサネットケーブル（水色）の接続を確認して、もう一度kv260を立ち上げる（電源の抜き差し）。その後、もう一度source ./init260.shを実行する。
 
 # dpuの最適化をする
+次のコマンドをMobaXtermのSerialコンソールに入力します。  
 ```bash
 ./dpu_sw_optimize/zynqmp/zynqmp_dpu_optimize.sh
 ```
