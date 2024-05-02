@@ -8,7 +8,7 @@ COM4もしくはCOM7など、2つ見えているうちの小さいほうの番�
 ```bash
 source ./init260.sh
 ```
-'init260.shの中身は以下のようになっています。  
+'init260.sh'の中身は以下のようになっています。  
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/db736a38-9f52-4259-9bb8-76bdc307e75a)  
 １行目でIPを指定しています。  
 ２行目以下でaliasを設定しています。  
@@ -17,6 +17,7 @@ $ yolov3s ＝ cd /home/root/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3
 　　yolov3sのコマンド入力でFPGAで推論するためのテストコードがあるディレクトリに移動します。  
 $ model ＝ cd /usr/share/vitis_ai_library/models  
 　　modelのコマンド入力で量子化したモデル（*.xmodel）が入っているディレクトリに移動します。  
+
 Serialコンソールでこれらのコマンドが使えるようになります。以下で、SSHに接続しますが、SSHコンソールでもこれらのコマンドを使いたい場合は、SSHコンソールでもrootフォルダ（init260.shがあるディレクトリ）で再度'source ./init260.sh'を入力します。  
 または、'aliases'（rootディレクトリにあります）にもinit250.shの２行目以下が記載されているので、SSHコンソールで以下のコマンドを用いても同様のコマンドが使えるようになります。
 ```bash
