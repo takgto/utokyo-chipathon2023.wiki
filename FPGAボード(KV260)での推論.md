@@ -82,9 +82,12 @@ Host kv260
   HostName 192.168.1.100
   User root
 ```
-追加したらさっきと同じように、左下の青色矢印からホストに接続するを押し、kv260を選びます。OSの選択が出てきたらLinuxを、パスワードを要求されたらパスワードを入れてください。
+保存したらさっきと同じように、左下の青色矢印からホストに接続するを押し、kv260を選びます。OSの選択が出てきたらLinuxを、パスワードを要求されたらパスワード（root）を入力してください。
 
-VSCodeの右下側からターミナルを表示し、`code /usr/share/vitis_ai_library/models/dpu_yolov3-608`と入力し、新しいフォルダをVSCodeで開きます。
+VSCodeの右下側にターミナルを表示し、以下のコマンドを入力します。新しいフォルダをVSCodeで開きます。
+```bash
+code /usr/share/vitis_ai_library/models/dpu_yolov3-608`
+```
 
 `dpu_yolov3-608.prototxt`の`num_classes: 80`を`num_classes: 3`に変更してください。
 
