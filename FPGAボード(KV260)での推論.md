@@ -54,8 +54,8 @@ OKをクリックしてSSHでFPGAに接続すると、パスワードを聞か�
 cd /usr/share/vitis_ai_library/models
 mkdir dpu_yolov3-608
 ```
-PCから今作ったディレクトリに`xmodel`, `md5sum.txt`, `meta.json` の3つを転送します。順調に作業が進んでいれば3つのファイルは`/workspace/yolov3-dlab/yolov3_quantized2`に存在しているはずです。
 
+PCから今作ったディレクトリに`xmodel`, `md5sum.txt`, `meta.json` の3つを転送します。順調に作業が進んでいれば3つのファイルは`/workspace/yolov3-dlab/yolov3_quantized2`に存在しているはずです。
 Ubuntuコンソール(WSL)に以下のように入力します。
 ```bash
 cd /workspace/yolov3-dlab/yolov3_quantized2
@@ -63,19 +63,19 @@ scp dpu_yolov3-608.xmodel root@192.168.1.100:/usr/share/vitis_ai_library/models/
 ```
 パスワードを聞かれるのでrootと入力してください。 **`md5sum.txt`, `meta.json` も同様に転送します。**  
 
-次に、FPGA上で、dpu_yolov3-608ディレクトリにprototxtをコピーします。以下のコマンドをSSHコンソールに入力します。
+次に、FPGA上で、dpu_yolov3-608ディレクトリにprototxtをコピーします。  
+以下のコマンドをSSHコンソールに入力します。  
 ```bash
 cd ./dpu_yolov3-608
 cp ../yolov3_coco_416_tf2/yolov3_coco_416_tf2.prototxt dpu_yolov3-608.prototxt
 ```
 
 ここで、ファイルを編集するためにVSCodeでSSHをし、FPGAに接続しましょう。私はVim使いになるんだ！という人は以下の面倒な手順は踏まなくても大丈夫です。
-
 VSCodeの左下の青い矢印をクリックして、以下のような画面を出します。
 
 ![image](https://github.com/yutyan0119/utokyo-chipathon2023/assets/78634880/acd1aaa8-7504-4b53-bfc2-11a7925e308b)
 
-ホストに接続する、を押し、1番下のSSHホストを構成する...を押します。SSH構成ファイルは1番上のものでいいです。設定ファイルに以下のように追加します。
+ホストに接続する、を押し、1番下のSSHホストを構成する...を押します。  SSH構成ファイルがいくつか出てくるので、1番上のものを選択します。SSH構成ファイルに以下のように追加します。
 
 ```bash
 Host kv260
