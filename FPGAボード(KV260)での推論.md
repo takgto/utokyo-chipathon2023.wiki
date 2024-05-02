@@ -88,8 +88,8 @@ VSCodeの右下側にターミナルを表示し、以下のコマンドを入�
 ```bash
 code /usr/share/vitis_ai_library/models/dpu_yolov3-608`
 ```
-新しいフォルダをVSCodeで開きます。  
-`dpu_yolov3-608.prototxt`の`num_classes: 80`を`num_classes: 3`に変更してください。
+新しいウィンドウでdpu_yolov3-608フォルダが開きます。  
+`dpu_yolov3-608.prototxt`を`num_classes: 80`を開き、`num_classes: 80`を`num_classes: 3`に変更してください。
 
 **注意  
 ディレクトリ名とファイル名(拡張子なし)は一致させてください。
@@ -99,8 +99,8 @@ code /usr/share/vitis_ai_library/models/dpu_yolov3-608`
 とする必要があります。**
 
 ## 4. 画像推論
-モデルをビルドします。FPGA上で
-`test_jpeg_yolov3.cpp`と`test_file_yolov3.cpp`をコンパイルしましょう。
+モデルをビルドします。FPGA上で`test_jpeg_yolov3.cpp`と`test_file_yolov3.cpp`をコンパイルしましょう。
+SSHコンソールに以下のコマンドを入力します。
 ```bash
 cd ~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3 (もしくはyolov3s）
 ./make.sh test_jpeg_yolov3.cpp
