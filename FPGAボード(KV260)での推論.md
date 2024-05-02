@@ -47,6 +47,7 @@ IPアドレス：`192.168.1.10`
 
 IPアドレスを設定できたら、MobaXtermで新しいSessionを開き、SSHで接続します。  
 Remote hostに`192.168.1.100`を入力します。Specify usernameのチェックを入れて、空欄に`root`を入力します。  
+OKをクリックしてSSHでFPGAに接続すると、パスワードを聞かれるのでrootと入力してください。
 
 次のコマンドをMobaXtermのSSHコンソールに入力してディレクトリを生成します。
 ```bash
