@@ -8,18 +8,18 @@ COM4もしくはCOM7など、2つ見えているうちの小さいほうの番�
 ```bash
 source ./init260.sh
 ```
-'init260.sh'の中身は以下のようになっています。  
+init260.shの中身は以下のようになっています。  
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/db736a38-9f52-4259-9bb8-76bdc307e75a)  
 １行目でIPを指定しています。  
 ２行目以下でaliasを設定しています。  
 例：  
 $ yolov3s ＝ cd /home/root/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3  
-　　yolov3sのコマンド入力でFPGAで推論するためのテストコードがあるディレクトリに移動します。  
+　　`yolov3s`のコマンド入力でFPGAで推論するためのテストコードがあるディレクトリに移動します。  
 $ model ＝ cd /usr/share/vitis_ai_library/models  
-　　modelのコマンド入力で量子化したモデル（*.xmodel）が入っているディレクトリに移動します。  
+　　`model`のコマンド入力で量子化したモデル（*.xmodel）が入っているディレクトリに移動します。  
 
-Serialコンソールでこれらのコマンドが使えるようになります。以下で、SSHに接続しますが、SSHコンソールでもこれらのコマンドを使いたい場合は、SSHコンソールでもrootフォルダ（init260.shがあるディレクトリ）で再度'source ./init260.sh'を入力します。  
-または、'aliases'（rootディレクトリにあります）にもinit250.shの２行目以下が記載されているので、SSHコンソールで以下のコマンドを用いても同様のコマンドが使えるようになります。
+Serialコンソールでこれらのコマンドが使えるようになります。以下で、SSHに接続しますが、SSHコンソールでもこれらのコマンドを使いたい場合は、SSHコンソールでもrootフォルダ（init260.shがあるディレクトリ）で再度`source ./init260.sh`を入力します。  
+または、`aliases`（rootディレクトリにあります）にもinit250.shの２行目以下が記載されているので、SSHコンソールで以下のコマンドを用いても同様のコマンドが使えるようになります。
 ```bash
 source ./aliases
 ```
@@ -28,7 +28,7 @@ Serialコンソールで以下のコマンドをタイプしてipが表示され
 ```bash
 ifconfig
 ```
-eth0の下にinet 192.168.1.100
+`eth0`の下に`inet 192.168.1.100`
 もし含まれていない場合、イーサネットケーブル（水色）の接続を確認して、もう一度kv260を立ち上げる（電源の抜き差し）。その後、もう一度source ./init260.shを実行する。
 
 # dpuの最適化をする
@@ -40,13 +40,13 @@ eth0の下にinet 192.168.1.100
 ## 3. FPGAで推論するための準備
 まず、PCのIPアドレスを設定します。  
 スタートメニューの「設定」から「ネットワークとインターネット」、「イーサネット」と進み、「IP割り当て」、「IPv4アドレス」、「IPv4マスク」、「IPv4ゲートウェイ」の右の「編集」からIPアドレスを手動で設定します。
-IPアドレス：'192.168.1.10'  
-サブネットマスク」'255.255.255.0'  
+IPアドレス：`192.168.1.10`  
+サブネットマスク」`255.255.255.0`  
 「保存」をクリックすると以下のように設定されます。
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/4c5e589f-813b-4ca4-9ce1-b765ade069db)  
 
 IPアドレスを設定できたら、MobaXtermで新しいSessionを開き、SSHで接続します。  
-Remote hostに192.168.1.100を入力します。Specify usernameのチェックを入れて、空欄にrootを入力します。  
+Remote hostに`192.168.1.100`を入力します。Specify usernameのチェックを入れて、空欄に`root`を入力します。  
 
 次のコマンドをMobaXtermのSSHコンソールに入力してディレクトリを生成します。
 ```bash
