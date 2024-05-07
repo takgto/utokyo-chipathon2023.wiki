@@ -169,3 +169,39 @@ python3 main.py -na
 
 ## 7. USBカメラ接続
 ここまでは保存されているビデオ画像を解析してきましたが、USBカメラを接続すると、カメラ映像をリアルタイムで解析できます。
+まず、基板のUSBポートにUSBカメラを接続します。
+
+VSCodeでFPGAに接続し。~/Vitis-AI/examples/VART/yolov3フォルダを開きます。使用するソースコードに以下のコードを追加します。（基にするソースコードをコピーして編集すると安心です）
+まず、カメラの映像を取得する関数を追加します。
+```bash
+void capFrame(concurrent_queue<imagePair>& out) {
+    VideoCapture cap(0);//デバイスのオープン
+    cap.set(cv::CAP_PROP_FRAME_WIDTH, 640);
+    cap.set(cv::CAP_PROP_FRAME_HEIGHT, 480);
+
+    start_time = chrono::system_clock::now();
+
+    Mat frame; //取得したフレーム
+    while (cap.read(frame))//無限ループ
+    {
+        auto pair = make_pair(idxInputImage++, frame);
+        end_time =  chrono::system_clock::now();
+        //cout << "\nread img time= " << 
+        //	    std::chrono::duration_cast<std::chrono::milliseconds>(end_time - start_readtime).count() 
+        //	    << " [mS]" << endl; 
+        out.push(pair);
+        //cout << "index=" << idxInputImage << "\n" << flush;
+        //cout << "q size=" << queueInput.size() << "\n" << flush;
+    }
+    destroyAllWindows();
+    exit(0);
+}
+```
+次に、映像を取得している行を修正します。
+```bash
+        thread(readFrame, argv[2], ref(fr)), 
+```
+この行を以下のように修正します。
+```bash
+        thread(capFrame, ref(fr)), 
+```
