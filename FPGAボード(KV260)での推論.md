@@ -128,7 +128,14 @@ cd ~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3
 cp ~/data/COCO_mydata/val2017/000000020904.jpg .
 ./test_jpeg_yolov3 dpu_yolov3-608 000000020904.jpg
 ```
-この画像を見たい場合はVSCode、もしくはMobaXterm（ssh接続）で開くことで見えます。
+~/data/COCO_mydata/val2017フォルダのjpgファイル（上記の例では000000020904.jpg）をコピーして、testu_jpeg_yolov3を実行しています。
+すると、yolov3フォルダに0_000000020904_result.jpgが作られます。`ls`コマンドで確認できます。
+VSCodeで、yolov3フォルダを開き、画像を開きます。
+VSCodeのターミナルに以下のコマンドを入力すると、~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3フォルダが開きます。
+```bash
+code ~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3
+```
+左のエクスプローラーから0_000000020904_result.jpgをクリックすると、推論結果の画像が表示されます。
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/c02fb4bc-f964-46a4-bb29-203b22e29adc)
 
 
