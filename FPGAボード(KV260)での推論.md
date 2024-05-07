@@ -68,8 +68,7 @@ scp md5sum.txt root@192.168.1.100:/usr/share/vitis_ai_library/models/dpu_yolov3-
 ```bash
 scp meta.json root@192.168.1.100:/usr/share/vitis_ai_library/models/dpu_yolov3-608
 ```  
-
-
+  
 次に、FPGA上で、dpu_yolov3-608ディレクトリにprototxtをコピーします。  
 以下のコマンドをSSHコンソールに入力します。  
 ```bash
