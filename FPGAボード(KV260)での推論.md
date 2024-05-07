@@ -128,7 +128,7 @@ cd ~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3
 cp ~/data/COCO_mydata/val2017/000000020904.jpg .
 ./test_jpeg_yolov3 dpu_yolov3-608 000000020904.jpg
 ```
-~/data/COCO_mydata/val2017フォルダのjpgファイル（上記の例では000000020904.jpg）をコピーして、testu_jpeg_yolov3を実行しています。
+`~/data/COCO_mydata/val2017`フォルダのjpgファイル（上記の例では000000020904.jpg）をコピーして、`testu_jpeg_yolov3`を実行しています。
 すると、yolov3フォルダに0_000000020904_result.jpgが作られます。`ls`コマンドで確認できます。
 VSCodeで、yolov3フォルダを開き、画像を開きます。
 VSCodeのターミナルに以下のコマンドを入力すると、~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3フォルダが開きます。
