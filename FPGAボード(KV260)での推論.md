@@ -171,7 +171,7 @@ python3 main.py -na
 ここまでは保存されているビデオ画像を解析してきましたが、USBカメラを接続すると、カメラ映像をリアルタイムで解析できます。
 まず、基板のUSBポートにUSBカメラを接続します。
 
-VSCodeでFPGAに接続し。~/Vitis-AI/examples/VART/yolov3フォルダを開きます。使用するソースコードに以下のコードを追加します。（基にするソースコードをコピーして編集すると安心です）
+VSCodeでFPGAに接続し。~/Vitis-AI/examples/VART/yolov3フォルダを開きます。使用するソースコードに以下のコードを追加します。基にするソースコードをコピーし、例えばyolov3_video_study_608_camera.cpp等に変更してからコード編集すると安心です。
 まず、カメラの映像を取得する関数を追加します。
 ```bash
 void capFrame(concurrent_queue<imagePair>& out) {
@@ -204,4 +204,32 @@ void capFrame(concurrent_queue<imagePair>& out) {
 この行を以下のように修正します。
 ```bash
         thread(capFrame, ref(fr)), 
+```
+最後に、映像入力を削除します。
+main関数の入力を変更します。
+```bash
+int main(const int argc, const char** argv) {
+```
+上記の行を以下のように修正します。
+```bash
+int main(const int argc, const char** argv) {
+```
+以下の行を削除します。
+```bash
+    // Check args
+    if (argc != 3) {
+        cout << "Usage of yolov3: ./resnet50 [model_file] [jpg image]" << endl;
+        // #of images = batch size 
+        return -1;
+    }
+```
+
+コンパイルします。SSHコンソールにコマンドを入力します。ファイル名は作成したファイル名にします。
+```bash
+cd ~/Vitis-AI/examples/VART/yolov3
+./make.sh yolov3_video_study_camera.cpp
+```
+実行します。
+```bash
+./yolov3 dpu_yolov3-608.xmodel
 ```
