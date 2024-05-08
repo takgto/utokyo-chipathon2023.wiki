@@ -18,7 +18,7 @@ $ yolov3s ＝ cd /home/root/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3
 $ model ＝ cd /usr/share/vitis_ai_library/models  
 　　`model`のコマンド入力で量子化したモデル（*.xmodel）が入っているディレクトリに移動します。  
 
-Serialコンソールでこれらのコマンドが使えるようになります。以下で、SSHに接続しますが、SSHコンソールでもこれらのコマンドを使いたい場合は、SSHコンソールでもrootフォルダ（init260.shがあるディレクトリ）で再度`source ./init260.sh`を入力します。  
+Serialコンソールでこれらのコマンドが使えるようになります。この後SSHでもFPGAに接続しますが、SSHコンソールでこれらのコマンドを使いたい場合は、再度SSHコンソールのrootディレクトリ（init260.shがあるディレクトリ）で再度`source ./init260.sh`を入力します。  
 または、`aliases`（rootディレクトリにあります）にもinit250.shの２行目以下が記載されているので、SSHコンソールで以下のコマンドを用いても同様のコマンドが使えるようになります。
 ```bash
 source ./aliases
@@ -46,7 +46,7 @@ IPアドレス：`192.168.1.10`
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/4c5e589f-813b-4ca4-9ce1-b765ade069db)  
 
 IPアドレスを設定できたら、MobaXtermで新しいSessionを開き、SSHで接続します。  
-Remote hostに`192.168.1.100`を入力します。Specify usernameのチェックを入れて、空欄に`root`を入力します。  
+Remote hostに`192.168.1.100`を入力します。Specify usernameのチェックを入れて、空欄に`root`と入力します。  
 OKをクリックしてSSHでFPGAに接続すると、パスワードを聞かれるのでrootと入力してください。
 
 次のコマンドをMobaXtermのSSHコンソールに入力してディレクトリを生成します。
@@ -108,30 +108,31 @@ code /usr/share/vitis_ai_library/models/dpu_yolov3-608`
 モデルをビルドします。FPGA上で`test_jpeg_yolov3.cpp`と`test_file_yolov3.cpp`をコンパイルしましょう。
 SSHコンソールに以下のコマンドを入力します。
 ```bash
-cd ~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3 (もしくはyolov3s）
+cd ~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3
+（もしくはyolov3s）
 ./make.sh test_jpeg_yolov3.cpp
 ./make.sh test_file_yolov3.cpp
 ```
 できる実行ファイルは拡張子無しの`test_jpeg_yolov3`と`test_file_yolov3`となります。
 
-次に、FPGA（に接続したMobaXTermやVSCode）で
+FPGAに接続したMobaXTermのSSHコンソールまたはVSCodeのターミナルに以下のコマンドを入力します。
 ```bash
 xmutil listapps
 xmutil unloadapp
 xmutil loadapp kv260-benchmark-b4096
 ```
-を実行して、ロードしてください。
+上記を実行して、ロードしてください。
 
-以下で、画像に対して推論を行います。
+画像に対して推論を行います。FPGAに接続したMobaXTermのSSHコンソールまたはVSCodeのターミナルに以下のコマンドを入力します。  
 ```bash
 cd ~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3
 cp ~/data/COCO_mydata/val2017/000000020904.jpg .
 ./test_jpeg_yolov3 dpu_yolov3-608 000000020904.jpg
 ```
-`~/data/COCO_mydata/val2017`フォルダのjpgファイル（上記の例では000000020904.jpg）をコピーして、`testu_jpeg_yolov3`を実行しています。
-すると、yolov3フォルダに0_000000020904_result.jpgが作られます。`ls`コマンドで確認できます。
-VSCodeで、yolov3フォルダを開き、画像を開きます。
-VSCodeのターミナルに以下のコマンドを入力すると、`~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3`フォルダが開きます。
+`~/data/COCO_mydata/val2017`ディレクトリのjpgファイル（上記の例では000000020904.jpg）をコピーして、`testu_jpeg_yolov3`を実行しています。
+すると、yolov3ディレクトリに0_000000020904_result.jpgが作られます。`ls`コマンドで確認できます。
+VSCodeで、yolov3ディレクトリを開き、画像を開きます。
+VSCodeのターミナルに以下のコマンドを入力すると、`~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3`ディレクトリが開きます。
 ```bash
 code ~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3
 ```
@@ -141,13 +142,14 @@ code ~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3
 
 ## 5. 動画推論
 ここではVART(Vitis-AI Runtime Library)を使ったコードをコンパイルします（4.のコードはXilinxの提供するAPIを使うためソースコードレベルの変更が容易ではありません）。
+FPGAに接続したMobaXTermのSSHコンソールまたはVSCodeのターミナルに以下のコマンドを入力します。
 ```bash
 cd ~/Vitis-AI/examples/VART/yolov3
 ln –s /usr/share/vitis_ai_library/models/dpu_yolov3-608/dpu_yolov3-608.xmodel dpu_yolov3-608.xmodel
 ./make.sh yolov3_video_subject1.cpp
 ```
 make.shの結果、yolov3(１つ上のカレントディレクトリの名前）が実行ファイルとしてできます。  
-動画推論を実行するため次のコマンドをタイプします。
+動画推論を実行するため、次のコマンドをFPGAに接続したMobaXTermのSSHコンソールまたはVSCodeのターミナルに入力します。
 ```bash
 ./yolov3 dpu_yolov3-608.xmodel ./video/adas.webm
 ```
@@ -172,7 +174,7 @@ python3 main.py -na
 まず、基板のUSBポートにUSBカメラを接続します。
 
 VSCodeでFPGAに接続し。~/Vitis-AI/examples/VART/yolov3フォルダを開きます。使用するソースコードに以下のコードを追加します。基にするソースコードをコピーし、例えばyolov3_video_study_608_camera.cpp等に変更してからコード編集すると安心です。
-まず、カメラの映像を取得する関数を追加します。
+はじめに、カメラの映像を取得する関数を追加します。
 ```bash
 void capFrame(concurrent_queue<imagePair>& out) {
     VideoCapture cap(0);//デバイスのオープン
@@ -197,7 +199,7 @@ void capFrame(concurrent_queue<imagePair>& out) {
     exit(0);
 }
 ```
-次に、映像を取得している行を修正します。
+次に、映像取得処理部分を修正します。readFrame関数を使用していた処理を追加したcapFrame関数に変更します。
 ```bash
         thread(readFrame, argv[2], ref(fr)), 
 ```
@@ -205,7 +207,7 @@ void capFrame(concurrent_queue<imagePair>& out) {
 ```bash
         thread(capFrame, ref(fr)), 
 ```
-最後に、映像入力を削除します。
+最後に、映像入力を削除します。この修正はしなくてもカメラ画像を取得できますが、その場合は引数に不要な映像ファイル名が必要です。
 main関数の入力を変更します。
 ```bash
 int main(const int argc, const char** argv) {
@@ -224,12 +226,15 @@ int main(const int argc, const char** argv) {
     }
 ```
 
-コンパイルします。SSHコンソールにコマンドを入力します。ファイル名は作成したファイル名にします。
+作成したソースコードをコンパイルします。  
+SSHコンソールに以下のコマンドを入力します。ファイル名は作成したファイル名を指定します。
 ```bash
 cd ~/Vitis-AI/examples/VART/yolov3
-./make.sh yolov3_video_study_camera.cpp
+./make.sh yolov3_video_study_608_camera.cpp
 ```
-実行します。
+実行します。  
+SSHコンソールに以下のコマンドを入力します。
 ```bash
 ./yolov3 dpu_yolov3-608.xmodel
 ```
+項番5と同様に画像が表示されます。
