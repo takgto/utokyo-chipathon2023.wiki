@@ -16,9 +16,9 @@ init260.shの中身は以下のようになっています。
 ２行目以下でaliasを設定しています。  
 例：  
 $ yolov3s ＝ cd /home/root/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3  
-　　`yolov3s`のコマンド入力でFPGAで推論するためのテストコードがあるディレクトリに移動します。  
+　　`yolov3s`入力でFPGAで推論するためのテストコードがあるディレクトリに移動します。  
 $ model ＝ cd /usr/share/vitis_ai_library/models  
-　　`model`のコマンド入力で量子化したモデル（*.xmodel）が入っているディレクトリに移動します。  
+　　`model`入力で量子化したモデル（*.xmodel）が入っているディレクトリに移動します。  
 
 Serialコンソールでこれらのaliasが使えるようになります。この後SSHでもFPGAに接続しますが、SSHコンソールで同じaliasを使いたい場合は、再度SSHコンソールのrootディレクトリ（init260.shがあるディレクトリ）で再度`source ./init260.sh`を入力します。  
 または、`aliases`（rootディレクトリにあります）にもinit250.shの２行目以下が記載されているので、SSHコンソールで以下のコマンドを用いても同様のaliasが使えるようになります。  
@@ -53,32 +53,41 @@ IPアドレス：`192.168.1.10`
 「保存」をクリックすると以下のように設定されます。
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/4c5e589f-813b-4ca4-9ce1-b765ade069db)  
 
-IPアドレスを設定できたら、MobaXtermで新しいSessionを開き、SSHで接続します。  
+IPアドレスを設定できたら、MobaXtermで新しいSessionを開き、SSH![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)で接続します。  
 Remote hostに`192.168.1.100`を入力します。Specify usernameのチェックを入れて、空欄に`root`と入力します。  
 OKをクリックしてSSHでFPGAに接続すると、パスワードを聞かれるのでrootと入力してください。
 
-次のコマンドをMobaXtermのSSHコンソールに入力してディレクトリを生成します。
+次のコマンドをMobaXtermのSSHコンソールに入力してディレクトリを生成します。  
+
+![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
 ```bash
 cd /usr/share/vitis_ai_library/models
 mkdir dpu_yolov3-608
 ```
 
 PCから今作ったディレクトリに`xmodel`, `md5sum.txt`, `meta.json` の3つを転送します。順調に作業が進んでいれば3つのファイルは`/workspace/yolov3-dlab/yolov3_quantized2`に存在しているはずです。
-Ubuntuコンソール(WSL)に以下のように入力します。
+Ubuntuコンソール(WSL)に以下のように入力します。  
+
+![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
 ```bash
 cd /workspace/yolov3-dlab/yolov3_quantized2
 scp dpu_yolov3-608.xmodel root@192.168.1.100:/usr/share/vitis_ai_library/models/dpu_yolov3-608
 ```
-パスワードを聞かれるのでrootと入力してください。 **`md5sum.txt`, `meta.json` も同様に転送します。**  
+パスワードを聞かれるのでrootと入力してください。 **`md5sum.txt`, `meta.json` も同様に転送します。**    
+
+![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
 ```bash
 scp md5sum.txt root@192.168.1.100:/usr/share/vitis_ai_library/models/dpu_yolov3-608
 ```
+![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
 ```bash
 scp meta.json root@192.168.1.100:/usr/share/vitis_ai_library/models/dpu_yolov3-608
 ```  
   
 次に、FPGA上で、dpu_yolov3-608ディレクトリにprototxtをコピーします。  
 以下のコマンドをSSHコンソールに入力します。  
+
+![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
 ```bash
 cd ./dpu_yolov3-608
 cp ../yolov3_coco_416_tf2/yolov3_coco_416_tf2.prototxt dpu_yolov3-608.prototxt
