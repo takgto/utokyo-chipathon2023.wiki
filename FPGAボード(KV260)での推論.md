@@ -137,7 +137,9 @@ num_classes: 3
 
 ## 4. 画像推論
 モデルをビルドします。FPGA上で`test_jpeg_yolov3.cpp`と`test_file_yolov3.cpp`をコンパイルしましょう。
-SSHコンソールに以下のコマンドを入力します。
+SSHコンソールに以下のコマンドを入力します。  
+  
+![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
 ```bash
 cd ~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3
 （もしくはyolov3s）
@@ -146,7 +148,9 @@ cd ~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3
 ```
 できる実行ファイルは拡張子無しの`test_jpeg_yolov3`と`test_file_yolov3`となります。
 
-FPGAに接続したMobaXTermのSSHコンソールまたはVSCodeのターミナルに以下のコマンドを入力します。
+FPGAに接続したMobaXTermのSSHコンソールまたはVSCodeのターミナルに以下のコマンドを入力します。  
+  
+![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
 ```bash
 xmutil listapps
 xmutil unloadapp
@@ -155,6 +159,8 @@ xmutil loadapp kv260-benchmark-b4096
 上記を実行して、ロードしてください。
 
 画像に対して推論を行います。FPGAに接続したMobaXTermのSSHコンソールまたはVSCodeのターミナルに以下のコマンドを入力します。  
+  
+![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
 ```bash
 cd ~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3
 cp ~/data/COCO_mydata/val2017/000000020904.jpg .
@@ -163,7 +169,9 @@ cp ~/data/COCO_mydata/val2017/000000020904.jpg .
 `~/data/COCO_mydata/val2017`ディレクトリのjpgファイル（上記の例では000000020904.jpg）をコピーして、`testu_jpeg_yolov3`を実行しています。
 すると、yolov3ディレクトリに0_000000020904_result.jpgが作られます。`ls`コマンドで確認できます。
 VSCodeで、yolov3ディレクトリを開き、画像を開きます。
-VSCodeのターミナルに以下のコマンドを入力すると、`~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3`ディレクトリが開きます。
+VSCodeのターミナルに以下のコマンドを入力すると、`~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3`ディレクトリが開きます。  
+  
+![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
 ```bash
 code ~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3
 ```
@@ -173,14 +181,18 @@ code ~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3
 
 ## 5. 動画推論
 ここではVART(Vitis-AI Runtime Library)を使ったコードをコンパイルします（4.のコードはXilinxの提供するAPIを使うためソースコードレベルの変更が容易ではありません）。
-FPGAに接続したMobaXTermのSSHコンソールまたはVSCodeのターミナルに以下のコマンドを入力します。
+FPGAに接続したMobaXTermのSSHコンソールまたはVSCodeのターミナルに以下のコマンドを入力します。  
+  
+![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
 ```bash
 cd ~/Vitis-AI/examples/VART/yolov3
 ln –s /usr/share/vitis_ai_library/models/dpu_yolov3-608/dpu_yolov3-608.xmodel dpu_yolov3-608.xmodel
 ./make.sh yolov3_video_subject1.cpp
 ```
 make.shの結果、yolov3(１つ上のカレントディレクトリの名前）が実行ファイルとしてできます。  
-動画推論を実行するため、次のコマンドをFPGAに接続したMobaXTermのSSHコンソールまたはVSCodeのターミナルに入力します。
+動画推論を実行するため、次のコマンドをFPGAに接続したMobaXTermのSSHコンソールまたはVSCodeのターミナルに入力します。  
+  
+![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
 ```bash
 ./yolov3 dpu_yolov3-608.xmodel ./video/adas.webm
 ```
@@ -190,7 +202,9 @@ make.shの結果、yolov3(１つ上のカレントディレクトリの名前）
 動画をアクティブにしてEscボタンを押すと動画を閉じます。
 
 ## 6. 精度検証
-以下でmAPを計算します。
+以下でmAPを計算します。  
+  
+![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
 ```bash
 cd ~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3
 ./test_file_yolov3 dpu_yolov3-608 val2017.txt
@@ -205,7 +219,9 @@ python3 main.py -na
 まず、基板のUSBポートにUSBカメラを接続します。
 
 VSCodeでFPGAに接続し。~/Vitis-AI/examples/VART/yolov3フォルダを開きます。使用するソースコードに以下のコードを追加します。基にするソースコードをコピーし、例えばyolov3_video_study_608_camera.cpp等に変更してからコード編集すると安心です。
-はじめに、カメラの映像を取得する関数を追加します。
+はじめに、カメラの映像を取得する関数を追加します。  
+  
+![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)
 ```bash
 void capFrame(concurrent_queue<imagePair>& out) {
     VideoCapture cap(0);//デバイスのオープン
@@ -230,24 +246,34 @@ void capFrame(concurrent_queue<imagePair>& out) {
     exit(0);
 }
 ```
-次に、映像取得処理部分を修正します。readFrame関数を使用していた処理を追加したcapFrame関数に変更します。
+次に、映像取得処理部分を修正します。readFrame関数を使用していた処理を追加したcapFrame関数に変更します。  
+  
+![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)
 ```bash
         thread(readFrame, argv[2], ref(fr)), 
 ```
-この行を以下のように修正します。
+この行を以下のように修正します。  
+  
+![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)
 ```bash
         thread(capFrame, ref(fr)), 
 ```
 最後に、映像入力を削除します。この修正はしなくてもカメラ画像を取得できますが、その場合は引数に不要な映像ファイル名が必要です。
-main関数の入力を変更します。
+main関数の入力を変更します。  
+  
+![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)
 ```bash
 int main(const int argc, const char** argv) {
 ```
-上記の行を以下のように修正します。
+上記の行を以下のように修正します。  
+  
+![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)
 ```bash
 int main(const int argc, const char** argv) {
 ```
-以下の行を削除します。
+以下の行を削除します。  
+  
+![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)
 ```bash
     // Check args
     if (argc != 3) {
@@ -258,13 +284,17 @@ int main(const int argc, const char** argv) {
 ```
 
 作成したソースコードをコンパイルします。  
-SSHコンソールに以下のコマンドを入力します。ファイル名は作成したファイル名を指定します。
+SSHコンソールに以下のコマンドを入力します。ファイル名は作成したファイル名を指定します。  
+  
+![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
 ```bash
 cd ~/Vitis-AI/examples/VART/yolov3
 ./make.sh yolov3_video_study_608_camera.cpp
 ```
 実行します。  
-SSHコンソールに以下のコマンドを入力します。
+SSHコンソールに以下のコマンドを入力します。  
+  
+![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
 ```bash
 ./yolov3 dpu_yolov3-608.xmodel
 ```
