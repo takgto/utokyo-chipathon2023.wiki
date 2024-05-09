@@ -4,7 +4,7 @@
 COM4もしくはCOM7など、2つ見えているうちの小さいほうの番号のポートを選び、Speedは115200bps。    
 
 ## 2. IPアドレスなどを設定する
-次のコマンドをMobaXtermのSerialコンソールに入力します。
+次のコマンドをMobaXtermのSerial![serial小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/14abc4b9-0c4a-4e88-8822-065579c94fa0)コンソールに入力します。
 ```bash
 source ./init260.sh
 ```
