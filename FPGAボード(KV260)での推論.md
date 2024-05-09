@@ -98,8 +98,9 @@ VSCodeの左下の青い矢印をクリックして、以下のような画面�
 
 ![image](https://github.com/yutyan0119/utokyo-chipathon2023/assets/78634880/acd1aaa8-7504-4b53-bfc2-11a7925e308b)
 
-ホストに接続する、を押し、1番下のSSHホストを構成する...を押します。  SSH構成ファイルがいくつか出てくるので、1番上のものを選択します。SSH構成ファイルに以下のように追加します。
-
+ホストに接続する、を押し、1番下のSSHホストを構成する...を押します。  SSH構成ファイルがいくつか出てくるので、1番上のものを選択します。SSH構成ファイルに以下のように追加します。  
+  
+![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)
 ```bash
 Host kv260
   HostName 192.168.1.100
@@ -108,11 +109,24 @@ Host kv260
 保存したらさっきと同じように、左下の青色矢印からホストに接続するを押し、kv260を選びます。OSの選択が出てきたらLinuxを、パスワードを要求されたらパスワード（root）を入力してください。
 
 VSCodeの右下側にターミナルを表示し、以下のコマンドを入力します。  
+  
+![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)（ターミナル）
 ```bash
 code /usr/share/vitis_ai_library/models/dpu_yolov3-608`
 ```
 新しいウィンドウでdpu_yolov3-608フォルダが開きます。  
-`dpu_yolov3-608.prototxt`を`num_classes: 80`を開き、`num_classes: 80`を`num_classes: 3`に変更してください。
+`dpu_yolov3-608.prototxt`を開きます。  
+  
+![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)
+```bash
+num_classes: 80
+```
+を  
+![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)
+```bash
+num_classes: 3
+```
+に変更してください。
 
 **注意  
 ディレクトリ名とファイル名(拡張子なし)は一致させてください。
