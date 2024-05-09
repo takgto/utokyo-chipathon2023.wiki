@@ -1,6 +1,8 @@
 ## 1. MobaXtermでSerial接続
 タスクバーまたはスタートメニューからMobaXtermを立ち上げSessionからSerialで接続します。  
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/c46f1679-037d-4197-952a-7bdf8fae78b8)  
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fd7adb80-15e5-4adc-a6e3-d284dd27f6d2)
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/f49cff1b-727e-4ef1-9d71-755d0eb3125c)
 COM4もしくはCOM7など、2つ見えているうちの小さいほうの番号のポートを選び、Speedは115200bps。    
 
 ## 2. IPアドレスなどを設定する
@@ -54,6 +56,7 @@ IPアドレス：`192.168.1.10`
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/4c5e589f-813b-4ca4-9ce1-b765ade069db)  
 
 IPアドレスを設定できたら、MobaXtermで新しいSessionを開き、SSH![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)で接続します。  
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/c31b9fe7-4d63-45cc-82b4-e7c524ccfc75)
 Remote hostに`192.168.1.100`を入力します。Specify usernameのチェックを入れて、空欄に`root`と入力します。  
 OKをクリックしてSSHでFPGAに接続すると、パスワードを聞かれるのでrootと入力してください。
 
