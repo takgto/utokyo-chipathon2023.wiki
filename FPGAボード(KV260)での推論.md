@@ -4,7 +4,9 @@
 COM4もしくはCOM7など、2つ見えているうちの小さいほうの番号のポートを選び、Speedは115200bps。    
 
 ## 2. IPアドレスなどを設定する
-次のコマンドをMobaXtermのSerial![serial小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/14abc4b9-0c4a-4e88-8822-065579c94fa0)コンソールに入力します。
+次のコマンドをMobaXtermのSerialコンソールに入力します。  
+
+![serial小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/14abc4b9-0c4a-4e88-8822-065579c94fa0)
 ```bash
 source ./init260.sh
 ```
@@ -18,13 +20,17 @@ $ yolov3s ＝ cd /home/root/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3
 $ model ＝ cd /usr/share/vitis_ai_library/models  
 　　`model`のコマンド入力で量子化したモデル（*.xmodel）が入っているディレクトリに移動します。  
 
-Serialコンソールでこれらのコマンドが使えるようになります。この後SSHでもFPGAに接続しますが、SSHコンソールでこれらのコマンドを使いたい場合は、再度SSHコンソールのrootディレクトリ（init260.shがあるディレクトリ）で再度`source ./init260.sh`を入力します。  
-または、`aliases`（rootディレクトリにあります）にもinit250.shの２行目以下が記載されているので、SSHコンソールで以下のコマンドを用いても同様のコマンドが使えるようになります。
+Serialコンソールでこれらのaliasが使えるようになります。この後SSHでもFPGAに接続しますが、SSHコンソールで同じaliasを使いたい場合は、再度SSHコンソールのrootディレクトリ（init260.shがあるディレクトリ）で再度`source ./init260.sh`を入力します。  
+または、`aliases`（rootディレクトリにあります）にもinit250.shの２行目以下が記載されているので、SSHコンソールで以下のコマンドを用いても同様のaliasが使えるようになります。  
+  
+![serial小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/14abc4b9-0c4a-4e88-8822-065579c94fa0)
 ```bash
 source ./aliases
 ```
 
-Serialコンソールで以下のコマンドをタイプしてipが表示されることを確認する。
+Serialコンソールで以下のコマンドをタイプしてipが表示されることを確認する。  
+  
+![serial小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/14abc4b9-0c4a-4e88-8822-065579c94fa0)
 ```bash
 ifconfig
 ```
@@ -33,6 +39,8 @@ ifconfig
 
 # dpuの最適化をする
 次のコマンドをMobaXtermのSerialコンソールに入力します。  
+  
+![serial小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/14abc4b9-0c4a-4e88-8822-065579c94fa0)
 ```bash
 ./dpu_sw_optimize/zynqmp/zynqmp_dpu_optimize.sh
 ```
