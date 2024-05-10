@@ -222,7 +222,8 @@ python3 main.py -na
 まず、基板のUSBポートにUSBカメラを接続します。
 
 VSCodeでFPGAに接続し。~/Vitis-AI/examples/VART/yolov3フォルダを開きます。使用するソースコードに以下のコードを追加します。基にするソースコードをコピーし、例えばyolov3_video_study_608_camera.cpp等に変更してからコード編集すると安心です。
-はじめに、カメラの映像を取得する関数を追加します。  
+はじめに、カメラの映像を取得する関数を追加します。capFrame関数はカメラ入力からフレームを取得する関数です。カメラ映像は640×480サイズにリサイズしてフレーム取得します。 
+以下の関数を、main関数の上に記述してください。使用したい.cppファイルで`main`を検索して探してください。  
   
 ![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)
 ```bash
@@ -249,7 +250,7 @@ void capFrame(concurrent_queue<imagePair>& out) {
     exit(0);
 }
 ```
-次に、映像取得処理部分を修正します。readFrame関数を使用していた処理を追加したcapFrame関数に変更します。  
+次に、映像取得処理部分を修正します。readFrame関数（映像ファイルからフレームを取得する関数）を使用していた処理を追加したcapFrame関数に変更します。使用したい.cppファイルで`readFrame`を検索して探してください。  
   
 ![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)
 ```bash
@@ -262,18 +263,8 @@ void capFrame(concurrent_queue<imagePair>& out) {
         thread(capFrame, ref(fr)), 
 ```
 最後に、映像入力を削除します。この修正はしなくてもカメラ画像を取得できますが、その場合は引数に不要な映像ファイル名が必要です。
-main関数の入力を変更します。  
+上記のthreadの修正でargv[2]を使用する箇所は削除されているはずです。main関数で引数のチェックをしている箇所を削除すれば、引数を１つ（xmodelのファイル名のみ）にすることができます。
   
-![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)
-```bash
-int main(const int argc, const char** argv) {
-```
-上記の行を以下のように修正します。  
-  
-![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)
-```bash
-int main(const char** argv) {
-```
 以下の行を削除します。  
   
 ![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)
@@ -281,6 +272,17 @@ int main(const char** argv) {
     // Check args
     if (argc != 3) {
         cout << "Usage of yolov3: ./resnet50 [model_file] [jpg image]" << endl;
+        // #of images = batch size 
+        return -1;
+    }
+```
+
+代わりに、以下の行を追加します。  
+  
+![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)
+```bash
+    if (argc != 2) {
+        cout << "Usage of yolov3: ./resnet50 [model_file]" << endl;
         // #of images = batch size 
         return -1;
     }
