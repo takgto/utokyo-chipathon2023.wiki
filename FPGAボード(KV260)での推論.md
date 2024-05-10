@@ -4,7 +4,7 @@ MobaXtermを使って、Serial（USBケーブル）やSSH（イーサケーブ�
 ![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)このアイコンのついているコマンドはMobaXtermのSSH接続したコンソールに一行ずつ入力してください。（タブが同じアイコンです）  
 また、VSCodeというエディタでFPGA上のテキストを編集します。FPGAとの接続方法は読み進めると出てきます。（Vimを使える人はVSCode不要です）  
 ![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)このアイコンのついているコードはVSCodeで編集するという意味です。![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)（コンソール）という表示はVSCodeのコンソールに入力するという意味です。
-モデル変換で使用したUbuntu（WSL2）のコンソールを使う箇所もあります。  
+モデル変換で使用したUbuntu（WSL2）のコンソールを使う箇所もあります。Dockerを起動している場合は、Dockerを閉じるか、別のUbuntuコンソールを用いてください。  
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)このアイコンのついているコマンドはUbuntu（WSL2）のコンソールに一行ずつ入力してください。
 
 ## 1. MobaXtermでSerial接続
@@ -78,7 +78,7 @@ mkdir dpu_yolov3-608
 ```
 
 PCから今作ったディレクトリに`xmodel`, `md5sum.txt`, `meta.json` の3つを転送します。順調に作業が進んでいれば3つのファイルは`/workspace/yolov3-dlab/yolov3_quantized2`に存在しているはずです。
-Ubuntuコンソール(WSL)に以下のように入力します。  
+Ubuntuコンソール(WSL)に以下のように入力します。UbuntuコンソールでDockerを起動している場合は、Dockerを閉じるか、別のUbuntuコンソールを用いてください。  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
