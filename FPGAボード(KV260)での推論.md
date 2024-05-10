@@ -71,18 +71,18 @@ mkdir dpu_yolov3-608
 PCから今作ったディレクトリに`xmodel`, `md5sum.txt`, `meta.json` の3つを転送します。順調に作業が進んでいれば3つのファイルは`/workspace/yolov3-dlab/yolov3_quantized2`に存在しているはずです。
 Ubuntuコンソール(WSL)に以下のように入力します。  
 
-![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
+![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
 cd /workspace/yolov3-dlab/yolov3_quantized2
 scp dpu_yolov3-608.xmodel root@192.168.1.100:/usr/share/vitis_ai_library/models/dpu_yolov3-608
 ```
 パスワードを聞かれるのでrootと入力してください。 **`md5sum.txt`, `meta.json` も同様に転送します。**    
 
-![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
+![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
 scp md5sum.txt root@192.168.1.100:/usr/share/vitis_ai_library/models/dpu_yolov3-608
 ```
-![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
+![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
 scp meta.json root@192.168.1.100:/usr/share/vitis_ai_library/models/dpu_yolov3-608
 ```  
