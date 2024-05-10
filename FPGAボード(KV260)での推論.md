@@ -272,7 +272,7 @@ int main(const int argc, const char** argv) {
   
 ![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)
 ```bash
-int main(const int argc, const char** argv) {
+int main(const char** argv) {
 ```
 以下の行を削除します。  
   
