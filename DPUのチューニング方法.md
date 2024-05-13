@@ -4,3 +4,7 @@
 2. DPUチューニングの方法
 　ここで説明する方法は、VivadoとVitisの両方の開発ツールを使う。vivadoでベースの回路図を作成し、VitisでDPUを組み込み、コアの種類・個数及びRAMなどのリソースの設定を行う。
 ![画像1](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/b4fe6829-c5bc-42a1-8c9b-6b762ea3d3bd)
+
+図１にはDPUチューニングを行うための手順を示した。を示した。今回の手順は、Qiitaの記事 "[KV260向けにVitisプラットフォームを作成してDPUを動かす その1 (Vitis 2022.1 + Vitis-AI v2.5)](https://qiita.com/lp6m/items/df1b87b11f8275ee6210)"とほぼ同じである。  
+**STEP1:** Vivadoを使って基本となる回路を作成する（DPUは除く）。基本要素は、Zynq UltraScale+ MSoC、clock, reset, interrupt controllerである。Qiita記事では、クロックを100MHz, 150MHz, 200MHz, 300MHz, 400MHzと５系統のものとしてある。作成は前述のQiita記事を参考にすれば問題なくできるが、Qiita記事と同様にして作成したハードウエアプラットフォームをWSL2の/tools/Xilinx/Vivado/2022.1/platforms/kv260_platform_clk5.xsaに保存してある（200MHz, 400MHzの2系統のものはkv260_platform_clk2.xsaである）。DPUのクロック周波数はこの５系統以外のものにするにはVivado上で設定を変更する必要がある。詳しくはTAに聞いてください。  
+**STEP2:** 前述したようにPetalinuxのSDイメージは作成しない、sysrootのみsdk.shを使用して作成する（詳細は記事参照、/opt/petalinux/2022.1/sysrootsなどに作成する）。次にVitisのプラットフォーム(*.xpfm)を先に作ったVivadoのプラットフォームとsysrootを使って作成する。
