@@ -7,5 +7,13 @@
 
 図１にはDPUチューニングを行うための手順を示した。を示した。今回の手順は、Qiitaの記事 "[KV260向けにVitisプラットフォームを作成してDPUを動かす その1 (Vitis 2022.1 + Vitis-AI v2.5)](https://qiita.com/lp6m/items/df1b87b11f8275ee6210)"とほぼ同じである。  
 **STEP1:** Vivadoを使って基本となる回路を作成する（DPUは除く）。基本要素は、Zynq UltraScale+ MSoC、clock, reset, interrupt controllerである。Qiita記事では、クロックを100MHz, 150MHz, 200MHz, 300MHz, 400MHzと５系統のものとしてある。作成は前述のQiita記事を参考にすれば問題なくできるが、Qiita記事と同様にして作成したハードウエアプラットフォームをWSL2の/tools/Xilinx/Vivado/2022.1/platforms/kv260_platform_clk5.xsaに保存してある（200MHz, 400MHzの2系統のものはkv260_platform_clk2.xsaである）。DPUのクロック周波数はこの５系統以外のものにするにはVivado上で設定を変更する必要がある。詳しくはTAに聞いてください。  
-**STEP2:** Vitisのプラットフォームを作成する。ここで、図とQiita記事ではPetalinuxを作成しているが、授業で使うkv260のpetalinux（SDカード内に入っている）をそのまま使う。sysrootのみsdk.shを使用して作成する（詳細は記事参照、/opt/petalinux/2022.1/sysrootsなどに作成する）。次にVitisのプラットフォーム(*.xpfm)を先に作ったVivadoのプラットフォームとsysrootを使って作成する。sysrootは、/opt/petalinux/2022.1/sysroots/cortexa72-cortexa53-xilinx-linuxにあるが、Vitisのプラットフォームは、/tools/Xilinx/Vitis/2022.1/platforms/kv260_platform_clk5.xpfm, kv260_platform_clk2.xpfmとして用意してあるのでクロック周波数の変更や回路変更以外はこのままこのプラットフォームを使うことができる。
+**STEP2:** Vitisのプラットフォームを作成する。ここで、図とQiita記事ではPetalinuxを作成しているが、授業で使うkv260のpetalinux（SDカード内に入っている）をそのまま使う。sysrootのみsdk.shを使用して作成する（詳細は記事参照、/opt/petalinux/2022.1/sysrootsなどに作成する）。次にVitisのプラットフォーム(*.xpfm)を先に作ったVivadoのプラットフォームとsysrootを使って作成する。sysrootは、/opt/petalinux/2022.1/sysroots/cortexa72-cortexa53-xilinx-linuxにあるが、Vitisのプラットフォームは、/tools/Xilinx/Vitis/2022.1/platforms/kv260_platform_clk5.xpfm, kv260_platform_clk2.xpfmとして用意してあるのでクロック周波数の変更や回路変更以外はこのままこのプラットフォームを使うことができる。  
 **STEP3:** STEP2で作成したVitisプラットフォームを元にVitisアプリケーション（DPUを加える）を作成する。ここもQiitaの記事どおりに問題なく作成できる。DPUのカスタマイズに関わるのは次の２つのconfig fileである。ここで、Vitisアプリケーションのプロジェクト名をdpuprjとする。
+**dpu-link.cfg:** クロック周波数やDPUの個数などを定義する。<vitis project directory>　/dpuprj_system_hw_link/Hardwareの下にある。
+**dpu_conf.vh:** DPUの種類の指定（B3136, B1600, …など）とRAMの指定と有効か無効か、活性化関数の設定など。詳細は、AMD Document( https://docs.amd.com/r/ja-JP/pg338-dpu/DPU-%E3%81%AE%E8%A8%AD%E5%AE%9A )を参照のこと。
+STEP3までエラー無しで終了すると、<vitis project directory>/dpuprj_system_hw_link/Hardwareの下にdpu.xclbinができ、これがKV260で使用するファイルとなる。他にxsctとdtcコマンドで作られるオーバレイ用pl.dtboファイル（詳細は記事参照）、shell.json: {"shell_type" : "XRT_FLAT", "num_slots": "1"}が書かれたファイルの３つのファイルが必要である。これをKV260の次のディレクトリに転送する。  
+/lib/firmware/xilinx/(platformのディレクトリ名称)  
+ここで、仮にplatformのディレクトリ名称をdpu_512x2としたならば、先の２つのファイルは次のように名前を変更する必要がある。shell.jsonはそのままでよい。  
+dpu.xclbin → dpu_512x2.bit.bin  
+pl.dtbo  → dpu_512x2.dtbo  
+
