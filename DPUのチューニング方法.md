@@ -3,3 +3,4 @@
 
 2. DPUチューニングの方法
 　ここで説明する方法は、VivadoとVitisの両方の開発ツールを使う。vivadoでベースの回路図を作成し、VitisでDPUを組み込み、コアの種類・個数及びRAMなどのリソースの設定を行う。
+![画像1](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/b4fe6829-c5bc-42a1-8c9b-6b762ea3d3bd)
