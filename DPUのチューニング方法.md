@@ -23,5 +23,5 @@ STEP3までエラー無しで終了すると、<vitis project directory>/dpuprj_
 転送先（kv260)でのプラットフォーム変更手順は4.で述べる。以上が大まかな流れである。
 
 **5. Vitisアプリケーションプロジェクトの作り方**  
-
+　Qiita記事の”VitisでDPUを搭載したデザインの作成”と同じ手順で進める。ここで、DPUCZDX8G.tar.gzは$HOME/workspace/DPUCZDX8G以下に展開ずみである。
 
