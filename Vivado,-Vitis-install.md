@@ -23,4 +23,7 @@ vivado&
   
 petalinuxのインストール  
 同じインストーラーを立ち上げてpetalinuxを選択する。  
-![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/c6903e10-4328-4772-afb3-700d5811ef44)
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/c6903e10-4328-4772-afb3-700d5811ef44)  
+
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/0632535a-677e-467c-82fc-4a20326ffbaa)
+
