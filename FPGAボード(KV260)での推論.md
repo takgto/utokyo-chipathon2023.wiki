@@ -14,6 +14,8 @@ MobaXtermを使って、Serial（USBケーブル）やSSH（イーサケーブ�
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/f49cff1b-727e-4ef1-9d71-755d0eb3125c)
 COM4もしくはCOM7など、2つ見えているうちの小さいほうの番号のポートを選び、Speedは115200bps。    
 
+![serial小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/14abc4b9-0c4a-4e88-8822-065579c94fa0)アイコンのタブが開いたら、電源を接続します。
+
 ## 2. IPアドレスなどを設定する
 次のコマンドをMobaXtermのSerialコンソールに入力します。  
 
