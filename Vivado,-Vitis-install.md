@@ -3,23 +3,23 @@ Mobaxtermでstart localをクリック
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/22813874-2a0a-4dfc-afe0-5cdddb732790)
 表示されるDISPLAY環境変数を以下のように設定する。
 export DISPLAY=192.168.2.228:0.0 
-
+<br/>
 MobaXtermは次の設定変更が必要  
 MenuのSettings--> X11のtab--> X11 remote accessをfullにする。  
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e2bb3f6e-4c44-400a-a24b-a7cd22b85741)
-
+<br/>
 下記ページを参照、間違ってwindows版をダウンロードしないこと、自己解凍型インストーラーXilinx_Unified_2022.1_0420_0327_Lin64.binをダウンロードする。  
 インストールディレクトリは次のコマンドで作っておく。  
 sudo mkdir -p /tools/Xilinx  
-
+<br/>
 インストール手順は次の記事を参照する。  
 https://qiita.com/basaro_k/items/04eea702c83a927f920c  
-
+<br/>
 自動インストーラーでインストール後  
 sudo apt update  
 sudo apt install libtinfo-dev  
 sudo ln -s /lib/x86_64-linux-gnu/libtinfo.so.6 /lib/x86_64-linux-gnu/libtinfo.so.5 
-
+<br/>
 次のファイル
 $HOME/.bashrc  
 の一番下に次を追加する。  
@@ -29,17 +29,17 @@ source $HOME/petalinux/2022.1/settings.sh
 その後、  
 source .bashrc  
 を実行して、  
-
+<br/>
 vivado&  
 で立ち上がるはず。  
-  
+<br/>  
 petalinuxのインストール  
 Xilinxのダウンロードサイトからインストーラーをダウンロードする。  
 petalinux-v2022.1-04191534-installer.run  
 次のコマンドでパッケージをインストールする。
 sudo dpkg --add-architecture i386  
 sudo apt update  sudo apt install -y iproute2 gcc g++ net-tools libncurses5-dev zlib1g:i386 libssl-dev flex bison libselinux1 xterm autoconf libtool texinfo zlib1g-dev gcc-multilib build-essential screen pax gawk python3 python3-pexpect python3-pip python3-git python3-jinja2 xz-utils debianutils iputils-ping libegl1-mesa libsdl1.2-dev pylint3 cpio  
-
+<br/>
 mkdir $HOME/petalinux/2022.1  
 インストーラーをダウンロードしたディレクトリで  
 ./petalinux-v2022.1-04191534-installer.run --dir ~/petalinux/2022.1  
