@@ -4,8 +4,8 @@ MobaXtermを使って、Serial（USBケーブル）やSSH（イーサケーブ�
 ![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)このアイコンのついているコマンドはMobaXtermのSSH接続したコンソールに一行ずつ入力してください。（タブが同じアイコンです）  
 また、VSCodeというエディタでFPGA上のテキストを編集します。FPGAとの接続方法は読み進めると出てきます。（Vimを使える人はVSCode不要です）  
 ![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)このアイコンのついているコードはVSCodeで編集するという意味です。![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)（コンソール）という表示はVSCodeのコンソールに入力するという意味です。  
-モデル変換で使用したUbuntu（WSL2）のコンソールを使う箇所もあります。 
-![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)このアイコンのついているコマンドはUbuntu（WSL2）のコンソールに一行ずつ入力してください。Dockerを起動している場合は、Dockerを閉じる(`exit`コマンド)か、ターミナルの別のタブで新しいUbuntuコンソールを開いてください。ファイル編集とコンパイルを交互に行うとDockerコンソールとUbuntuコンソールを交互に使用することになるので、新しいコンソールを開く方が便利です。 
+モデル変換で使用したUbuntu（Docker）のコンソールを使う箇所もあります。 
+![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)（Docker）このアイコンのついているコマンドはUbuntu（Docker）のコンソールに一行ずつ入力してください。
 
 ## 1. MobaXtermでSerial接続
 タスクバーまたはスタートメニューからMobaXtermを立ち上げSessionからSerialで接続します。  
@@ -80,20 +80,20 @@ mkdir dpu_yolov3-608
 ```
 
 PCから今作ったディレクトリに`xmodel`, `md5sum.txt`, `meta.json` の3つを転送します。順調に作業が進んでいれば3つのファイルは`/workspace/yolov3-dlab/yolov3_quantized2`に存在しているはずです。
-Ubuntuコンソール(WSL)に以下のように入力します。UbuntuコンソールでDockerを起動している場合は、Dockerを閉じるか、別のUbuntuコンソールを用いてください。  
+Ubuntuコンソール(Docker)に以下のように入力します。  
 
-![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
+![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)（Docker）
 ```bash
 cd /workspace/yolov3-dlab/yolov3_quantized2
 scp dpu_yolov3-608.xmodel root@192.168.1.100:/usr/share/vitis_ai_library/models/dpu_yolov3-608
 ```
 パスワードを聞かれるのでrootと入力してください。 **`md5sum.txt`, `meta.json` も同様に転送します。**    
 
-![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
+![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)（Docker）
 ```bash
 scp md5sum.txt root@192.168.1.100:/usr/share/vitis_ai_library/models/dpu_yolov3-608
 ```
-![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
+![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)（Docker）
 ```bash
 scp meta.json root@192.168.1.100:/usr/share/vitis_ai_library/models/dpu_yolov3-608
 ```  
