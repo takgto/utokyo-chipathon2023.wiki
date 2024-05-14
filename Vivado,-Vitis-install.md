@@ -25,7 +25,7 @@ $HOME/.bashrc
 の一番下に次を追加する。  
 source /tools/Xilinx/Vivado/2022.1/settings64.sh  
 source /tools/Xilinx/Vitis/2022.1/settings64.sh  
-source /tools/Xilinx/petalinux/2022.1/settings.sh  
+source $HOME/petalinux/2022.1/settings.sh  
 その後、  
 source .bashrc  
 を実行して、  
@@ -34,8 +34,18 @@ vivado&
 で立ち上がるはず。  
   
 petalinuxのインストール  
-同じインストーラーを立ち上げてpetalinuxを選択する。  
-![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/c6903e10-4328-4772-afb3-700d5811ef44)  
+Xilinxのダウンロードサイトからインストーラーをダウンロードする。  
+petalinux-v2022.1-04191534-installer.run  
+次のコマンドでパッケージをインストールする。
+sudo dpkg --add-architecture i386  
+sudo apt update  sudo apt install -y iproute2 gcc g++ net-tools libncurses5-dev zlib1g:i386 libssl-dev flex bison libselinux1 xterm autoconf libtool texinfo zlib1g-dev gcc-multilib build-essential screen pax gawk python3 python3-pexpect python3-pip python3-git python3-jinja2 xz-utils debianutils iputils-ping libegl1-mesa libsdl1.2-dev pylint3 cpio  
 
-![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/0632535a-677e-467c-82fc-4a20326ffbaa)
+mkdir $HOME/petalinux/2022.1  
+インストーラーをダウンロードしたディレクトリで  
+./petalinux-v2022.1-04191534-installer.run --dir ~/petalinux/2022.1  
+
+
+
+
+
 
