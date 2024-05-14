@@ -50,7 +50,7 @@ ifconfig
 `eth0`の下に`inet 192.168.1.100`
 もし含まれていない場合、イーサネットケーブル（水色）の接続を確認して、電源の抜き差しを行いもう一度kv260を立ち上げます。その後、もう一度`source ./init260.sh`を実行します。
 
-# dpuの最適化をする
+## 3. dpuの最適化をする
 次のコマンドをMobaXtermのSerialコンソールに入力します。  
   
 ![serial小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/14abc4b9-0c4a-4e88-8822-065579c94fa0)
@@ -58,7 +58,7 @@ ifconfig
 ./dpu_sw_optimize/zynqmp/zynqmp_dpu_optimize.sh
 ```
 
-## 3. FPGAで推論するための準備
+## 4. FPGAで推論するための準備
 まず、PCのIPアドレスを設定します。  
 スタートメニューの「設定」から「ネットワークとインターネット」、「イーサネット」と進み、「IP割り当て」、「IPv4アドレス」、「IPv4マスク」、「IPv4ゲートウェイ」の右の「編集」からIPアドレスを手動で設定します。  
 IPアドレス：`192.168.1.10`  
@@ -152,7 +152,7 @@ num_classes: 3
 `my_dpu_yolov3.xmodel`, `my_dpu_yolov3.prototxt`, `md5sum.txt`, `meta.json`
 とする必要があります。**
 
-## 4. 画像推論
+## 5. 画像推論
 モデルをビルドします。FPGA上で`test_jpeg_yolov3.cpp`と`test_file_yolov3.cpp`をコンパイルしましょう。
 SSHコンソールに以下のコマンドを入力します。  
   
@@ -196,7 +196,7 @@ code ~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/c02fb4bc-f964-46a4-bb29-203b22e29adc)
 
 
-## 5. 動画推論
+## 6. 動画推論
 ここではVART(Vitis-AI Runtime Library)を使ったコードをコンパイルします（4.のコードはXilinxの提供するAPIを使うためソースコードレベルの変更が容易ではありません）。
 FPGAに接続したMobaXTermのSSHコンソールまたはVSCodeのターミナルに以下のコマンドを入力します。  
   
@@ -218,7 +218,7 @@ make.shの結果、yolov3(１つ上のカレントディレクトリの名前）
 
 動画をアクティブにしてEscボタンを押すと動画を閉じます。
 
-## 6. 精度検証
+## 7. 精度検証
 以下でmAPを計算します。  
   
 ![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
@@ -231,7 +231,7 @@ python3 main.py -na
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/d11f1e02-188c-427c-b7e7-82078d781888)
 ### 一番左の画像をキャプチャしてアップロードすること。
 
-## 7. USBカメラ接続
+## 8. USBカメラ接続
 ここまでは保存されているビデオ画像を解析してきましたが、USBカメラを接続すると、カメラ映像をリアルタイムで解析できます。
 まず、基板のUSBポートにUSBカメラを接続します。
 
