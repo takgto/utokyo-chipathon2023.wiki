@@ -69,8 +69,8 @@ IPアドレス：`192.168.1.10`
 IPアドレスを設定できたら、MobaXtermで新しいSessionを開き、SSH![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)で接続します。  
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/c31b9fe7-4d63-45cc-82b4-e7c524ccfc75)
 Remote hostに`192.168.1.100`を入力します。Specify usernameのチェックを入れて、空欄に`root`と入力します。  
-OKをクリックしてSSHでFPGAに接続すると、パスワードを聞かれるのでrootと入力してください。
-注意：SSH接続が切れることがあります。その時はイーサケーブルを抜き差しして、Serialコンソールに`source ./init260.sh`を再度入力してください。
+OKをクリックしてSSHでFPGAに接続すると、パスワードを聞かれるのでrootと入力してください。  
+### 注意：SSH接続が切れることがあります。その時はイーサケーブルを抜き差しして、Serialコンソールに`source ./init260.sh`を再度入力してください。
 
 次のコマンドをMobaXtermのSSHコンソールに入力してディレクトリを生成します。  
 
