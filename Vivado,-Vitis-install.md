@@ -10,16 +10,19 @@ MenuのSettings--> X11のtab--> X11 remote accessをfullにする。
 <br/>
 下記ページを参照、間違ってwindows版をダウンロードしないこと、自己解凍型インストーラーXilinx_Unified_2022.1_0420_0327_Lin64.binをダウンロードする。  
 インストールディレクトリは次のコマンドで作っておく。  
+```bash
 sudo mkdir -p /tools/Xilinx  
+```
 <br/>
 インストール手順は次の記事を参照する。  
 https://qiita.com/basaro_k/items/04eea702c83a927f920c  
 <br/>
 自動インストーラーでインストール後  
-sudo apt update  
-sudo apt install libtinfo-dev  
-sudo ln -s /lib/x86_64-linux-gnu/libtinfo.so.6 /lib/x86_64-linux-gnu/libtinfo.so.5 
-<br/>
+```bash
+sudo apt update
+sudo apt install libtinfo-dev
+sudo ln -s /lib/x86_64-linux-gnu/libtinfo.so.6 /lib/x86_64-linux-gnu/libtinfo.so.
+```
 次のファイル
 $HOME/.bashrc  
 の一番下に次を追加する。  
