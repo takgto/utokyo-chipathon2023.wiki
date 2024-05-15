@@ -58,12 +58,27 @@ sudo apt install -y iproute2 gcc g++ net-tools libncurses5-dev zlib1g:i386 libss
 ```bash
 mkdir $HOME/petalinux/2022.1  
 ```
-インストーラーをダウンロードしたディレクトリで  
+インストーラーをダウンロードしたディレクトリで以下を実行すればインストールされるはず。  
 
 ```bash
 ./petalinux-v2022.1-04191534-installer.run --dir $HOME/petalinux/2022.1  
 ```
+**kv260 Vivado,Vitis platformのコピー**  
+USBメモリからsysroots2022.1.tar.gzをwindows explorerを使ってUbuntuの$HOME以下のディレクトリにコピーする。例えば、$HOME/downloadsディレクトリにダウンロードしておくとする。  
+次のコマンドで/opt/petalinux/2022.1にcopyする。
 
+```bash
+sudo cp $HOME/downloads/sysroots2022.1.tar.gz /opt/petalinux/2022.1/
+sudo tar xvzfh sysroots2022.1.tar.gz
+```
+**platformのコピー**
+USBメモリからplatformsをwindows explorerを使ってUbuntuの$HOME以下のディレクトリにコピーする。例えば、$HOME/downloadsディレクトリにダウンロードしておくとする。
+次のコマンドでVivado, Vitisのインストールディレクトリにコピーする。
+<br/>
+```bash
+sudo mv $HOME/downloads/platforms/vivado/kv260_* /tools/Xilinx/Vivado/2022.1/platforms
+sudo mv $HOME/downloads/platforms/vitis/kv260_* /tools/Xilinx/Vitis/2022.1/platforms
+```
 
 
 
