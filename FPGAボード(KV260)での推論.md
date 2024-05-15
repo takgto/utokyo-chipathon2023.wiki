@@ -318,7 +318,7 @@ SSHコンソールに以下のコマンドを入力します。ファイル名�
 ![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
 ```bash
 cd ~/Vitis-AI/examples/VART/yolov3
-./make.sh yolov3_video_study_608_camera.cpp
+./make.sh yolov3_video_study_camera.cpp
 ```
 実行します。  
 SSHコンソールに以下のコマンドを入力します。  
