@@ -131,7 +131,7 @@ VSCodeの右下側にターミナルを表示し、以下のコマンドを入�
   
 ![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)（ターミナル）
 ```bash
-code /usr/share/vitis_ai_library/models/dpu_yolov3-608`
+code /usr/share/vitis_ai_library/models/dpu_yolov3-608
 ```
 新しいウィンドウでdpu_yolov3-608フォルダが開きます。  
 `dpu_yolov3-608.prototxt`を開きます。  
