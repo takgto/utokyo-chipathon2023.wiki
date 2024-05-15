@@ -16,6 +16,9 @@ sudo mkdir -p /tools/Xilinx
 インストール手順は次の記事を参照する。  
 https://qiita.com/basaro_k/items/04eea702c83a927f920c  
 <br/>
+
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/78ecb81f-fd37-4816-ad83-ea616d5f5a0a)
+
 自動インストーラーでインストール後
 
 ```bash
