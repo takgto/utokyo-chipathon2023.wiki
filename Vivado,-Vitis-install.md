@@ -69,7 +69,7 @@ USBメモリからsysroots2022.1.tar.gzをwindows explorerを使ってUbuntuの$
 
 ```bash
 sudo cp $HOME/downloads/sysroots2022.1.tar.gz /opt/petalinux/2022.1/
-sudo tar xvzfh sysroots2022.1.tar.gz
+sudo tar -xvzfh sysroots2022.1.tar.gz
 ```
 **platformのコピー**
 USBメモリからplatformsをwindows explorerを使ってUbuntuの$HOME以下のディレクトリにコピーする。例えば、$HOME/downloadsディレクトリにダウンロードしておくとする。
@@ -79,7 +79,11 @@ USBメモリからplatformsをwindows explorerを使ってUbuntuの$HOME以下�
 sudo mv $HOME/downloads/platforms/vivado/kv260_* /tools/Xilinx/Vivado/2022.1/platforms
 sudo mv $HOME/downloads/platforms/vitis/kv260_* /tools/Xilinx/Vitis/2022.1/platforms
 ```
-
+**DPUCZDX8Gのコピー**
+USBメモリからDPUCZDX8G.tar.gzを$HOMEにコピーする（Vitis-AI reference designからもダウンロードできる）。その後、次のコマンドで解凍する。
+```bash
+tar -xvzf DPUCZDX8G.tar.gz
+```
 
 
 
