@@ -17,8 +17,6 @@ sudo mkdir -p /tools/Xilinx
 https://qiita.com/basaro_k/items/04eea702c83a927f920c  
 <br/>
 
-![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/78ecb81f-fd37-4816-ad83-ea616d5f5a0a)
-
 自動インストーラーでインストール後
 
 ```bash
@@ -87,6 +85,12 @@ USBメモリからDPUCZDX8G.tar.gzを$HOMEにコピーする（Vitis-AI referenc
 ```bash
 tar -xvzf DPUCZDX8G.tar.gz
 ```
+<br/>
+**プロジェクトの作成**
+レポジトリの追加
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/78ecb81f-fd37-4816-ad83-ea616d5f5a0a)
+
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/f28e66d4-16a6-4159-9bb2-6351a62138dc)
 
 
 
