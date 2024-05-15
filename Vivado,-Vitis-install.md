@@ -13,11 +13,11 @@ MenuのSettings--> X11のtab--> X11 remote accessをfullにする。
 ```bash
 sudo mkdir -p /tools/Xilinx  
 ```
-<br/>
 インストール手順は次の記事を参照する。  
 https://qiita.com/basaro_k/items/04eea702c83a927f920c  
 <br/>
-自動インストーラーでインストール後  
+自動インストーラーでインストール後
+
 ```bash
 sudo apt update
 sudo apt install libtinfo-dev
@@ -26,27 +26,43 @@ sudo ln -s /lib/x86_64-linux-gnu/libtinfo.so.6 /lib/x86_64-linux-gnu/libtinfo.so
 次のファイル
 $HOME/.bashrc  
 の一番下に次を追加する。  
+
+```bash
 source /tools/Xilinx/Vivado/2022.1/settings64.sh  
 source /tools/Xilinx/Vitis/2022.1/settings64.sh  
 source $HOME/petalinux/2022.1/settings.sh  
-その後、  
-source .bashrc  
-を実行して、  
-<br/>
-vivado&  
-で立ち上がるはず。  
-<br/>  
-petalinuxのインストール  
-Xilinxのダウンロードサイトからインストーラーをダウンロードする。  
-petalinux-v2022.1-04191534-installer.run  
-次のコマンドでパッケージをインストールする。
-sudo dpkg --add-architecture i386  
-sudo apt update  sudo apt install -y iproute2 gcc g++ net-tools libncurses5-dev zlib1g:i386 libssl-dev flex bison libselinux1 xterm autoconf libtool texinfo zlib1g-dev gcc-multilib build-essential screen pax gawk python3 python3-pexpect python3-pip python3-git python3-jinja2 xz-utils debianutils iputils-ping libegl1-mesa libsdl1.2-dev pylint3 cpio  
-<br/>
-mkdir $HOME/petalinux/2022.1  
-インストーラーをダウンロードしたディレクトリで  
-./petalinux-v2022.1-04191534-installer.run --dir ~/petalinux/2022.1  
+```
+その後、
 
+```bash
+source .bashrc
+```
+を実行して、  
+
+```bash
+vivado&
+```  
+で立ち上がるはず。  
+
+**petalinuxのインストール**  
+Xilinxのダウンロードサイトからインストーラーをダウンロードする。  
+_petalinux-v2022.1-04191534-installer.run_  
+次のコマンドでパッケージをインストールする。
+
+```bash
+sudo dpkg --add-architecture i386  
+sudo apt update  
+sudo apt install -y iproute2 gcc g++ net-tools libncurses5-dev zlib1g:i386 libssl-dev flex bison libselinux1 xterm autoconf libtool texinfo zlib1g-dev gcc-multilib build-essential screen pax gawk python3 python3-pexpect python3-pip python3-git python3-jinja2 xz-utils debianutils iputils-ping libegl1-mesa libsdl1.2-dev pylint3 cpio
+```
+
+```bash
+mkdir $HOME/petalinux/2022.1  
+```
+インストーラーをダウンロードしたディレクトリで  
+
+```bash
+./petalinux-v2022.1-04191534-installer.run --dir $HOME/petalinux/2022.1  
+```
 
 
 
