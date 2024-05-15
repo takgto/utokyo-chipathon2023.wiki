@@ -32,14 +32,15 @@ DPUCZDX8Gのライブラリレポジトリを追加する。
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/f28e66d4-16a6-4159-9bb2-6351a62138dc)  
 platformを選択する。今回はclockが5系統のkv260_platform_clk5
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/2aaa07d0-c623-4db6-83d2-6b05e5683ed3)  
-Project名を入力する。今回はdpuprj
+Project名を入力する。今回はdpuprjとする。
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/611920d4-8b78-4687-90b5-c2d27a276b53)  
 Sysroot pathに/opt/petalinux/2022.1/sysroots/cortexa72-cortexa53-xilinx-linuxディレクトリを設定する。
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/f7419852-e12c-4fe5-a789-2eab6966ea33)  
 TemplatesからDPU Kernelを選択して、プロジェクトを作成する。
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/16a89a82-9cba-4ff5-b240-d8f05089d1da)  
-
+Explorerウインドウのdpu_trd_kernelsからsrc->prj->Vitis->dpu_conf.vhを開いてDPUのコンフィグレーションを変更する。ここではB1024を設定している。
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/68adc457-f28e-4f11-8554-d753039e2d4f)  
+
 
 
 
