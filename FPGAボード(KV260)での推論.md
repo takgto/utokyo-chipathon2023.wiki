@@ -246,7 +246,7 @@ code ~/Vitis-AI/examples/VART/yolov3
 
 任意のソースコードにカメラから映像を取得するコードを追加します。基にするソースコードをコピーし、ファイル名を例えば`yolov3_video_study_camera.cpp`等に変更してからコード編集すると安心です。  
 はじめに、カメラの映像を取得する関数を追加します。capFrame関数はカメラ入力からフレームを取得する関数です。カメラ映像は640×480サイズにリサイズしてフレーム取得します。 
-以下の関数を、main関数の上に記述してください。使用したい.cppファイルで`main`を検索して探してください。  
+以下の関数を、main関数の上に記述してください。VSCodeで`main`を検索して探してください。  
   
 ![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)
 ```bash
@@ -273,7 +273,7 @@ void capFrame(concurrent_queue<imagePair>& out) {
     exit(0);
 }
 ```
-次に、映像取得処理部分を修正します。readFrame関数（映像ファイルからフレームを取得する関数）を使用していた処理を追加したcapFrame関数に変更します。使用したい.cppファイルで`readFrame`を検索して探してください。  
+次に、映像取得処理部分を修正します。readFrame関数（映像ファイルからフレームを取得する関数）を使用していた処理を追加したcapFrame関数に変更します。`readFrame`を検索して探してください。  
   
 ![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)
 ```bash
@@ -304,6 +304,7 @@ void capFrame(concurrent_queue<imagePair>& out) {
   
 ![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)
 ```bash
+    // Check args
     if (argc != 2) {
         cout << "Usage of yolov3: ./resnet50 [model_file]" << endl;
         // #of images = batch size 
