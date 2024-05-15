@@ -40,7 +40,13 @@ TemplatesからDPU Kernelを選択して、プロジェクトを作成する。
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/16a89a82-9cba-4ff5-b240-d8f05089d1da)  
 Explorerウインドウのdpu_trd_kernelsからsrc->prj->Vitis->dpu_conf.vhを開いてDPUのコンフィグレーションを変更する。ここではB1024を設定している。
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/68adc457-f28e-4f11-8554-d753039e2d4f)  
+Explorerからdpuprj_system_hw_link.prjを開いてカーネルの個数の設定を変更します。
+今回はsoftmaxコアは不要なのでsfm_xrt_topは削除した。
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/f644f4ac-1370-43ed-a862-1256a5c0b9a7)  
 
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/214927c9-7fc3-4645-9ac6-d47f0fb7074d)
+
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/0f78580d-021a-4194-9324-65e153bb7e9c)
 
 
 
