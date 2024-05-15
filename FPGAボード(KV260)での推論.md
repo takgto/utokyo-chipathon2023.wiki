@@ -205,7 +205,7 @@ MobaXtermは貼り付けで行が折り返った時、同じ行に上書きし�
 ![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
 ```bash
 cd ~/Vitis-AI/examples/VART/yolov3
-ln –s /usr/share/vitis_ai_library/models/dpu_yolov3-608/dpu_yolov3-608.xmodel dpu_yolov3-608.xmodel
+ln -s /usr/share/vitis_ai_library/models/dpu_yolov3-608/dpu_yolov3-608.xmodel dpu_yolov3-608.xmodel
 ./make.sh yolov3_video_subject1.cpp
 ```
 make.shの結果、yolov3(１つ上のカレントディレクトリの名前）が実行ファイルとしてできます。  
