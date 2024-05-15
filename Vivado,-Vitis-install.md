@@ -86,21 +86,6 @@ USBメモリからDPUCZDX8G.tar.gzを$HOMEにコピーする（Vitis-AI referenc
 tar -xvzf DPUCZDX8G.tar.gz
 ```
 
-**プロジェクトの作成**  
-レポジトリを追加する。  
-![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/78ecb81f-fd37-4816-ad83-ea616d5f5a0a)
-プロジェクトを作成する。  
-![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/f28e66d4-16a6-4159-9bb2-6351a62138dc)
-
-![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/2aaa07d0-c623-4db6-83d2-6b05e5683ed3)
-
-![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/611920d4-8b78-4687-90b5-c2d27a276b53)
-
-![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/f7419852-e12c-4fe5-a789-2eab6966ea33)
-
-![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/16a89a82-9cba-4ff5-b240-d8f05089d1da)
-
-
 
 
 
