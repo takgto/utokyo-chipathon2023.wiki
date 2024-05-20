@@ -125,7 +125,8 @@ Host kv260
   HostName 192.168.1.100
   User root
 ```
-保存したらさっきと同じように、左下の青色矢印からホストに接続するを押し、kv260を選びます。OSの選択が出てきたらLinuxを、パスワードを要求されたらパスワード（root）を入力してください。
+保存したらさっきと同じように、左下の青色矢印からホストに接続するを押し、kv260を選びます。OSの選択が出てきたらLinuxを、パスワードを要求されたらパスワード（root）を入力してください。  
+上記の作業でVSCodeでFPGA上のテキストを編集することができます。
 
 VSCodeの右下側にターミナルを表示し、以下のコマンドを入力します。  
   
@@ -133,8 +134,11 @@ VSCodeの右下側にターミナルを表示し、以下のコマンドを入�
 ```bash
 code /usr/share/vitis_ai_library/models/dpu_yolov3-608
 ```
-新しいウィンドウでdpu_yolov3-608フォルダが開きます。  
-`dpu_yolov3-608.prototxt`を開きます。  
+新しいウィンドウでdpu_yolov3-608フォルダが開きます。`dpu_yolov3-608.prototxt`を開いてください。  
+Vimで編集したい人は`/usr/share/vitis_ai_library/models/dpu_yolov3-608/dpu_yolov3-608.prototxt`を開いてください。 
+
+
+`dpu_yolov3-608.prototxt`を以下のように変更します。  
   
 ![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)
 ```bash
@@ -194,7 +198,7 @@ VSCodeのターミナルに以下のコマンドを入力すると、`~/Vitis-AI
 ```bash
 code ~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3
 ```
-左のエクスプローラーから0_000000020904_result.jpgをクリックすると、推論結果の画像が表示されます。
+VSCodeまたはMobaXtermの左のファイル一覧で0_000000020904_result.jpgをクリックすると、推論結果の画像が表示されます。
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/c02fb4bc-f964-46a4-bb29-203b22e29adc)
 
 
