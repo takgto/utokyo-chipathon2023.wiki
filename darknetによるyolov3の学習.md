@@ -29,7 +29,7 @@ https://colab.research.google.com/notebooks/intro.ipynb
 　　https://github.com/AlexeyAB/darknet
 
 ## 3. ランタイプを変更する
-![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/640a800c-5533-4eba-8ba9-3f15e974b0ea)  
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/c5bcb88d-e063-4085-a4e3-0e7c0c73fda0)
 
 
 ## 4. マイドライブをマウントする
