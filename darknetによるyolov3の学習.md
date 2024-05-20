@@ -28,7 +28,7 @@ https://colab.research.google.com/notebooks/intro.ipynb
 　　Yolo v4, v3 and v2 for Windows and Linux  
 　　https://github.com/AlexeyAB/darknet
 
-Google Colaboratoryのセルでは右クリックができません。コピー＆ペーストを実行する時、貼り付けをするには右クリックメニューではなくショートカットキーのペースト（ctrlとVを同時押し）で貼り付けてください。
+** Google Colaboratoryのセルでは右クリックができません。コピー＆ペーストを実行する時、貼り付けをするには右クリックメニューではなくショートカットキーのペースト（ctrlとVを同時押し）で貼り付けてください。 **
 
 ## 3. ランタイプを変更する
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/c5bcb88d-e063-4085-a4e3-0e7c0c73fda0)
