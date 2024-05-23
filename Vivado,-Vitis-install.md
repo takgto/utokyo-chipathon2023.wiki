@@ -57,7 +57,7 @@ sudo apt install -y iproute2 gcc g++ net-tools libncurses5-dev zlib1g:i386 libss
 ```
 
 ```bash
-mkdir $HOME/petalinux/2022.1  
+mkdir -p $HOME/petalinux/2022.1  
 ```
 インストーラーをダウンロードしたディレクトリで以下を実行すればインストールされるはず。  
 
