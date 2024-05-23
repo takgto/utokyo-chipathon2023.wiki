@@ -22,7 +22,7 @@ https://qiita.com/basaro_k/items/04eea702c83a927f920c
 ```bash
 sudo apt update
 sudo apt install libtinfo-dev
-sudo ln -s /lib/x86_64-linux-gnu/libtinfo.so.6 /lib/x86_64-linux-gnu/libtinfo.so.
+sudo ln -s /lib/x86_64-linux-gnu/libtinfo.so.6 /lib/x86_64-linux-gnu/libtinfo.so.5
 ```
 次のファイル
 $HOME/.bashrc  
