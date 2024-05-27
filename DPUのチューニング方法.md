@@ -26,8 +26,12 @@ STEP3までエラー無しで終了すると、<vitis project directory>/dpuprj_
 　Qiita記事の”VitisでDPUを搭載したデザインの作成”と同じ手順で進める。ここで、DPUCZDX8G.tar.gzは$HOME/workspace/DPUCZDX8G以下に展開ずみである。
 
 **プロジェクトの作成**  
+ここでは、dpuprjというプロジェクト名にした。  
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/4c9e6465-79a6-4988-8465-90a4f04b7858)  
+
 DPUCZDX8Gのライブラリレポジトリを追加する。  
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/78ecb81f-fd37-4816-ad83-ea616d5f5a0a)  
+<br/>
 プロジェクトを作成する。  
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/f28e66d4-16a6-4159-9bb2-6351a62138dc)  
 platformを選択する。今回はclockが5系統のkv260_platform_clk5
