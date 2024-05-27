@@ -12,8 +12,17 @@ MenuのSettings--> X11のtab--> X11 remote accessをfullにする。
 インストールディレクトリは次のコマンドで作っておく。  
 ```bash
 sudo mkdir -p /tools/Xilinx  
+sudo chown $USER:$USER /tools/Xilinx  
 ```
-インストール手順は次の記事を参照する。  
+インストールに必要なライブラリのインストール
+```bash
+sudo apt update  
+sudo apt install -y gnome-icon-theme libswt-gtk-4-jni  
+```じ
+AMDのダウンロードサイトからLinux用自己解凍型ウェブインストーラーをダウンロードして実行する。
+**./Xilinx_unified_2022.1_0420_0327_Lin64.bin**
+
+インストール手順の詳細は次の記事を参照する。  
 https://qiita.com/basaro_k/items/04eea702c83a927f920c  
 <br/>
 
