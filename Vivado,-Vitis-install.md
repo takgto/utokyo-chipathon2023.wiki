@@ -4,7 +4,8 @@ Mobaxtermで`start local terminal`ボタンをクリック
 表示されるDISPLAY環境変数を以下のように設定する。
 export DISPLAY=192.168.2.228:0.0 
 <br/>
-MobaXtermは次の設定変更が必要  
+  
+MobaXtermの設定を変更する  
 MenuのSettings--> X11のtab--> X11 remote accessをfullにする。  
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e2bb3f6e-4c44-400a-a24b-a7cd22b85741)
 <br/>
