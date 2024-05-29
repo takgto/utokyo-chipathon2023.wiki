@@ -1,15 +1,18 @@
 DISPLAYの設定  
 Mobaxtermで`start local terminal`ボタンをクリック
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/22813874-2a0a-4dfc-afe0-5cdddb732790)
-表示されるDISPLAY環境変数を以下のように設定する。
+表示されるDISPLAY環境変数を以下のように設定する。  
+```bash
 export DISPLAY=192.168.2.228:0.0 
-<br/>
+```
   
 MobaXtermの設定を変更する  
 MenuのSettings--> X11のtab--> X11 remote accessをfullにする。  
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e2bb3f6e-4c44-400a-a24b-a7cd22b85741)
-<br/>
-下記ページを参照、間違ってwindows版をダウンロードしないこと、自己解凍型インストーラーXilinx_Unified_2022.1_0420_0327_Lin64.binをダウンロードする。  
+
+XilinxのダウンロードページからLinux版インストーラをダウンロードする。
+https://japan.xilinx.com/support/download/index.html/content/xilinx/ja/downloadNav/vivado-design-tools/archive.html
+Vivado アーカイブの2022.1 Linux 自己解凍型インストーラー`Xilinx_Unified_2022.1_0420_0327_Lin64.bin`をダウンロードする。  
 インストールディレクトリは次のコマンドで作っておく。  
 ```bash
 sudo mkdir -p /tools/Xilinx  
