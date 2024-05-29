@@ -38,6 +38,10 @@ Password：U%WR2ktEw+B9jk2
 Nextをクリック。  
 
 必要なツールを選択してNextをクリック。  
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/d6178828-864f-423f-a264-10f0a4d629e5)  
+
+I Agreeのチェックを全て入れてNextをクリック。  
+最後にinstallをクリック。
 
 自動インストーラーでインストール後
 
