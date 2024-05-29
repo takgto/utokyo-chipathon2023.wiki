@@ -35,6 +35,9 @@ GUIのウィンドウが出てきたら、Nextをクリックする。
 Xilinxに登録したE-mailとPasswordを入力する。  
 E-mail：nitami@g.ecc.u-tokyo.ac.jp  
 Password：U%WR2ktEw+B9jk2  
+Nextをクリック。  
+
+必要なツールを選択してNextをクリック。  
 
 自動インストーラーでインストール後
 
