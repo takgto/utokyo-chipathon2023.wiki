@@ -1,5 +1,5 @@
 DISPLAYの設定  
-Mobaxtermでstart localをクリック
+Mobaxtermで`start local terminal`ボタンをクリック
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/22813874-2a0a-4dfc-afe0-5cdddb732790)
 表示されるDISPLAY環境変数を以下のように設定する。
 export DISPLAY=192.168.2.228:0.0 
