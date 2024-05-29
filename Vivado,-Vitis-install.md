@@ -22,9 +22,11 @@ sudo chown $USER:$USER /tools/Xilinx
 ```bash
 sudo apt update  
 sudo apt install -y gnome-icon-theme libswt-gtk-4-jni  
-```じ
+```
 AMDのダウンロードサイトからLinux用自己解凍型ウェブインストーラーをダウンロードして実行する。
-**./Xilinx_unified_2022.1_0420_0327_Lin64.bin**
+```bash
+./Xilinx_unified_2022.1_0420_0327_Lin64.bin**
+```
 
 インストール手順の詳細は次の記事を参照する。  
 https://qiita.com/basaro_k/items/04eea702c83a927f920c  
