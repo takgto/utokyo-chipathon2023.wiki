@@ -11,7 +11,7 @@ MenuのSettings--> X11のtab--> X11 remote accessをfullにする。
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e2bb3f6e-4c44-400a-a24b-a7cd22b85741)
 
 XilinxのダウンロードページからLinux版インストーラをダウンロードする。
-https://japan.xilinx.com/support/download/index.html/content/xilinx/ja/downloadNav/vivado-design-tools/archive.html<br/>
+![https://japan.xilinx.com/support/download/index.html/content/xilinx/ja/downloadNav/vivado-design-tools/archive.html](https://japan.xilinx.com/support/download/index.html/content/xilinx/ja/downloadNav/vivado-design-tools/archive.html)
 Vivado アーカイブの2022.1 Linux 自己解凍型インストーラー`Xilinx_Unified_2022.1_0420_0327_Lin64.bin`をダウンロードする。  
 インストールディレクトリは次のコマンドで作っておく。  
 ```bash
