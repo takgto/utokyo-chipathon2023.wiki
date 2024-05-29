@@ -30,7 +30,11 @@ AMDのダウンロードサイトからLinux用自己解凍型ウェブインス
 
 インストール手順の詳細は次の記事を参照する。  
 https://qiita.com/basaro_k/items/04eea702c83a927f920c  
-<br/>
+
+GUIのウィンドウが出てきたら、Nextをクリックする。
+Xilinxに登録したE-mailとPasswordを入力する。
+E-mail：nitami@g.ecc.u-tokyo.ac.jp
+Password：U%WR2ktEw+B9jk2
 
 自動インストーラーでインストール後
 
