@@ -24,7 +24,7 @@ sudo apt install -y gnome-icon-theme libswt-gtk-4-jni
 ```
 AMDのダウンロードサイトからLinux用自己解凍型ウェブインストーラーをダウンロードして実行する。
 ```bash
-suso ./Xilinx_unified_2022.1_0420_0327_Lin64.bin
+sudo ./Xilinx_unified_2022.1_0420_0327_Lin64.bin
 ```
 
 インストール手順の詳細は次の記事を参照する。  
