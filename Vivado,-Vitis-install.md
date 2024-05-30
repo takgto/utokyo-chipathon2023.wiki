@@ -16,7 +16,6 @@ Vivado アーカイブの2022.1 Linux 自己解凍型インストーラー`Xilin
 インストールディレクトリは次のコマンドで作っておく。  
 ```bash
 sudo mkdir -p /tools/Xilinx  
-sudo chown $USER:$USER /tools/Xilinx  
 ```
 インストールに必要なライブラリのインストール
 ```bash
@@ -25,7 +24,7 @@ sudo apt install -y gnome-icon-theme libswt-gtk-4-jni
 ```
 AMDのダウンロードサイトからLinux用自己解凍型ウェブインストーラーをダウンロードして実行する。
 ```bash
-./Xilinx_unified_2022.1_0420_0327_Lin64.bin**
+suso ./Xilinx_unified_2022.1_0420_0327_Lin64.bin
 ```
 
 インストール手順の詳細は次の記事を参照する。  
