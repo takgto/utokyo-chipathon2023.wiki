@@ -111,8 +111,10 @@ USBメモリからDPUCZDX8G.tar.gzを$HOMEにコピーする（Vitis-AI referenc
 ```bash
 tar -xvzf DPUCZDX8G.tar.gz
 ```
+<br/>
+**[Vitisのアンインストール方法](https://zenn.dev/ryuz88/articles/vitis_uninstall)**  
 
-
+sudo /tools/Xilinx/.xinstall/Vitis_2019.2/xsetup -Uninstall
 
 
 
