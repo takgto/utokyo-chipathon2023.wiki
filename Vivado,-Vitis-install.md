@@ -112,7 +112,7 @@ tar -xvzf DPUCZDX8G.tar.gz
 ```
 **Vitisのアンインストール方法**
 ```bash
-sudo /tools/Xilinx/.xinstall/Vitis_2019.2/xsetup -Uninstall
+sudo /tools/Xilinx/.xinstall/Vitis_2022.1/xsetup -Uninstall
 ```
 
 
