@@ -89,3 +89,5 @@ class_id = 2, name = car, ap = 16.41%   	 (TP = 246, FP = 179)
  IoU threshold = 50 %, used Area-Under-Curve for each unique Recall  
  **mean average precision (mAP@0.50) = 0.098192, or 9.82 %**  
 Total Detection Time: 266 Seconds  
+
+次は[モデル変換](https://github.com/takgto/utokyo-chipathon2023/wiki/%E3%83%A2%E3%83%87%E3%83%AB%E5%A4%89%E6%8F%9B)を行います。
