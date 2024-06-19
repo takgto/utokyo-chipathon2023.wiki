@@ -54,7 +54,7 @@ ifconfig
 まず、PCのIPアドレスを設定します。  
 スタートメニューの「設定」から「ネットワークとインターネット」、「イーサネット」と進みます。
 <img width="902" alt="スクリーンショット 2024-06-19 114622" src="https://github.com/takgto/utokyo-chipathon2023/assets/133295016/00b233b8-9f44-432b-b528-8fd1155de669">
-「IP割り当て」、「IPv4アドレス」、「IPv4マスク」、「IPv4ゲートウェイ」の右の「編集」からIPアドレスを手動で設定します。  
+「IP割り当て」、「IPv4アドレス」、「IPv4マスク」の右の「編集」からIPアドレスを手動で設定します。  
 <img width="902" alt="スクリーンショット 2024-06-19 110402" src="https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e1f17d1b-73d2-47f6-b5f1-4d8405b8bdef">
 <img width="902" alt="スクリーンショット 2024-06-19 113559" src="https://github.com/takgto/utokyo-chipathon2023/assets/133295016/b25725a0-8520-444b-9afd-69bd01f81fc1">
 IPアドレス：`192.168.1.10`  
