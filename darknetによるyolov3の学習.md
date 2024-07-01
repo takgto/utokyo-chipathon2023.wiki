@@ -49,7 +49,7 @@ drive.mount('/content/drive')
 os.getcwd()
 ```
 
-## 4. コンパイルする
+## 5. コンパイルする
 ノートブックのコードセルに以下のコードを記載し実行します。
 ```bash
 !make
@@ -59,20 +59,20 @@ os.getcwd()
 !chmod +x ./darknet
 ```
 
-## 5. 学習の実行
+## 6. 学習の実行
 ```bash
 !./darknet detector train work/obj.data work/yolov3-608.cfg darknet53.conv.74 -dont_show
 ```
 **全ての学習を行うためには３時間ほどかかる。**  
 
-## 6. 学習結果の確認
+## 7. 学習結果の確認
 /darknet/cahrt.png に学習結果がグラフ化されているので確認すること。
 
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/26f82463-c4af-4196-99e8-f115e6301f69)
 
 入力が416×416より大きいサイズ(32の倍数)の場合、colabではmAPの計算は別途行う必要があります。
 
-## 7. 学習結果の計算(入力が416×416より大きい時)
+## 8. 学習結果の計算(入力が416×416より大きい時)
 ```bash
 !./darknet detector map work/obj.data work/yolov3-608.cfg work/backup/yolov3-608_1000.weights -dont_show -ext_output < work/val.txt
 ```
