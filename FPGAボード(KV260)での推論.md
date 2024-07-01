@@ -334,3 +334,5 @@ SSHコンソールに以下のコマンドを入力します。
 ./yolov3 dpu_yolov3-608.xmodel
 ```
 項番5と同様に画像が表示されます。
+
+https://github.com/takgto/utokyo-chipathon2023/wiki/%E3%81%9D%E3%81%AE%E4%BB%96%E3%81%AE%E6%96%B9%E6%B3%95%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6
