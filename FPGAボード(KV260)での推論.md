@@ -200,7 +200,7 @@ VSCodeのターミナルに以下のコマンドを入力すると、`~/Vitis-AI
 ```bash
 code ~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3
 ```
-VSCodeまたはMobaXtermの左のファイル一覧で0_000000020904_result.jpgをクリックすると、推論結果の画像が表示されます。
+VSCodeまたはMobaXtermの左のファイル一覧で0_000000020904_result.jpgをクリックすると、推論結果の画像が表示されます。  
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/c02fb4bc-f964-46a4-bb29-203b22e29adc)
 
 
