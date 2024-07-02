@@ -11,8 +11,11 @@
 <br/>
 **STEP2:** Vitisのプラットフォームを作成する。ここで、図とQiita記事ではPetalinuxを作成しているが、授業で使うkv260のpetalinux（SDカード内に入っている）をそのまま使う。sysrootのみsdk.shを使用して作成する（/opt/petalinux/2022.1/sysrootsに作成済み）。
 
-downloadもしくはUSBメモリからのxilinx-zynqmp-common-v2022.1_04191534.tar.gzを$HOME/workspaceの下で展開し、以下を実行
+downloadもしくはUSBメモリからのxilinx-zynqmp-common-v2022.1_04191534.tar.gzを$HOME/workspaceの下で展開し、以下を実行  
+```bash
+cd $HOME/workspace  
 ./xilinx-zynqmp-common-v2022.1/sdk.sh
+```
 途中install先を"/opt/petalinux/2022.1" Proceed [Yn]?  
 と聞かれるが、Yで進める。  
 <br/>
