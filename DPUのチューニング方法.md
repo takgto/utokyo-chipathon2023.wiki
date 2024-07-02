@@ -16,7 +16,8 @@ downloadもしくはUSBメモリからのxilinx-zynqmp-common-v2022.1_04191534.t
 cd $HOME/workspace  
 ./xilinx-zynqmp-common-v2022.1/sdk.sh
 ```
-途中install先を"/opt/petalinux/2022.1" Proceed [Yn]?  
+途中install先を  
+"/opt/petalinux/2022.1" Proceed [Yn]?  
 と聞かれるが、Yで進める。  
 <br/>
 次にVitisのプラットフォーム(*.xpfm)を先に作ったVivadoのプラットフォームとsysrootを使って作成する。Vitisのプラットフォームは、/tools/Xilinx/Vitis/2022.1/platforms/kv260_platform_clk5.xpfm, kv260_platform_clk2.xpfmとして用意してあるのでクロック周波数の変更や回路変更以外はこのプラットフォームを使うことができる。  
