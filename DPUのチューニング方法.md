@@ -9,7 +9,14 @@
 <br/>
 **STEP1:** Vivadoを使って基本となる回路を作成する（DPUは除く）。基本要素は、Zynq UltraScale+ MSoC、clock, reset, interrupt controllerである。Qiita記事では、クロックを100MHz, 150MHz, 200MHz, 300MHz, 400MHzと５系統のものとしてある。作成は前述のQiita記事を参考にすれば問題なくできるが、Qiita記事と同様にして作成したハードウエアプラットフォームをWSL2の/tools/Xilinx/Vivado/2022.1/platforms/kv260_platform_clk5.xsaに保存してある（200MHz, 400MHzの2系統のものはkv260_platform_clk2.xsaである）。DPUのクロック周波数はこの５系統以外のものにするにはVivado上で設定を変更する必要がある。詳しくはTAに聞いてください。  
 <br/>
-**STEP2:** Vitisのプラットフォームを作成する。ここで、図とQiita記事ではPetalinuxを作成しているが、授業で使うkv260のpetalinux（SDカード内に入っている）をそのまま使う。sysrootのみsdk.shを使用して作成する（詳細は記事参照、/opt/petalinux/2022.1/sysrootsに作成済み）。次にVitisのプラットフォーム(*.xpfm)を先に作ったVivadoのプラットフォームとsysrootを使って作成する。Vitisのプラットフォームは、/tools/Xilinx/Vitis/2022.1/platforms/kv260_platform_clk5.xpfm, kv260_platform_clk2.xpfmとして用意してあるのでクロック周波数の変更や回路変更以外はこのプラットフォームを使うことができる。  
+**STEP2:** Vitisのプラットフォームを作成する。ここで、図とQiita記事ではPetalinuxを作成しているが、授業で使うkv260のpetalinux（SDカード内に入っている）をそのまま使う。sysrootのみsdk.shを使用して作成する（/opt/petalinux/2022.1/sysrootsに作成済み）。
+
+downloadもしくはUSBメモリからのxilinx-zynqmp-common-v2022.1_04191534.tar.gzを$HOME/workspaceの下で展開し、以下を実行
+./xilinx-zynqmp-common-v2022.1/sdk.sh
+途中install先を"/opt/petalinux/2022.1" Proceed [Yn]?  
+と聞かれるが、Yで進める。  
+<br/>
+次にVitisのプラットフォーム(*.xpfm)を先に作ったVivadoのプラットフォームとsysrootを使って作成する。Vitisのプラットフォームは、/tools/Xilinx/Vitis/2022.1/platforms/kv260_platform_clk5.xpfm, kv260_platform_clk2.xpfmとして用意してあるのでクロック周波数の変更や回路変更以外はこのプラットフォームを使うことができる。  
 <br/>
 **STEP3:** STEP2で作成したVitisプラットフォームを元にVitisアプリケーション（DPUを加える）を作成する。ここもQiitaの記事どおりに問題なく作成できる。DPUのカスタマイズに関係するのは次の２つのconfig fileである。ここで、Vitisアプリケーションのプロジェクト名をdpuprjとする。  
 **dpu-link.cfg:** クロック周波数やDPUの個数などを定義する。<vitis project directory>　/dpuprj_system_hw_link/Hardwareの下にある。  
