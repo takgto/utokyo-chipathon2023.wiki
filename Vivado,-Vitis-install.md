@@ -122,16 +122,4 @@ sudo /tools/Xilinx/.xinstall/Vitis_2022.1/xsetup -Uninstall
 **xsctの修正**
 which xsctでdirectoryを調べて、そのディレクトリ（通常は、/tools/Xilinx/Vitis/2022.1/bin/に移る。  
 sudo vi xsctで238行を以下のように修正（コメントアウト）する。  
-```bash
-# Use rlwrap to invoke XSCT
-
-[#if](javascript:void(0);) [[ "$interactive_mode" = "0" && "$use_rlwrap" = "0" ]]; then
-
-  "$RDI_BINROOT"/loader -exec rdi_xsct "${RDI_ARGS[@]}"
-
-[#else](javascript:void(0);)
-
-#  "$RDI_BINROOT"/unwrapped/"$RDI_PLATFORM$RDI_OPT_EXT"/rlwrap -rc -b "(){}[],+= & ^%$#@"";|\\" -f "$HDI_APPROOT"/scripts/xsct/xsdb/cmdlist -H "$LOG_FILE" "$RDI_BINROOT"/loader -exec rdi_xsct "${RDI_ARGS[@]}"
-
-[#fi](javascript:void(0);)
-```
+<img width="472" alt="image" src="https://github.com/takgto/utokyo-chipathon2023/assets/133295016/4e514562-6e54-4744-a697-fac5589b457f">
