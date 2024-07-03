@@ -119,7 +119,7 @@ tar -xvzf DPUCZDX8G.tar.gz
 ```bash
 sudo /tools/Xilinx/.xinstall/Vitis_2022.1/xsetup -Uninstall
 ```
-**xsctの修正**
+**xsctの修正**  
 which xsctでdirectoryを調べて、そのディレクトリ（通常は、/tools/Xilinx/Vitis/2022.1/bin/に移る。  
 sudo vi xsctで238行を以下のように修正（コメントアウト）する。  
 <img width="472" alt="image" src="https://github.com/takgto/utokyo-chipathon2023/assets/133295016/4e514562-6e54-4744-a697-fac5589b457f">
