@@ -17,10 +17,11 @@ Vivado アーカイブの2022.1 Linux 自己解凍型インストーラー`Xilin
 ```bash
 sudo mkdir -p /tools/Xilinx  
 ```
-インストールに必要なライブラリのインストール
+インストールに必要なライブラリのインストール, libtinfo5は2022.1で必要になるらしい（https://support.xilinx.com/s/feed/0D52E00007DDXISSA5?language=en_US)。  
 ```bash
 sudo apt update  
 sudo apt install -y gnome-icon-theme libswt-gtk-4-jni  
+sudo apt-get install libtinfo5
 ```
 AMDのダウンロードサイトからLinux用自己解凍型ウェブインストーラーをダウンロードして実行する。
 ```bash
