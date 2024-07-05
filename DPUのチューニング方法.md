@@ -40,7 +40,7 @@ KV260には次の３つのファイルを転送する必要がある。
 ② **dpu.dtbo** : $HOME/workspace/vivado/kv260_platform_clk5/dtg_output/pl.dtboのplをdpuに変える。  
 ③ **shell.json** : viかVS codeで{"shell_type" : "XRT_FLAT", "num_slots": "1"}を書き込んだファイルを用意する。  
 <br/>
-転送先は、KV260の/lib/firmware/xilinx/(platformのディレクトリ名称)。platformのディレクトリ名称は、ここではkv260_platform_clk5  
+転送先は、KV260の/lib/firmware/xilinx/dpu    
 
 
 
