@@ -36,7 +36,7 @@ Explorerからdpuprj_system_hw_link.prjを開いてカーネルの個数の設�
 
 **3. KV260へのファイル転送**  
 KV260には次の３つのファイルを転送する必要がある。  
-① **dpu.bit.bin** : dpu.xclbinの拡張子の名前を変更してできる。
+① **dpu.bit.bin** : dpu.xclbinの拡張子の名前を変更してできる。  
 ② **dpu.dtbo** : $HOME/workspace/vivado/kv260_platform_clk5/dtg_output/pl.dtboのplをdpuに変える。  
 ③ **shell.json** : viかVS codeで{"shell_type" : "XRT_FLAT", "num_slots": "1"}を書き込んだファイルを用意する。  
 <br/>
