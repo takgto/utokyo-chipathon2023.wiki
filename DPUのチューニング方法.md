@@ -30,7 +30,11 @@ Explorerからdpuprj_system_hw_link.prjを開いてカーネルの個数の設�
 
 最初はdpu-link.cfgがうまく生成されないためErrorで終わる。viかVS codeを用いてdpuprj_system_hw_link/Hardware/dpu_link.cfgを以下のように編集する。  
 
-![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/9d549683-5bb1-4cfd-939c-5c3948706657)
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/9d549683-5bb1-4cfd-939c-5c3948706657)  
+
+同じディレクトリでmakeを実行するとコンパイルが始まる。2～3時間でdpu.xclbinというファイルができる。  
+
+
 
 
 
