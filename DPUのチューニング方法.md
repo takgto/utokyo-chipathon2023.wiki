@@ -28,7 +28,7 @@ Explorerからdpuprj_system_hw_link.prjを開いてカーネルの個数の設�
 
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/214927c9-7fc3-4645-9ac6-d47f0fb7074d)
 
-最初はdpu-link.cfgがうまく生成されないためErrorで終わる。viかVS codeを用いてdpu_link.cfgを以下のように編集する。  
+最初はdpu-link.cfgがうまく生成されないためErrorで終わる。viかVS codeを用いてdpuprj_system_hw_link/Hardware/dpu_link.cfgを以下のように編集する。  
 
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/9d549683-5bb1-4cfd-939c-5c3948706657)
 
