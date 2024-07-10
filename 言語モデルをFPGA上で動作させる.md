@@ -12,8 +12,12 @@
 - FPGAによるLLM推論：Swanの章でswanのREADMEにあるコマンドがサイトには記載されていません。  
 swanをクローン（git clone git@github.com:turingmotors/swan.git）してswanディレクトリに移動（cd swan）後、以下のコマンドを使用してmodelディレクトリを作ってください。  
 
-
-
+![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
+```bash
+mkdir model
+wget https://huggingface.co/karpathy/tinyllamas/resolve/main/stories15M.bin -O model/stories15M.bin
+wget https://raw.githubusercontent.com/leloykun/llama2.cpp/master/tokenizer.bin -O model/tokenizer.bin
+```
 homeディレクトリにkv260_swanディレクトリを作る  
 https://github.com/turingmotors/swanをクローンする  
 git clone https://github.com/turingmotors/swan.git  
