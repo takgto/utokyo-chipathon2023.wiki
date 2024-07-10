@@ -18,10 +18,29 @@ mkdir model
 wget https://huggingface.co/karpathy/tinyllamas/resolve/main/stories15M.bin -O model/stories15M.bin
 wget https://raw.githubusercontent.com/leloykun/llama2.cpp/master/tokenizer.bin -O model/tokenizer.bin
 ```
-homeディレクトリにkv260_swanディレクトリを作る  
-https://github.com/turingmotors/swanをクローンする  
-git clone https://github.com/turingmotors/swan.git  
-cd swan  
-mkdir model  
-wget https://huggingface.co/karpathy/tinyllamas/resolve/main/stories15M.bin -O model/stories15M.bin  
-wget https://raw.githubusercontent.com/leloykun/llama2.cpp/master/tokenizer.bin -O model/tokenizer.bin  
+
+- Vivado、Vitis、PetaLinuxはインストール済です。  
+Vitisのインストールディレクトリ
+```bash
+/tools/Xilinx/2022.1/Vitis
+```
+```bash
+/tools/Xilinx/2022.1/Vivado
+```
+```bash
+~/petalinux
+```
+また、settingsはWSL2起動時に流してあるので、チュートリアル等で出てくる以下のコマンドは不要です。（流してもいいです）  
+```bash
+source<Vitis_Install_Directory>/settings64.sh
+source<petaLinux_tool_install_dir>/settings.sh
+source /tools/Xilinx/Vitis/2023.2/settings64.sh
+```
+
+- Xilinxチュートリアルは「vaddを実行する所まで」となっています。これは手順３までやります。その後のswanアプリケーションプロジェクトを作るところで手順４がヒントになります。
+
+**Xilinxチュートリアルでの相違点**
+- Xilinxチュートリアルの手順１でproc_sys_resetの[ext_reset_in]の画面に[Board Part Interface]がない。[Select Reset Source]を[/zynq_ultra_ps_e_0]に設定する。
+
+
+
