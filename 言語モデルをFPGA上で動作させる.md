@@ -40,7 +40,7 @@ source /tools/Xilinx/Vitis/2023.2/settings64.sh
 - Xilinxチュートリアルは「vaddを実行する所まで」となっています。これは手順３までやります。その後のswanアプリケーションプロジェクトを作るところで手順４がヒントになります。
 
 **Xilinxチュートリアルでの相違点**
-- Xilinxチュートリアルの手順１でproc_sys_resetの[ext_reset_in]の画面に[Board Part Interface]がない。[Select Reset Source]を[/zynq_ultra_ps_e_0]に設定する。
+- Xilinxチュートリアルの手順１でproc_sys_resetの[ext_reset_in]の画面に[Board Part Interface]がないです。[Select Reset Source]を[/zynq_ultra_ps_e_0]に設定します。
 
 
 
