@@ -1,4 +1,4 @@
-https://zenn.dev/turing_motors/articles/82505880d27d65
+[言語モデルを高位合成でFPGAに実装してみた](https://zenn.dev/turing_motors/articles/82505880d27d65)
 このサイトのやり方で、KV260上で言語モデルを動作させます。必要なVitisとPetaLinuxはPC11、13、14、15、16に用意してあります。
 
 基本的には上記サイトの通りに進めれば実装できますが、環境が違うためそのままやるとエラーになるところがあります。
