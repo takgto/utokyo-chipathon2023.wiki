@@ -45,6 +45,8 @@ KV260には次の３つのファイルを転送する必要がある。
 **4. KV260上でのプラットフォームの切り替え**  
 xmutil listappsで現在のプラットフォームや使えるプラットフォームをリストアップすることができる（図２）。この場合、Active_slot(右端の列)0がkv260-benchmark-b4096なので、DPU B4096コアが使用される環境となっている。
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fd569315-d144-4f17-a3f1-1171ec742de1)  
-ここで、xmutil unloadappで一旦全てのslotをnon-activeにする  
+ここで、xmutil unloadappで一旦全てのslotをnon-activeにする。  
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e2a4ca66-fceb-4f15-9b38-eda616a926c6)  
 次にxmutil loadapp dpu_512x2でdpu_512x2の環境をaciveにする。  
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/c507abb3-1fb0-4baa-9b5f-82f7046e10f4)
+この状態でdpuがloadされているかを見るにはshow_dpuコマンドを使う。  
