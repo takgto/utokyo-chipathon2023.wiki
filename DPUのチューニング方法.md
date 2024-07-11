@@ -43,9 +43,9 @@ KV260には次の３つのファイルを転送する必要がある。
 転送先は、KV260の/lib/firmware/xilinx/の下に、dpuという名前のディレクトリを作って、そこに転送する。  
 
 **4. KV260上でのプラットフォームの切り替え**  
-xmutil listappsで現在のプラットフォームや使えるプラットフォームをリストアップすることができる（図２）。この場合、Active_slot(右端の列)0がkv260-benchmark-b4096なので、DPU B4096コアが  
-![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fd569315-d144-4f17-a3f1-1171ec742de1)
-
-
+xmutil listappsで現在のプラットフォームや使えるプラットフォームをリストアップすることができる（図２）。この場合、Active_slot(右端の列)0がkv260-benchmark-b4096なので、DPU B4096コアが使用される環境となっている。
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fd569315-d144-4f17-a3f1-1171ec742de1)  
+ここで、xmutil unloadappで一旦全てのslotをnon-activeにする  
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e2a4ca66-fceb-4f15-9b38-eda616a926c6)  
 
 
