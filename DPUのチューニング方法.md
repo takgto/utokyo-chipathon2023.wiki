@@ -54,4 +54,6 @@ xmutil listappsで現在のプラットフォームや使えるプラットフ�
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/87591e4f-fe34-4e27-b333-1644cdf7987a)  
 確かにDPUが２つloadされているのがわかる。fingerprintはDPUのコアやversionの情報が埋め込まれた識別番号である。さらに詳しい情報を見るにはxdputil queryを使う。  
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/249d18f8-9576-4ffc-8458-d42cbbf3c42a)  
-Vitis-AIでネットワークモデルを量子化する際に最後にcompileを行うが、この時使うarch.jsonにもfingerprintの情報が含まれている。このarch.jsonのfingerprintとshow_dpuつまりプラットフォームのfingerprintが一致していないとネットワークモデルはこのプラットフォームでは実行できない。よって、プラットフォームを作った時のarch.json ( <vitis project directory>/dpu_512x2_system_hw_link/Hardware/dpu.build/link/vivado/vpl/prj/prj.gen/sources_1/bd/design_1/ip/design_1_DPUCZDX8G_1_0/arch.json )を使ってVitis-AIで量子化モデルを再compileする必要がある。なお、arch.jsonはDPUコアの並列数には依存しない。
+Vitis-AIでネットワークモデルを量子化する際に最後にcompileを行うが、この時使うarch.jsonにもfingerprintの情報が含まれている。このarch.jsonのfingerprintとshow_dpuつまりプラットフォームのfingerprintが一致していないとネットワークモデルはこのプラットフォームでは実行できない。よって、プラットフォームを作った時のarch.json ( <vitis project directory>/dpu_512x2_system_hw_link/Hardware/dpu.build/link/vivado/vpl/prj/prj.gen/sources_1/bd/design_1/ip/design_1_DPUCZDX8G_1_0/arch.json )を使ってVitis-AIで量子化モデルを再compileする必要がある。なお、arch.jsonはDPUコアの並列数には依存しない。  
+DPUにより変更されたarch.jsonを使いコンパイルされた*.xmodelを使えば、今までどおりVARTを使ったyolov3-tinyは次のコマンドで実行できる。
+./yolov3-tiny dpu_yolov3_tiny-512.xmodel ./video/adas.webm
