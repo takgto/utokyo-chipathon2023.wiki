@@ -46,3 +46,4 @@ source /tools/Xilinx/Vitis/2023.2/settings64.sh
 
 ![スクリーンショット 2024-07-11 170156](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/2060a076-7de9-4cd8-9008-3852bc9a2d11)
 
+![senntakusuru](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e0335953-eb57-484e-a463-e846987212e8)
