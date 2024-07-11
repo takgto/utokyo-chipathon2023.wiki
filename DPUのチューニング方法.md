@@ -10,6 +10,8 @@
 **STEP1:** Vivadoを使                                                                                                                                                                                         
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/78ecb81f-fd37-4816-ad83-ea616d5f5a0a)  
 <br/>
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8ffe4a32-99c4-43d3-a061-a7d1fedc332b)
+
 プロジェクトを作成する。  
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/f28e66d4-16a6-4159-9bb2-6351a62138dc)  
 platformを選択する。今回はclockが5系統のkv260_platform_clk5
