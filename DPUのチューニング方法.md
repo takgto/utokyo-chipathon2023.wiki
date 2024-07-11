@@ -54,4 +54,4 @@ xmutil listappsで現在のプラットフォームや使えるプラットフ�
 この状態でdpuがloadされているかを見るにはshow_dpuコマンドを使う。  
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/87591e4f-fe34-4e27-b333-1644cdf7987a)  
 確かにDPUが２つloadされているのがわかる。fingerprintはDPUのコアやversionの情報が埋め込まれた識別番号である。さらに詳しい情報を見るにはxdputil queryを使う。  
-
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/249d18f8-9576-4ffc-8458-d42cbbf3c42a)
