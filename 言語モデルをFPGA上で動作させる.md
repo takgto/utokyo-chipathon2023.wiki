@@ -45,5 +45,4 @@ source /tools/Xilinx/Vitis/2023.2/settings64.sh
 - Starter Kit SOM BSPをダウンロード時、Xilinxのサインインを求められます。以下のアカウント情報を使ってください。
 
 
-![senntakusuru](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e0335953-eb57-484e-a463-e846987212e8)
 ![senntakusuru](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/c05b6e55-0629-4c4f-bfc1-38a2df4db93f)
