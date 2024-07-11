@@ -47,3 +47,4 @@ xmutil listappsで現在のプラットフォームや使えるプラットフ�
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fd569315-d144-4f17-a3f1-1171ec742de1)  
 ここで、xmutil unloadappで一旦全てのslotをnon-activeにする  
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e2a4ca66-fceb-4f15-9b38-eda616a926c6)  
+次にxmutil loadapp dpu_512x2でdpu_512x2の環境をaciveにする。  
