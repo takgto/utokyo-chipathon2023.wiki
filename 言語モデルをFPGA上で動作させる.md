@@ -43,7 +43,7 @@ source /tools/Xilinx/Vitis/2023.2/settings64.sh
 **Xilinxチュートリアルでの注意点等**
 - 手順１でproc_sys_resetの[ext_reset_in]の画面を開いたとき、バージョンが違うため[Board Part Interface]がないです。代わりに[Select Reset Source]を[/zynq_ultra_ps_e_0]に設定します。
 
-- 手順２でStarter Kit SOM BSPをダウンロード時、Xilinxのサインインを求められます。以下のアカウント情報を使ってください。 
+- 手順２でStarter Kit SOM BSPをダウンロード時、Xilinxのサインインを求められます。以下のアカウント情報を使ってください。  
 
 - 手順２でDTG のインストールのチェックアウトでバージョン2022.1 を使ってください。以下のコマンドを使ってください。  
 ```bash
@@ -51,6 +51,11 @@ git checkout xlnx_rel_v2022.1
 ```
 
 **swanアプリケーションプロジェクトのビルドについて**
+- classicのオプションを外してVitisを起動するコマンドは以下です。  
+```bash
+vitis –workspace .
+```
+
 - 「ビットストリームをビルドする」の「選択する」とは、ダブルクリックのことです。  
 例えば「swan_kernels/swan_kernels.prjを選択し、」とは、以下の画像の赤枠のところをダブルクリックします。
 ![senntakusuru](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/c05b6e55-0629-4c4f-bfc1-38a2df4db93f)
