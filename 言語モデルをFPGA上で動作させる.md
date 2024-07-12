@@ -50,6 +50,8 @@ source /tools/Xilinx/Vitis/2023.2/settings64.sh
 git checkout xlnx_rel_v2022.1
 ```
 
+- 手順２でxsctシェルを開いた後、Xilinxチュートリアルでは「hsi open_hw_design」となっているのですが、「hsi::open_hw_design」と入力してください。以降、hsiコマンドはスペースではなく::を入力します。gen_dt.tclにhsiコマンドを保存して、xsct gen_dt.tclコマンドを使用するのもいいでしょう。これを行うと、<desired_dts_filename>で指定したディレクトリにpl.dtsiができます。tclを流さない時はexitで抜けてください。Ubuntuコンソールにcd <desired_dts_filename> 入力でディレクトリ移動してdtc -@ -O dtb -o pl.dtbo pl. dtsiを実行してください。
+
 **swanアプリケーションプロジェクトのビルドについて**
 - classicのオプションを外してVitisを起動するコマンドは以下です。  
 ```bash
