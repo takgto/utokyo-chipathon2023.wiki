@@ -41,9 +41,14 @@ source /tools/Xilinx/Vitis/2023.2/settings64.sh
 - Xilinxチュートリアルは「vaddを実行する所まで」となっています。これは手順３までやります。その後のswanアプリケーションプロジェクトを作るところで手順４がヒントになります。
 
 **Xilinxチュートリアルでの注意点等**
-- Xilinxチュートリアルの手順１でproc_sys_resetの[ext_reset_in]の画面を開いたとき、バージョンが違うため[Board Part Interface]がないです。代わりに[Select Reset Source]を[/zynq_ultra_ps_e_0]に設定します。
+- 手順１でproc_sys_resetの[ext_reset_in]の画面を開いたとき、バージョンが違うため[Board Part Interface]がないです。代わりに[Select Reset Source]を[/zynq_ultra_ps_e_0]に設定します。
 
-- Starter Kit SOM BSPをダウンロード時、Xilinxのサインインを求められます。以下のアカウント情報を使ってください。  
+- 手順２でStarter Kit SOM BSPをダウンロード時、Xilinxのサインインを求められます。以下のアカウント情報を使ってください。 
+
+- 手順２でDTG のインストールのチェックアウトでバージョン2022.1 を使ってください。以下のコマンドを使ってください。  
+```bash
+git checkout xlnx_rel_v2022.1
+```
 
 **swanアプリケーションプロジェクトのビルドについて**
 - 「ビットストリームをビルドする」の「選択する」とは、ダブルクリックのことです。  
