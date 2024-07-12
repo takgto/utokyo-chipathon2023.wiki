@@ -56,6 +56,8 @@ git checkout xlnx_rel_v2022.1
 vitis –workspace .
 ```
 
+- Vitisが開かない時はMobaXtermを開いてからコマンドを入力してください。VitisのGUIはMobaXtermで開いているためです。  
+
 - 「ビットストリームをビルドする」の「選択する」とは、ダブルクリックのことです。  
 例えば「swan_kernels/swan_kernels.prjを選択し、」とは、以下の画像の赤枠のところをダブルクリックします。
 ![senntakusuru](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/c05b6e55-0629-4c4f-bfc1-38a2df4db93f)
