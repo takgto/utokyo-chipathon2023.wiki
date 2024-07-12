@@ -43,8 +43,9 @@ source /tools/Xilinx/Vitis/2023.2/settings64.sh
 **Xilinxチュートリアルでの注意点等**
 - Xilinxチュートリアルの手順１でproc_sys_resetの[ext_reset_in]の画面を開いたとき、バージョンが違うため[Board Part Interface]がないです。代わりに[Select Reset Source]を[/zynq_ultra_ps_e_0]に設定します。
 
-- Starter Kit SOM BSPをダウンロード時、Xilinxのサインインを求められます。以下のアカウント情報を使ってください。
+- Starter Kit SOM BSPをダウンロード時、Xilinxのサインインを求められます。以下のアカウント情報を使ってください。  
 
+**swanアプリケーションプロジェクトのビルドについて**
 - 「ビットストリームをビルドする」の「選択する」とは、ダブルクリックのことです。  
 例えば「swan_kernels/swan_kernels.prjを選択し、」とは、以下の画像の赤枠のところをダブルクリックします。
 ![senntakusuru](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/c05b6e55-0629-4c4f-bfc1-38a2df4db93f)
