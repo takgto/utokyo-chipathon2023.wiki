@@ -65,7 +65,7 @@ vitis –workspace .
 ![senntakusuru](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/c05b6e55-0629-4c4f-bfc1-38a2df4db93f)
 
 ```bash
-$ sudo dnf install zocl-202210.2.13.479-r0.0.xilinx_k26_kv
-$ sudo dnf install xrt-202210.2.13.479-r0.0.cortexa72_cortexa53
-$ sudo dnf install packagegroup-petalinux-opencv
+$ sudo apt install zocl-202210.2.13.479-r0.0.xilinx_k26_kv
+$ sudo apt install xrt-202210.2.13.479-r0.0.cortexa72_cortexa53
+$ sudo apt install packagegroup-petalinux-opencv
 ```
