@@ -196,7 +196,7 @@ cp ~/data/COCO_mydata/val2017/000000020904.jpg .
 VSCodeで、yolov3ディレクトリを開き、画像を開きます。
 VSCodeのターミナルに以下のコマンドを入力すると、`~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3`ディレクトリが開きます。  
   
-![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
+![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)
 ```bash
 code ~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3
 ```
