@@ -241,7 +241,7 @@ python3 main.py -na
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/d11f1e02-188c-427c-b7e7-82078d781888)
 ### 一番左の画像をキャプチャしてアップロードすること。
 
-## yolov3_video_subject1.cppの構造について[このページ](https://github.com/takgto/utokyo-chipathon2023/wiki/yolov3_video_subject1.cpp%E6%A7%8B%E9%80%A0)で説明しています。
+### yolov3_video_subject1.cppの構造について[このページ](https://github.com/takgto/utokyo-chipathon2023/wiki/yolov3_video_subject1.cpp%E6%A7%8B%E9%80%A0)で説明しています。
 
 ## 8. USBカメラ接続
 ここまでは保存されているビデオ画像を解析してきましたが、USBカメラを接続すると、カメラ映像をリアルタイムで解析できます。
