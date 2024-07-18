@@ -70,14 +70,14 @@ $ sudo apt install zocl-202210.2.13.479-r0.0.xilinx_k26_kv
 $ sudo apt install xrt-202210.2.13.479-r0.0.cortexa72_cortexa53
 $ sudo apt install packagegroup-petalinux-opencv
 ```
-xrtに含まれるzoclのバージョンが新しいと正常に動作しないようです。
+xrtに含まれるzoclのバージョンが新しいと正常に動作しないようです。  
 
-- 「V260にswanハードウェアを生成する」で「swanディレクトリを作成し、そこにビットストリーム、pl.dtbo、shell.jsonをコピーします。」と書いてありますが、ホームディレクトリに置くファイルとswanディレクトリに置くファイルが違います。以下のように置いてください。
-　ホームディレクトリに置く
-・kv260_swan/swan/Hardware/swan
-・kv260_swan/swan_system_hw_link/Hardware/binary_container_1.xclbin をbinary_container_1.bin にリネームしたもの
-・swan/model (ディレクトリ)
+- 「V260にswanハードウェアを生成する」で「swanディレクトリを作成し、そこにビットストリーム、pl.dtbo、shell.jsonをコピーします。」と書いてありますが、ホームディレクトリに置くファイルとswanディレクトリに置くファイルが違います。以下のように置いてください。  
+　ホームディレクトリに置く  
+・kv260_swan/swan/Hardware/swan  
+・kv260_swan/swan_system_hw_link/Hardware/binary_container_1.xclbin をbinary_container_1.bin にリネームしたもの  
+・swan/model (ディレクトリ)  
 
-　/lib/firmware/xilinx/swanディレクトリを作成しそこに置く
-・Kv260_custom/pl.dtbo (チュートリアルにて生成)
-・shell.json (右の内容のテキストファイル)
+　/lib/firmware/xilinx/swanディレクトリを作成しそこに置く  
+・Kv260_custom/pl.dtbo (チュートリアルにて生成)  
+・shell.json (右の内容のテキストファイル)  
