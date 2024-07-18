@@ -243,7 +243,7 @@ python3 main.py -na
 
 ### yolov3_video_subject1.cppの構造について[このページ](https://github.com/takgto/utokyo-chipathon2023/wiki/yolov3_video_subject1.cpp%E6%A7%8B%E9%80%A0)で説明しています。
 
-## 8. USBカメラ接続
+## 7. USBカメラ接続
 ここまでは保存されているビデオ画像を解析してきましたが、USBカメラを接続すると、カメラ映像をリアルタイムで解析できます。
 まず、基板のUSBポートにUSBカメラを接続します。
 
