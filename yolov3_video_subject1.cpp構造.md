@@ -9,8 +9,9 @@ Mat frameにYOLOV3処理後の画像が入ります。変数`imshow`で画像を
 `chrono::system_clock::now()`で時刻を取得できます。例として、以下の行で処理開始前の時刻を`start_time`に格納しています。
 ![image](https://github.com/user-attachments/assets/e53d1396-70e5-47d4-9664-e44179327e79)
 コメントアウトされていますが各処理時刻を格納する変数があるので、コメントアウトを外すとそれぞれの処理にかかる時間が測れます。  
-以下の行がコメントアウトの行です。`//`を行の最初に書くとその行がコメントアウトされてプログラムとして動作しません。`//`を削除すると動作するようになります。  
+以下の行がコメントアウトの行です。`//`を行の最初に書くとその行がコメントアウトされてプログラムとして動作しません。  
 ![image](https://github.com/user-attachments/assets/eb182ea5-8e3d-4b48-beb8-86461e42f168)
+`//`を削除すると動作するようになります。VSCodeではコメントアウトの行は緑色になります。  
 
 ## 関数runYOLO ##
 ![image](https://github.com/user-attachments/assets/f6dbc85c-62f3-4d34-841c-dfde010a3cfc)
