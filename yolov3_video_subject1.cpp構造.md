@@ -2,6 +2,7 @@
 ソースコードと見比べてください。  
 
 ## main関数 ##
+![image](https://github.com/user-attachments/assets/2f7860a1-e487-48f7-83a9-e263dbe46abf)
 ベタ打ちで動画を読み出しています。VideoCapture videoに動画をキャプチャしています。 
 Mat frameにYOLOV3処理後の画像が入ります。imshowで画像を表示しています。　 
 start_timeに処理開始前の時刻を格納していて、show_timeに画像表示後の時刻を格納しています。show_time - start_timeが処理時間です。  
