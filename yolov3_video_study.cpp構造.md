@@ -1,5 +1,23 @@
-`~/Vitis-AI/examples/VART/yolov3/yolov3_video_study.cpp`の説明です。
+`~/Vitis-AI/examples/VART/yolov3/yolov3_video_study.cpp`の説明です。  
+ソースコードと見比べてください。  
+
+## main関数 ##
+ベタ打ちで動画を読み出しています。VideoCapture videoに動画をキャプチャしています。 
+Mat frameにYOLOV3処理後の画像が入ります。imshowで画像を表示しています。　 
+start_timeに処理開始前の時刻を格納していて、show_timeに画像表示後の時刻を格納しています。show_time - start_timeが処理時間です。  
+コメントアウトされていますが各処理時刻を格納する変数があるので、コメントアウトを外すとそれぞれの処理にかかる時間が測れます。  
+
+## 関数runYOLO ##
+この関数内でYOLOV3を処理しています。  
+setInputImageForYOLOでリサイズしてpost_processでdetectしています。  
+
+
+以下の関数は使用されていませんが、`yolov3_video_study.cpp`にあって、`main`関数に組み込めば使うことができます。  
 
 ## 関数readFrame ##
+動画を読み出す関数です。  
+fileNameのファイルを読み出してフレームの画像をoutに出力します。  
 
-
+## 関数displayFrame ##
+動画を表示する関数です。  
+inに渡された画像を表示します。imshowが表示するコマンドです。  
