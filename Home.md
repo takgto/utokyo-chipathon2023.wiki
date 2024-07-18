@@ -6,6 +6,7 @@
 - [FPGAボード(KV260)での推論](https://github.com/takgto/utokyo-chipathon2023/wiki/FPGA%E3%83%9C%E3%83%BC%E3%83%89(KV260)%E3%81%A7%E3%81%AE%E6%8E%A8%E8%AB%96).
 - [その他の方法について](https://github.com/takgto/utokyo-chipathon2023/wiki/%E3%81%9D%E3%81%AE%E4%BB%96%E3%81%AE%E6%96%B9%E6%B3%95%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)
 - [言語モデルをFPGA上で動作させる](https://github.com/takgto/utokyo-chipathon2023/wiki/%E8%A8%80%E8%AA%9E%E3%83%A2%E3%83%87%E3%83%AB%E3%82%92FPGA%E4%B8%8A%E3%81%A7%E5%8B%95%E4%BD%9C%E3%81%95%E3%81%9B%E3%82%8B).
+- [yolov3_video_study.cpp構造](https://github.com/takgto/utokyo-chipathon2023/wiki/yolov3_video_study.cpp%E6%A7%8B%E9%80%A0).
 - [Linuxコマンド入門](https://github.com/yutyan0119/utokyo-chipathon2023/wiki/Linux%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E5%85%A5%E9%96%80).
 - [Vim入門](https://github.com/yutyan0119/utokyo-chipathon2023/wiki/Vim%E5%85%A5%E9%96%80).
 - [SSHについて](https://github.com/yutyan0119/utokyo-chipathon2023/wiki/SSH%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6).
