@@ -22,5 +22,6 @@ setInputImageForYOLOでリサイズしてpost_processでdetectしています。
 fileNameのファイルを読み出してフレームの画像をoutに出力します。  
 
 ## 関数displayFrame ##
+![image](https://github.com/user-attachments/assets/65e75ca3-9133-4ca0-a928-a61b34bc302f)
 動画を表示する関数です。  
 inに渡された画像を表示します。imshowが表示するコマンドです。  
