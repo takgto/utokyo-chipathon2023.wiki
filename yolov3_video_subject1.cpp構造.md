@@ -3,10 +3,14 @@
 
 ## main関数 ##
 ![image](https://github.com/user-attachments/assets/2f7860a1-e487-48f7-83a9-e263dbe46abf)
-ベタ打ちで動画を読み出しています。VideoCapture videoに動画をキャプチャしています。  
-Mat frameにYOLOV3処理後の画像が入ります。imshowで画像を表示しています。  
-start_timeに処理開始前の時刻を格納していて、show_timeに画像表示後の時刻を格納しています。show_time - start_timeが処理時間です。  
+ベタ打ちで動画を読み出しています。`VideoCapture video`に動画をキャプチャしています。  
+Mat frameにYOLOV3処理後の画像が入ります。変数`imshow`で画像を表示しています。  
+変数`start_time`に処理開始前の時刻を格納していて、変数`show_time`に画像表示後の時刻を格納しています。`show_time - start_time`が処理時間です。  
+`chrono::system_clock::now()`で時刻を取得できます。例として、以下の行で処理開始前の時刻を`start_time`に格納しています。
+![image](https://github.com/user-attachments/assets/e53d1396-70e5-47d4-9664-e44179327e79)
 コメントアウトされていますが各処理時刻を格納する変数があるので、コメントアウトを外すとそれぞれの処理にかかる時間が測れます。  
+以下の行がコメントアウトの行です。`//`を行の最初に書くとその行がコメントアウトされてプログラムとして動作しません。`//`を削除すると動作するようになります。  
+![image](https://github.com/user-attachments/assets/eb182ea5-8e3d-4b48-beb8-86461e42f168)
 
 ## 関数runYOLO ##
 ![image](https://github.com/user-attachments/assets/f6dbc85c-62f3-4d34-841c-dfde010a3cfc)
