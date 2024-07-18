@@ -17,6 +17,7 @@ setInputImageForYOLOでリサイズしてpost_processでdetectしています。
 以下の関数は使用されていませんが、`yolov3_video_study.cpp`にあって、`main`関数に組み込めば使うことができます。  
 
 ## 関数readFrame ##
+![image](https://github.com/user-attachments/assets/fdcf1ebe-11e6-4cf0-9b65-c2f2f5ba62be)
 動画を読み出す関数です。  
 fileNameのファイルを読み出してフレームの画像をoutに出力します。  
 
