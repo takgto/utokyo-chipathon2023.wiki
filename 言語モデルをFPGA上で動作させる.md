@@ -64,6 +64,7 @@ vitis –workspace .
 例えば「swan_kernels/swan_kernels.prjを選択し、」とは、以下の画像の赤枠のところをダブルクリックします。
 ![senntakusuru](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/c05b6e55-0629-4c4f-bfc1-38a2df4db93f)
 
+- `[xrt] error: no devices found`が
 ```bash
 $ sudo apt install zocl-202210.2.13.479-r0.0.xilinx_k26_kv
 $ sudo apt install xrt-202210.2.13.479-r0.0.cortexa72_cortexa53
