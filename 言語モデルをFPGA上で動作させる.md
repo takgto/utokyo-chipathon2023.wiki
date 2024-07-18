@@ -73,6 +73,7 @@ $ sudo apt install packagegroup-petalinux-opencv
 xrtに含まれるzoclのバージョンが新しいと正常に動作しないようです。  
 
 - 「V260にswanハードウェアを生成する」で「swanディレクトリを作成し、そこにビットストリーム、pl.dtbo、shell.jsonをコピーします。」と書いてありますが、ホームディレクトリに置くファイルとswanディレクトリに置くファイルが違います。以下のように置いてください。  
+
 　ホームディレクトリに置く  
 ・kv260_swan/swan/Hardware/swan  
 ・kv260_swan/swan_system_hw_link/Hardware/binary_container_1.xclbin をbinary_container_1.bin にリネームしたもの  
