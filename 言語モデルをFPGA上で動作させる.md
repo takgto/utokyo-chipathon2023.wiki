@@ -64,9 +64,20 @@ vitis –workspace .
 例えば「swan_kernels/swan_kernels.prjを選択し、」とは、以下の画像の赤枠のところをダブルクリックします。
 ![senntakusuru](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/c05b6e55-0629-4c4f-bfc1-38a2df4db93f)
 
-- `[xrt] error: no devices found`が
+- 「error while loading shared libraries: libxilinxopencl.so.2: cannot open shared object file: No such file or directory」のようなエラーが出る場合は、KV260 のデフォルトの rootfs に XRT がインストールされていないことが原因です。しかし、`sudo apt install xrt`ではなく以下のコマンドを使用してください。  
 ```bash
 $ sudo apt install zocl-202210.2.13.479-r0.0.xilinx_k26_kv
 $ sudo apt install xrt-202210.2.13.479-r0.0.cortexa72_cortexa53
 $ sudo apt install packagegroup-petalinux-opencv
 ```
+xrtに含まれるzoclのバージョンが新しいと正常に動作しないようです。
+
+- 「V260にswanハードウェアを生成する」で「swanディレクトリを作成し、そこにビットストリーム、pl.dtbo、shell.jsonをコピーします。」と書いてありますが、ホームディレクトリに置くファイルとswanディレクトリに置くファイルが違います。以下のように置いてください。
+　ホームディレクトリに置く
+・kv260_swan/swan/Hardware/swan
+・kv260_swan/swan_system_hw_link/Hardware/binary_container_1.xclbin をbinary_container_1.bin にリネームしたもの
+・swan/model (ディレクトリ)
+
+　/lib/firmware/xilinx/swanディレクトリを作成しそこに置く
+・Kv260_custom/pl.dtbo (チュートリアルにて生成)
+・shell.json (右の内容のテキストファイル)
