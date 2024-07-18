@@ -9,6 +9,7 @@ start_timeに処理開始前の時刻を格納していて、show_timeに画像�
 コメントアウトされていますが各処理時刻を格納する変数があるので、コメントアウトを外すとそれぞれの処理にかかる時間が測れます。  
 
 ## 関数runYOLO ##
+![image](https://github.com/user-attachments/assets/f6dbc85c-62f3-4d34-841c-dfde010a3cfc)
 この関数内でYOLOV3を処理しています。  
 setInputImageForYOLOでリサイズしてpost_processでdetectしています。  
 
