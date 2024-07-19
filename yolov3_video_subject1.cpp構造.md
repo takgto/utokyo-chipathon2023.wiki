@@ -18,9 +18,16 @@
 `//`を削除すると動作するようになります。VSCodeではコメントアウトの行は緑色になります。  
 
 ## 関数runYOLO ##
-![image](https://github.com/user-attachments/assets/f6dbc85c-62f3-4d34-841c-dfde010a3cfc)
-この関数内でYOLOV3を処理しています。  
-setInputImageForYOLOでリサイズしてpost_processでdetectしています。  
+以下の行から始まる関数です。この関数内でYOLOV3を処理しています。  
+![20240719_4](https://github.com/user-attachments/assets/91fcd347-389e-44e0-a72c-1b84330f6afa)
+setInputImageForYOLOを呼び出します。  
+![image](https://github.com/user-attachments/assets/dc925e32-7111-4314-9fa8-dcdda23be05a)
+この関数で画像をリサイズしています。
+![image](https://github.com/user-attachments/assets/fe7a989e-a80e-41c4-a3c8-b45c3a7b3018)
+post_processを呼び出します。  
+![image](https://github.com/user-attachments/assets/fa8c3fdb-c8ad-4ee9-bcf0-0cb636cf21c6)
+この関数でdetectとボックスの描画をしています。  
+detect  
 
 
 以下の関数は使用されていませんが、`yolov3_video_study.cpp`にあって、`main`関数に組み込めば使うことができます。  
