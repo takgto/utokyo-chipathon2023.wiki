@@ -32,7 +32,7 @@ detect
 ![image](https://github.com/user-attachments/assets/d9d56834-aaf8-4aa9-812c-a99912bba8e7)
 描画
 ![image](https://github.com/user-attachments/assets/8548fb31-bb40-4a81-963f-795dafc7b64d)
-  
+.  
   
 以下の関数は使用されていませんが、`yolov3_video_study.cpp`にあって、`main`関数に組み込めば使うことができます。  
 
