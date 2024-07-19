@@ -25,19 +25,22 @@ setInputImageForYOLOを呼び出します。
 この関数で画像をリサイズしています。
 ![image](https://github.com/user-attachments/assets/fe7a989e-a80e-41c4-a3c8-b45c3a7b3018)
 post_processを呼び出します。  
-![image](https://github.com/user-attachments/assets/fa8c3fdb-c8ad-4ee9-bcf0-0cb636cf21c6)
+![image](https://github.com/user-attachments/assets/f6d26490-c24a-41a1-9296-f7aa7784700c)
 この関数でdetectとボックスの描画をしています。  
+![image](https://github.com/user-attachments/assets/ce406a18-2be8-453e-a01c-6a56331064b2)
 detect  
-
+![image](https://github.com/user-attachments/assets/d9d56834-aaf8-4aa9-812c-a99912bba8e7)
+描画
+![image](https://github.com/user-attachments/assets/8548fb31-bb40-4a81-963f-795dafc7b64d)
 
 以下の関数は使用されていませんが、`yolov3_video_study.cpp`にあって、`main`関数に組み込めば使うことができます。  
 
 ## 関数readFrame ##
-![image](https://github.com/user-attachments/assets/fdcf1ebe-11e6-4cf0-9b65-c2f2f5ba62be)
+![image](https://github.com/user-attachments/assets/c084aee3-0b45-4849-aa04-7f4f8dbaf653)
 動画を読み出す関数です。  
 fileNameのファイルを読み出してフレームの画像をoutに出力します。  
 
 ## 関数displayFrame ##
-![image](https://github.com/user-attachments/assets/65e75ca3-9133-4ca0-a928-a61b34bc302f)
+![image](https://github.com/user-attachments/assets/5d8a9335-67b9-4887-b125-d8cba542790a)
 動画を表示する関数です。  
 inに渡された画像を表示します。imshowが表示するコマンドです。  
