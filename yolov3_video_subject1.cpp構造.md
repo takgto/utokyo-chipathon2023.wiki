@@ -43,9 +43,9 @@ post_processを呼び出します。
 ## 関数readFrame ##
 ![image](https://github.com/user-attachments/assets/c084aee3-0b45-4849-aa04-7f4f8dbaf653)
 動画を読み出す関数です。  
-fileNameのファイルを読み出してフレームの画像をoutに出力します。  
+`fileName`のファイルを読み出してフレームの画像を`out`に出力します。  
 
 ## 関数displayFrame ##
 ![image](https://github.com/user-attachments/assets/5d8a9335-67b9-4887-b125-d8cba542790a)
 動画を表示する関数です。  
-inに渡された画像を表示します。imshowが表示するコマンドです。  
+`in`に渡された画像を表示します。`imshow`が表示するコマンドです。  
