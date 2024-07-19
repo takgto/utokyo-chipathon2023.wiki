@@ -2,7 +2,7 @@
 ソースコードと見比べてください。  
 
 ## main関数 ##
-以下の行から始まる関数です。 
+以下の行から始まる関数です。まずこの関数が動作して他の関数を呼び出します。  
 ![20240719_0](https://github.com/user-attachments/assets/6e3200d6-c5d6-41f1-b295-ac0dc6a011fe) 
 ベタ打ちで動画を読み出しています。`VideoCapture video`に動画をキャプチャしています。  
 ![20240719_1](https://github.com/user-attachments/assets/9dacec26-0cc5-496f-85d1-22f1886400e3)
