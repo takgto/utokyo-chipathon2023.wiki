@@ -2,10 +2,10 @@
 ソースコードと見比べてください。  
 
 ## main関数 ##
-![20240719_0](https://github.com/user-attachments/assets/6e3200d6-c5d6-41f1-b295-ac0dc6a011fe)
-この行から始まる関数です。  
+以下の行から始まる関数です。 
+![20240719_0](https://github.com/user-attachments/assets/6e3200d6-c5d6-41f1-b295-ac0dc6a011fe) 
 ベタ打ちで動画を読み出しています。`VideoCapture video`に動画をキャプチャしています。  
-![image](https://github.com/user-attachments/assets/e7b32559-8542-481f-93f3-9dd4ba174cfb)
+![20240719_1](https://github.com/user-attachments/assets/9dacec26-0cc5-496f-85d1-22f1886400e3)
 `Mat frame`にYOLOV3処理後の画像が入ります。変数`imshow`で画像を表示しています。  
 変数`start_time`に処理開始前の時刻を格納していて、変数`show_time`に画像表示後の時刻を格納しています。`show_time - start_time`が処理時間です。  
 `chrono::system_clock::now()`で時刻を取得できます。例として、以下の行で処理開始前の時刻を`start_time`に格納しています。
