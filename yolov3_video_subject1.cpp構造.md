@@ -26,9 +26,9 @@ setInputImageForYOLOを呼び出します。
 ![image](https://github.com/user-attachments/assets/fe7a989e-a80e-41c4-a3c8-b45c3a7b3018)
 post_processを呼び出します。  
 ![image](https://github.com/user-attachments/assets/f6d26490-c24a-41a1-9296-f7aa7784700c)
-この関数でdetectとボックスの描画をしています。  
+この関数で物体検出と検出ボックスの描画をしています。  
 ![image](https://github.com/user-attachments/assets/ce406a18-2be8-453e-a01c-6a56331064b2)
-detect  
+物体検出は以下のコードで行っています。detect関数で検出を。  
 ![image](https://github.com/user-attachments/assets/d9d56834-aaf8-4aa9-812c-a99912bba8e7)
 描画
 ![image](https://github.com/user-attachments/assets/8548fb31-bb40-4a81-963f-795dafc7b64d)
