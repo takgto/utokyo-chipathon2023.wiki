@@ -3,7 +3,7 @@
 
 ## main関数 ##
 ![20240719_0](https://github.com/user-attachments/assets/6e3200d6-c5d6-41f1-b295-ac0dc6a011fe)
-この行から始まる関数です。
+この行から始まる関数です。  
 ベタ打ちで動画を読み出しています。`VideoCapture video`に動画をキャプチャしています。  
 ![image](https://github.com/user-attachments/assets/e7b32559-8542-481f-93f3-9dd4ba174cfb)
 Mat frameにYOLOV3処理後の画像が入ります。変数`imshow`で画像を表示しています。  
