@@ -23,11 +23,11 @@
 ## 関数runYOLO ##
 以下の行から始まる関数です。この関数内でYOLOV3を処理しています。  
 ![20240719_4](https://github.com/user-attachments/assets/91fcd347-389e-44e0-a72c-1b84330f6afa)
-setInputImageForYOLOを呼び出します。  
+`setInputImageForYOLO`を呼び出します。  
 ![image](https://github.com/user-attachments/assets/dc925e32-7111-4314-9fa8-dcdda23be05a)
 この関数で画像をリサイズしています。
 ![image](https://github.com/user-attachments/assets/fe7a989e-a80e-41c4-a3c8-b45c3a7b3018)
-post_processを呼び出します。  
+`post_process`を呼び出します。  
 ![image](https://github.com/user-attachments/assets/f6d26490-c24a-41a1-9296-f7aa7784700c)
 この関数で物体検出と検出ボックスの描画をしています。  
 ![image](https://github.com/user-attachments/assets/ce406a18-2be8-453e-a01c-6a56331064b2)
