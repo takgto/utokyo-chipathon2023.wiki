@@ -6,7 +6,7 @@
 ![20240719_0](https://github.com/user-attachments/assets/6e3200d6-c5d6-41f1-b295-ac0dc6a011fe) 
 ベタ打ちで動画を読み出しています。`VideoCapture video`に動画をキャプチャしています。  
 ![20240719_1](https://github.com/user-attachments/assets/9dacec26-0cc5-496f-85d1-22f1886400e3)
-`Mat frame`にYOLOV3処理後の画像が入ります。変数`imshow`で画像を表示しています。  
+`frame`にYOLOV3処理後の画像が入ります。変数`imshow`で画像を表示しています。  
 ![20240719_2](https://github.com/user-attachments/assets/fe1f381c-7e66-4a16-ac9f-e78ede13ed82)
 変数`start_time`に処理開始前の時刻を格納していて、変数`show_time`に画像表示後の時刻を格納しています。`show_time - start_time`が処理時間です。  
 ![20240719_3](https://github.com/user-attachments/assets/e3a7097f-4df6-4d49-8a40-adb6fc1d48fe)
@@ -16,6 +16,8 @@
 以下の行がコメントアウトの行です。`//`を行の最初に書くとその行がコメントアウトされてプログラムとして動作しません。  
 ![image](https://github.com/user-attachments/assets/eb182ea5-8e3d-4b48-beb8-86461e42f168)
 `//`を削除すると動作するようになります。VSCodeではコメントアウトの行は緑色になります。  
+`cout`を使うとコンソールに値や文字を表示できます。以下のように記述します。  
+![image](https://github.com/user-attachments/assets/8ced3794-e691-4975-ba85-2116bb326519)
 
 ## 関数runYOLO ##
 以下の行から始まる関数です。この関数内でYOLOV3を処理しています。  
@@ -28,9 +30,9 @@ post_processを呼び出します。
 ![image](https://github.com/user-attachments/assets/f6d26490-c24a-41a1-9296-f7aa7784700c)
 この関数で物体検出と検出ボックスの描画をしています。  
 ![image](https://github.com/user-attachments/assets/ce406a18-2be8-453e-a01c-6a56331064b2)
-物体検出は以下のコードで行っています。detect関数で検出を。  
+物体検出は以下のコードで行っています。detect関数で物体検出して`boxes`に格納しています。  
 ![image](https://github.com/user-attachments/assets/d9d56834-aaf8-4aa9-812c-a99912bba8e7)
-描画
+検出ボックスを元の画像に上書きして描画します。
 ![image](https://github.com/user-attachments/assets/8548fb31-bb40-4a81-963f-795dafc7b64d)
 .  
 .  
