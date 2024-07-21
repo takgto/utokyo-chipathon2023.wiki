@@ -23,6 +23,10 @@ COM4もしくはCOM7など、2つ見えているうちの小さいほうの番�
 ```bash
 source ./init260.sh
 ```
+この時、以下のようなメッセージが出ることがありますが、問題ありません。  
+![link_failed画像](https://github.com/user-attachments/assets/0f337ba2-33a7-48a3-b8c8-7d03ff1acd8c)
+これは、init260.shの中で作成しようとしているシンボリックリンクが、既にあるというメッセージです。  
+
 init260.shの中身は以下のようになっています。  
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/db736a38-9f52-4259-9bb8-76bdc307e75a)  
 １行目でIPを指定しています。  
