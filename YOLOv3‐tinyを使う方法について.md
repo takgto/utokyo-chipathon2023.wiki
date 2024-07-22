@@ -1,19 +1,20 @@
-以下にyolov3-tinyを用いる場合について示します。608と同じ環境にtinyのファイルもあるので、コマンドやコードを変更することでtinyを動かすことができます。
+YOLOv3には認識精度が落ちる代わりに高速で動作するYOLOv3-tinyというモデルがあります。  
+以下にyolov3-tinyを用いる場合について示します。608と同じ環境にtinyのファイルもあるので、コマンドやコードを変更することでtinyを動かすことができます。  
 
 ## 1.darknetによるyolov3の学習(tinyを用いる場合)
-マイドライブにアップロードしたdarknetにtinyの環境も含まれています。
-学習の実行として、以下のコードをGoogle Colaboratoryで実行すると、tinyのための学習が開始されます。
+マイドライブにアップロードしたdarknetにtinyの環境も含まれています。  
+学習の実行として、以下のコードをGoogle Colaboratoryで実行すると、tinyのための学習が開始されます。  
 ```bash
 !./darknet detector train work/obj.data work/yolov3-tiny.cfg darknet53.conv.74 -dont_show
 ```
-学習結果の確認では以下のコードを使用します。
+学習結果の確認では以下のコードを使用します。  
 ```bash
 !./darknet detector map work/obj.data work/yolov3-tiny.cfg work/backup/yolov3-tiny_1000.weights -dont_show -ext_output < work/val.txt
 ```  
 
 ## 2.モデル変換(tinyを用いる場合)
 ### 1.学習済みweight
-学習済みweightをコピーします。
+学習済みweightをコピーします。  
 用意された`yolov3-tiny_best.weight`を使用する場合、WSL2のコンソールに以下のコマンドを入力します。  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
