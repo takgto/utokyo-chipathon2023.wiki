@@ -207,7 +207,7 @@ cd ./dpu_yolov3-tiny
 cp ../yolov3_coco_416_tf2/yolov3_coco_416_tf2.prototxt dpu_yolov3-tiny.prototxt
 ```
 
-VSCodeでdpu_yolov3-tiny.prototxtを編集します。  
+KV260に接続したVSCodeでdpu_yolov3-tiny.prototxtを編集します。  
   
 ![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)（ターミナル）
 
