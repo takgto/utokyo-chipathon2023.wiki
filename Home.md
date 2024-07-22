@@ -8,6 +8,7 @@
 - [USBカメラ接続](https://github.com/takgto/utokyo-chipathon2023/wiki/USB%E3%82%AB%E3%83%A1%E3%83%A9%E6%8E%A5%E7%B6%9A).
 - [発展課題アイデア案](https://github.com/takgto/utokyo-chipathon2023/wiki/%E7%99%BA%E5%B1%95%E8%AA%B2%E9%A1%8C%E3%82%A2%E3%82%A4%E3%83%87%E3%82%A2%E6%A1%88).
 - [YOLOv3‐tinyを使う方法について](https://github.com/takgto/utokyo-chipathon2023/wiki/YOLOv3%E2%80%90tiny%E3%82%92%E4%BD%BF%E3%81%86%E6%96%B9%E6%B3%95%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)
+- [DPUのチューニング方法](https://github.com/takgto/utokyo-chipathon2023/wiki/DPU%E3%81%AE%E3%83%81%E3%83%A5%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E6%96%B9%E6%B3%95)
 - [言語モデルをFPGA上で動作させる](https://github.com/takgto/utokyo-chipathon2023/wiki/%E8%A8%80%E8%AA%9E%E3%83%A2%E3%83%87%E3%83%AB%E3%82%92FPGA%E4%B8%8A%E3%81%A7%E5%8B%95%E4%BD%9C%E3%81%95%E3%81%9B%E3%82%8B).
 - [Linuxコマンド入門](https://github.com/yutyan0119/utokyo-chipathon2023/wiki/Linux%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E5%85%A5%E9%96%80).
 - [Vim入門](https://github.com/yutyan0119/utokyo-chipathon2023/wiki/Vim%E5%85%A5%E9%96%80).
