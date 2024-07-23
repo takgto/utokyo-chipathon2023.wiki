@@ -81,4 +81,10 @@ xrtに含まれるzoclのバージョンが新しいと正常に動作しない�
 
 　/lib/firmware/xilinx/swanディレクトリを作成しそこに置く  
 ・Kv260_custom/pl.dtbo (チュートリアルにて生成)  
-・shell.json (右の内容のテキストファイル)  
+・shell.json (下の内容のテキストファイル)  
+```bash
+{
+  "shell_type" : "XRT_FLAT",
+  "num_slots": "1"
+}
+```
