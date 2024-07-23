@@ -3,10 +3,12 @@
 [言語モデルを高位合成でFPGAに実装してみた](https://zenn.dev/turing_motors/articles/82505880d27d65)  
 このサイトのやり方で、KV260上で言語モデルを動作させます。Vitisが必要なので、入っていない場合はインストールする必要があります。やりたい方はTAに声をかけてください。  
 
+まずは上記サイトの通りにswanをPC上で動作確認します。Xilinxのプラットフォームは授業用KV260のものがあるのでそれを用います。Xilinxチュートリアルはやらなくていいです。  
+プラットフォームとsysrootsをTAが渡します。  
 基本的には上記サイトの通りに進めれば実装できますが、そのままやるとエラーになるところがあります。
 以下に回避策を記載しておきますので、確認しつつ進めてください。
 
-**全体を通して**
+### 全体を通して
 - インストールしてあるVitisとVivadoは2022.1です。サイトのやり方ではvitisコマンドに-classicオプションをつけていますが、不要です。  
 途中で行うXilinxチュートリアルは2021.1を参照しているので、2022.1に読み替えてください。BSP等は2022.1を使用し、それに伴いコマンドのパス等を変更してください。  
 
@@ -20,6 +22,7 @@ wget https://huggingface.co/karpathy/tinyllamas/resolve/main/stories15M.bin -O m
 wget https://raw.githubusercontent.com/leloykun/llama2.cpp/master/tokenizer.bin -O model/tokenizer.bin
 ```
 
+### Xilinxチュートリアル（不要です）
 - Vivado、Vitis、PetaLinuxはインストール済です。  
 Vitisのインストールディレクトリ
 ```bash
@@ -52,13 +55,15 @@ git checkout xlnx_rel_v2022.1
 
 - 手順２でxsctシェルを開いた後、Xilinxチュートリアルでは「hsi open_hw_design」となっているのですが、「hsi::open_hw_design」と入力してください。以降、hsiコマンドはスペースではなく::を入力します。gen_dt.tclにhsiコマンドを保存して、xsct gen_dt.tclコマンドを使用するのもいいでしょう。これを行うと、<desired_dts_filename>で指定したディレクトリにpl.dtsiができます。tclを流さない時はexitで抜けてください。Ubuntuコンソールにcd <desired_dts_filename> 入力でディレクトリ移動してdtc -@ -O dtb -o pl.dtbo pl. dtsiを実行してください。
 
-**swanアプリケーションプロジェクトのビルドについて**
-- classicのオプションを外してVitisを起動するコマンドは以下です。  
+### swanアプリケーションプロジェクトのビルドについて
+- Vitisのバージョンは2022.1でclassicのオプションは不要です。Vitisを起動するコマンドは以下です。  
 ```bash
 vitis –workspace .
 ```
 
 - Vitisが開かない時はMobaXtermを開いてからコマンドを入力してください。VitisのGUIはMobaXtermで開いているためです。  
+
+- Vitisのプロジェクトを作る時、サイトではDomainの画面でSysroot Path, Root FS, Kernel Imageを指定しています。ここはSysroot Pathに配布したsysroots/cortexa72-cortexa53-xilinx-linuxを選択してください。Root FS, Kernel Imageは空欄で大丈夫です。  
 
 - 「ビットストリームをビルドする」の「選択する」とは、ダブルクリックのことです。  
 例えば「swan_kernels/swan_kernels.prjを選択し、」とは、以下の画像の赤枠のところをダブルクリックします。
@@ -80,6 +85,7 @@ xrtに含まれるzoclのバージョンが新しいと正常に動作しない�
 ・swan/model (ディレクトリ)  
 
 　/lib/firmware/xilinx/swanディレクトリを作成しそこに置く  
+・kv260_swan/swan_system_hw_link/Hardware/binary_container_1.xclbin をbinary_container_1.bit.bin にリネームしたもの  
 ・Kv260_custom/pl.dtbo (チュートリアルにて生成)  
 ・shell.json (下の内容のテキストファイル)  
 ```bash
