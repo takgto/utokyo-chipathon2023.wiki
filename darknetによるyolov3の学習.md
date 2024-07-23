@@ -95,13 +95,13 @@ Total Detection Time: 266 Seconds
 ```bash
 Training 
 
-docker run --runtime=nvidia --rm -v $PWD:/workspace -w /workspace daisukekobayashi/darknet:gpu-cv darknet detector train work/obj.data work/yolov4.cfg work/yolov4.weights -dont_show –map –clear 
+docker run --runtime=nvidia --rm -v $PWD:/workspace -v /data2:/data2 -w /workspace daisukekobayashi/darknet:gpu-cv darknet detector train work/obj.data work/XXXX.cfg darknet53.conv.74 -dont_show –map –clear 
 
 (この場合、mAPの計算をしない。clearオプション無しでmAPを計算するかもしれない。 
 
 mAPの計算 
 
-docker run --runtime=nvidia --rm -v $PWD:/workspace -w /workspace daisukekobayashi/darknet:gpu-cv darknet detector map work/obj.data work/yolov4.cfg work/backup/yolov4_last.weights -dont_show -ext_output < work/val.txt > results.txt 
+docker run --runtime=nvidia --rm -v $PWD:/workspace -v /data2:/data2 -w /workspace daisukekobayashi/darknet:gpu-cv darknet detector map work/obj.data work/XXXX.cfg darknet53.conv.74 -dont_show -ext_output < work/val.txt > results.txt 
 
 ```
 
