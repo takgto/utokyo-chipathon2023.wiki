@@ -91,4 +91,18 @@ class_id = 2, name = car, ap = 16.41%   	 (TP = 246, FP = 179)
  **mean average precision (mAP@0.50) = 0.098192, or 9.82 %**  
 Total Detection Time: 266 Seconds  
 
+## darknetのdockerを使う場合  
+```bash
+Training 
+
+docker run --runtime=nvidia --rm -v $PWD:/workspace -w /workspace daisukekobayashi/darknet:gpu-cv darknet detector train work/obj.data work/yolov4.cfg work/yolov4.weights -dont_show –map –clear 
+
+(この場合、mAPの計算をしない。clearオプション無しでmAPを計算するかもしれない。 
+
+mAPの計算 
+
+docker run --runtime=nvidia --rm -v $PWD:/workspace -w /workspace daisukekobayashi/darknet:gpu-cv darknet detector map work/obj.data work/yolov4.cfg work/backup/yolov4_last.weights -dont_show -ext_output < work/val.txt > results.txt 
+
+```
+
 ## 次はモデル変換に進みます。[次のページへはここをクリック。](https://github.com/takgto/utokyo-chipathon2023/wiki/%E3%83%A2%E3%83%87%E3%83%AB%E5%A4%89%E6%8F%9B)
