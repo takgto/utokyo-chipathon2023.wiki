@@ -22,39 +22,6 @@ wget https://huggingface.co/karpathy/tinyllamas/resolve/main/stories15M.bin -O m
 wget https://raw.githubusercontent.com/leloykun/llama2.cpp/master/tokenizer.bin -O model/tokenizer.bin
 ```
 
-### Xilinxチュートリアル（不要です）
-- Vivado、Vitis、PetaLinuxはインストール済です。  
-Vitisのインストールディレクトリ
-```bash
-/tools/Xilinx/2022.1/Vitis
-```
-```bash
-/tools/Xilinx/2022.1/Vivado
-```
-```bash
-~/petalinux
-```
-また、settingsはWSL2起動時に流してあるので、チュートリアル等で出てくる以下のコマンドは不要です。（流してもいいです）  
-```bash
-source<Vitis_Install_Directory>/settings64.sh
-source<petaLinux_tool_install_dir>/settings.sh
-source /tools/Xilinx/Vitis/2023.2/settings64.sh
-```
-
-- Xilinxチュートリアルは「vaddを実行する所まで」となっています。これは手順３までやります。その後のswanアプリケーションプロジェクトを作るところで手順４がヒントになります。
-
-**Xilinxチュートリアルでの注意点等**
-- 手順１でproc_sys_resetの[ext_reset_in]の画面を開いたとき、バージョンが違うため[Board Part Interface]がないです。代わりに[Select Reset Source]を[/zynq_ultra_ps_e_0]に設定します。
-
-- 手順２でStarter Kit SOM BSPをダウンロード時、Xilinxのサインインを求められます。以下のアカウント情報を使ってください。  
-
-- 手順２でDTG のインストールのチェックアウトでバージョン2022.1 を使ってください。以下のコマンドを使ってください。  
-```bash
-git checkout xlnx_rel_v2022.1
-```
-
-- 手順２でxsctシェルを開いた後、Xilinxチュートリアルでは「hsi open_hw_design」となっているのですが、「hsi::open_hw_design」と入力してください。以降、hsiコマンドはスペースではなく::を入力します。gen_dt.tclにhsiコマンドを保存して、xsct gen_dt.tclコマンドを使用するのもいいでしょう。これを行うと、<desired_dts_filename>で指定したディレクトリにpl.dtsiができます。tclを流さない時はexitで抜けてください。Ubuntuコンソールにcd <desired_dts_filename> 入力でディレクトリ移動してdtc -@ -O dtb -o pl.dtbo pl. dtsiを実行してください。
-
 ### swanアプリケーションプロジェクトのビルドについて
 - Vitisのバージョンは2022.1でclassicのオプションは不要です。Vitisを起動するコマンドは以下です。  
 ```bash
@@ -94,3 +61,36 @@ xrtに含まれるzoclのバージョンが新しいと正常に動作しない�
   "num_slots": "1"
 }
 ```
+
+### Xilinxチュートリアル（不要です）
+- Vivado、Vitis、PetaLinuxはインストール済です。  
+Vitisのインストールディレクトリ
+```bash
+/tools/Xilinx/2022.1/Vitis
+```
+```bash
+/tools/Xilinx/2022.1/Vivado
+```
+```bash
+~/petalinux
+```
+また、settingsはWSL2起動時に流してあるので、チュートリアル等で出てくる以下のコマンドは不要です。（流してもいいです）  
+```bash
+source<Vitis_Install_Directory>/settings64.sh
+source<petaLinux_tool_install_dir>/settings.sh
+source /tools/Xilinx/Vitis/2023.2/settings64.sh
+```
+
+- Xilinxチュートリアルは「vaddを実行する所まで」となっています。これは手順３までやります。その後のswanアプリケーションプロジェクトを作るところで手順４がヒントになります。
+
+**Xilinxチュートリアルでの注意点等**
+- 手順１でproc_sys_resetの[ext_reset_in]の画面を開いたとき、バージョンが違うため[Board Part Interface]がないです。代わりに[Select Reset Source]を[/zynq_ultra_ps_e_0]に設定します。
+
+- 手順２でStarter Kit SOM BSPをダウンロード時、Xilinxのサインインを求められます。以下のアカウント情報を使ってください。  
+
+- 手順２でDTG のインストールのチェックアウトでバージョン2022.1 を使ってください。以下のコマンドを使ってください。  
+```bash
+git checkout xlnx_rel_v2022.1
+```
+
+- 手順２でxsctシェルを開いた後、Xilinxチュートリアルでは「hsi open_hw_design」となっているのですが、「hsi::open_hw_design」と入力してください。以降、hsiコマンドはスペースではなく::を入力します。gen_dt.tclにhsiコマンドを保存して、xsct gen_dt.tclコマンドを使用するのもいいでしょう。これを行うと、<desired_dts_filename>で指定したディレクトリにpl.dtsiができます。tclを流さない時はexitで抜けてください。Ubuntuコンソールにcd <desired_dts_filename> 入力でディレクトリ移動してdtc -@ -O dtb -o pl.dtbo pl. dtsiを実行してください。
