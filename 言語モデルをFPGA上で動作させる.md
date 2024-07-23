@@ -12,8 +12,16 @@
 - インストールしてあるVitisとVivadoは2022.1です。サイトのやり方ではvitisコマンドに-classicオプションをつけていますが、不要です。  
 途中で行うXilinxチュートリアルは2021.1を参照しているので、2022.1に読み替えてください。BSP等は2022.1を使用し、それに伴いコマンドのパス等を変更してください。  
 
+- 作業はUbuntuで行います。Dockerの起動は不要です。ホームにswan用のディレクトリを作って始めるといいかもしれません。
+```bash
+mkdir kv260_swan
+```
+等。  
+
+
+### swanのPCでの動作確認
 - FPGAによるLLM推論：Swanの章でswanのREADMEにあるコマンドがサイトには記載されていません。  
-swanをクローン（git clone git@github.com:turingmotors/swan.git）してswanディレクトリに移動（cd swan）後、以下のコマンドを使用してmodelディレクトリを作ってください。  
+swanをクローン（`git clone git@github.com:turingmotors/swan.git`）してswanディレクトリに移動（`cd swan`）後、以下のコマンドを使用して`model`ディレクトリを作ってください。  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
@@ -28,7 +36,20 @@ wget https://raw.githubusercontent.com/leloykun/llama2.cpp/master/tokenizer.bin 
 vitis –workspace .
 ```
 
-- Vitisが開かない時はMobaXtermを開いてからコマンドを入力してください。VitisのGUIはMobaXtermで開いているためです。  
+- Vitisが開かない時はMobaXtermでVitisのGUIを開く設定ができていない可能性があります。以下の作業を行ってください。  
+
+Mobaxtermで`start local terminal`ボタンをクリック  
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/22813874-2a0a-4dfc-afe0-5cdddb732790)
+表示されるDISPLAY環境変数を以下のように設定する。  
+```bash
+export DISPLAY=192.168.2.228:0.0 
+```
+  
+MobaXtermの設定を変更する  
+MenuのSettings--> X11のtab--> X11 remote accessをfullにする。  
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e2bb3f6e-4c44-400a-a24b-a7cd22b85741)
+
+また、MobaXtermを閉じてしまうとVitisのGUIが開かない場合があります。MobaXtermを開いたままコマンドを打ってVitisを使ってください。  
 
 - Vitisのプロジェクトを作る時、サイトではDomainの画面でSysroot Path, Root FS, Kernel Imageを指定しています。ここはSysroot Pathに配布したsysroots/cortexa72-cortexa53-xilinx-linuxを選択してください。Root FS, Kernel Imageは空欄で大丈夫です。  
 
@@ -62,7 +83,7 @@ xrtに含まれるzoclのバージョンが新しいと正常に動作しない�
 }
 ```
 
-### Xilinxチュートリアル（不要です）
+### Xilinxチュートリアル（やる必要はありませんが、やりたくなった時のためのメモです）
 - Vivado、Vitis、PetaLinuxはインストール済です。  
 Vitisのインストールディレクトリ
 ```bash
