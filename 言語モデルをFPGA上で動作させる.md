@@ -9,6 +9,8 @@
 以下に回避策を記載しておきますので、確認しつつ進めてください。
 
 ### 全体を通して
+- 渡したプラットフォームとsysrootsは
+
 - インストールしてあるVitisとVivadoは2022.1です。サイトのやり方ではvitisコマンドに-classicオプションをつけていますが、不要です。    
 
 - 作業はUbuntuで行います。Dockerの起動は不要です。ホームにswan用のディレクトリを作って始めるといいかもしれません。
@@ -30,7 +32,7 @@ wget https://raw.githubusercontent.com/leloykun/llama2.cpp/master/tokenizer.bin 
 ```
 
 ### swanアプリケーションプロジェクトのビルドについて
-- Vitisのバージョンは2022.1でclassicのオプションは不要です。Vitisを起動するコマンドは以下です。  
+- Vitisのバージョンは2022.1なのでclassicのオプションは不要です。Vitisを起動するコマンドは以下です。  
 ```bash
 vitis –workspace .
 ```
