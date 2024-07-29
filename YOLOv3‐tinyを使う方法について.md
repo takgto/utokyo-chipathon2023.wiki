@@ -64,7 +64,7 @@ code .
 ```
 もしくは、GUIのVSCodeで左下の青い><をクリックし、WSLへの接続をクリックし、フォルダーを開くボタンでも開けます。
 
-左のエクスプローラーから`/home/nitami/my_vitisai/Vitis-AI/yolov3-dlab/scripts_tf2`ディレクトリを開きます。
+左のエクスプローラーから`~/Vitis-AI/yolov3-dlab/scripts_tf2`ディレクトリを開きます。
 `convert_yolov3.sh`を開き、14行目、15行目を以下のように変更します。  
 
 ![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)
