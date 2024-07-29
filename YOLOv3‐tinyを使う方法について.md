@@ -40,6 +40,7 @@ cd /workspace/yolov3-dlab/scripts_tf2
 ```
 
 ### 3.darknet2keras
+以下のコマンドはUbuntuコンソールに入力します。
 darknet2kerasで実行する`yolov3-dlab/scripts_tf2/convert_yolov3.sh`を編集して、読み込みファイルと保存ファイル名を変更します。元の`convert_yolov3.sh`はコピーしてファイル名を`convert_yolov3_608.sh`等に変更しておくといいでしょう。  
 
 ファイルのある場所に移動するコマンド  
