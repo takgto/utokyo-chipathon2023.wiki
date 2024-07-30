@@ -100,8 +100,8 @@ Total Detection Time: 266 Seconds
 ```bash
 cp -r t_goto <自分の名前>
 ```
-<自分の名前>/workに自分のXXX.cfgファイルをコピーする。  
-<自分の名前>のディレクトリで以下の学習のコマンドを実行する。学習結果（*.weightsファイル）は<自分の名前>/work/backupにできる。  
+6. <自分の名前>/workに自分のXXX.cfgファイルをコピーする。  
+7. <自分の名前>のディレクトリで以下の学習のコマンドを実行する。学習結果（*.weightsファイル）は<自分の名前>/work/backupにできる。  
 
 ```bash
 学習（yolov3 tinyの場合）
