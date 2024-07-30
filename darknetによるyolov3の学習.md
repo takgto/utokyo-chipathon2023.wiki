@@ -94,14 +94,20 @@ Total Detection Time: 266 Seconds
 ## darknetのdockerを使う場合  
 1. serverに繋ぐため専用のUSBを挿す。  
 2. PCのネットワーク設定でWifi → Wifi2 → 利用できるネットワークからeng.utを選んで接続。パスワードを聞かれるのでTAを呼ぶ。  
-3. 自分のPCでwork/XXX.cfgを用意しておく。　　
+3. 自分のPCでwork/XXX.cfgを用意しておく。  
+4. ssh student@10.8.233.96 でserverに入る。ログインパスワードはTAに聞く。
+5. cd darknetでt_gotoのファルダを自分の名前でコピーして自分用のフォルダを作る。例えば、
+```bash
+cp -r t_goto <自分の名前>
+```
+<自分の名前>/workに自分のXXX.cfgファイルをコピーする。  
 
 ```bash
-学習
+学習（yolov3 tinyの場合）
 
 docker run --runtime=nvidia --rm -v $PWD:/workspace -v /data2:/data2 -w /workspace daisukekobayashi/darknet:gpu-cv darknet detector train work/obj.data work/XXXX.cfg yolov3-tiny.conv.15 -dont_show –map –clear 
 
-(この場合、mAPの計算をしない。clearオプション無しでmAPを計算するかもしれない。 
+(この場合、mAPの計算をしない。clearオプション無しでmAPを計算するかもしれない。 )
 
 mAPの計算 
 
