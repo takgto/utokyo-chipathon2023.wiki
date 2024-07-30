@@ -92,8 +92,12 @@ class_id = 2, name = car, ap = 16.41%   	 (TP = 246, FP = 179)
 Total Detection Time: 266 Seconds  
 
 ## darknetのdockerを使う場合  
+1. serverに繋ぐため専用のUSBを挿す。  
+2. PCのネットワーク設定でWifi → Wifi2 → 利用できるネットワークからeng.utを選んで接続。パスワードを聞かれるのでTAを呼ぶ。  
+3. 自分のPCでwork/XXX.cfgを用意しておく。　　
+
 ```bash
-Training 
+学習
 
 docker run --runtime=nvidia --rm -v $PWD:/workspace -v /data2:/data2 -w /workspace daisukekobayashi/darknet:gpu-cv darknet detector train work/obj.data work/XXXX.cfg yolov3-tiny.conv.15 -dont_show –map –clear 
 
