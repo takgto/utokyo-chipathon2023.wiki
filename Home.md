@@ -17,5 +17,4 @@
 - [Docker超入門](https://github.com/yutyan0119/utokyo-chipathon2023/wiki/Docker%E8%B6%85%E5%85%A5%E9%96%80).
 - [WSLとは](https://github.com/yutyan0119/utokyo-chipathon2023/wiki/WSL%E3%81%A8%E3%81%AF).
 - [FPGAとは](https://github.com/yutyan0119/utokyo-chipathon2023/wiki/FPGA%E3%81%A8%E3%81%AF).
-- [FPGA初期化手順(FPGAをきれいにしたい時)](https://github.com/yutyan0119/utokyo-chipathon2023/wiki/FPGA%E7%92%B0%E5%A2%83%E5%88%9D%E6%9C%9F%E5%8C%96%E6%89%8B%E9%A0%86).
 - [環境初期化手順(授業終了後の初期化手順)](https://github.com/takgto/utokyo-chipathon2023/wiki/%E7%92%B0%E5%A2%83%E5%88%9D%E6%9C%9F%E5%8C%96%E6%89%8B%E9%A0%86)
