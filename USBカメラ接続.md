@@ -8,6 +8,34 @@ code ~/Vitis-AI/examples/VART/yolov3
 `yolov3_video_subject1.cpp`のソースコードにカメラから映像を取得するコードを追加します。基にするソースコードをコピーし、ファイル名を例えば`yolov3_video_subject1_camera.cpp`等に変更してからコード編集すると安心です。  
 カメラ映像は640×480サイズにリサイズしてフレーム取得します。  
 
+まずは動画を読み込んでいる箇所を削除します。以下の行を削除します。  
+
+```bash
+    VideoCapture video;
+    if (!video.open(argv[2])) {
+      cout << "Fail to open specified video file:" << argv[2] << endl;
+      exit(-1);
+    }
+```
+
+代わりに、以下の行を追加します。  
+
+```bash
+    VideoCapture cap(0);//デバイスのオープン
+    cap.set(cv::CAP_PROP_FRAME_WIDTH, 640);
+    cap.set(cv::CAP_PROP_FRAME_HEIGHT, 480);
+
+次に、以下の行の`video`を`cap`に変更します。
+
+```bash
+        if (!video.read(img)) {
+```
+
+```bash
+        if (!cap.read(img)) {
+```
+
+
 最後に、映像入力を削除します。この修正はしなくてもカメラ画像を取得できますが、その場合は引数に不要な映像ファイル名が必要です。
 上記のthreadの修正でargv[2]を使用する箇所は削除されているはずです。main関数で引数のチェックをしている箇所を削除すれば、引数を１つ（xmodelのファイル名のみ）にすることができます。
   
