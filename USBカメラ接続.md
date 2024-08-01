@@ -8,7 +8,7 @@ code ~/Vitis-AI/examples/VART/yolov3
 `yolov3_video_subject1.cpp`のソースコードにカメラから映像を取得するコードを追加します。基にするソースコードをコピーし、ファイル名を例えば`yolov3_video_subject1_camera.cpp`等に変更してからコード編集すると安心です。  
 カメラ映像は640×480サイズにリサイズしてフレーム取得します。  
 
-まずは動画を読み込んでいる箇所を削除します。以下の行を削除します。  
+動画を読み込んでいる箇所を削除します。以下の行を削除します。  
 
 ```bash
     VideoCapture video;
@@ -18,22 +18,14 @@ code ~/Vitis-AI/examples/VART/yolov3
     }
 ```
 
-代わりに、以下の行を追加します。  
+代わりに、以下の行を追加します。USBカメラデバイスをオープンして、画像のサイズを設定しています。  
 
 ```bash
-    VideoCapture cap(0);//デバイスのオープン
-    cap.set(cv::CAP_PROP_FRAME_WIDTH, 640);
-    cap.set(cv::CAP_PROP_FRAME_HEIGHT, 480);
-
-次に、以下の行の`video`を`cap`に変更します。
-
-```bash
-        if (!video.read(img)) {
+    VideoCapture video(0);//デバイスのオープン
+    video.set(cv::CAP_PROP_FRAME_WIDTH, 640);
+    video.set(cv::CAP_PROP_FRAME_HEIGHT, 480);
 ```
 
-```bash
-        if (!cap.read(img)) {
-```
 
 
 最後に、映像入力を削除します。この修正はしなくてもカメラ画像を取得できますが、その場合は引数に不要な映像ファイル名が必要です。
