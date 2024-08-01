@@ -112,7 +112,7 @@ docker run --runtime=nvidia --rm -v $PWD:/workspace -v /data2:/data2 -w /workspa
 
 mAPの計算 
 
-docker run --runtime=nvidia --rm -v $PWD:/workspace -v /data2:/data2 -w /workspace daisukekobayashi/darknet:gpu-cv darknet detector map work/obj.data work/XXXX.cfg yolov3-tiny.conv.15 -dont_show -ext_output < work/val.txt > results.txt 
+docker run --runtime=nvidia --rm -v $PWD:/workspace -v /data2:/data2 -w /workspace daisukekobayashi/darknet:gpu-cv darknet detector map work/obj.data work/XXXX.cfg work/backup/XXXX_final.weights -dont_show -ext_output < work/val.txt > results.txt 
 
 ```
 
