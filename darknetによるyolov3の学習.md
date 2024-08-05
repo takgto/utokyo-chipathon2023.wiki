@@ -104,9 +104,12 @@ cp -r t_goto <自分の名前>
 7. <自分の名前>のディレクトリで以下の学習のコマンドを実行する。学習結果（*.weightsファイル）は<自分の名前>/work/backupにできる。  
 
 ```bash
+![image](https://github.com/user-attachments/assets/cebfd931-4899-4ec1-9a7e-c0e5dc12ffd2)
+
+
 学習（yolov3 tinyの場合）
 
-docker run --runtime=nvidia --rm -v $PWD:/workspace -v /data2:/data2 -w /workspace daisukekobayashi/darknet:gpu-cv darknet detector train work/obj.data work/XXXX.cfg yolov3-tiny.conv.15 -dont_show –map –clear 
+ work/XXXX.cfg yolov3-tiny.conv.15 -dont_show –map –clear 
 
 (この場合、mAPの計算をしない。clearオプション無しでmAPを計算するかもしれない。 )
 
