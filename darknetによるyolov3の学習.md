@@ -104,18 +104,15 @@ cp -r t_goto <自分の名前>
 7. <自分の名前>のディレクトリで以下の学習のコマンドを実行する。学習結果（*.weightsファイル）は<自分の名前>/work/backupにできる。  
 
 ```bash
-![image](https://github.com/user-attachments/assets/cebfd931-4899-4ec1-9a7e-c0e5dc12ffd2)
-
+docker run -v $PWD:/workspace/ -v /data2:/data2 -w /workspace -it compose-ubuntu /bin/bash  
 
 学習（yolov3 tinyの場合）
-
- work/XXXX.cfg yolov3-tiny.conv.15 -dont_show –map –clear 
+/workspace/darknet/darknet detector train work/obj.data work/yolov3-tiny.cfg yolov3-tiny.conv.15 -dont_show -gpus 4,5,6,7 -clear (最初から学習し直す時）
 
 (この場合、mAPの計算をしない。clearオプション無しでmAPを計算するかもしれない。 )
 
 mAPの計算 
-
-docker run --runtime=nvidia --rm -v $PWD:/workspace -v /data2:/data2 -w /workspace daisukekobayashi/darknet:gpu-cv darknet detector map work/obj.data work/XXXX.cfg work/backup/XXXX_final.weights -dont_show -ext_output < work/val.txt > results.txt 
+/workspace/darknet/darknet detector map work/obj.data work/yolov3-tiny.cfg work/backup/yolov3-tiny_last.weights -dont_show -ext_output -gpus 1,2,3,4,5 < work/val.txt > results.txt 
 
 ```
 
