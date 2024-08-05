@@ -56,8 +56,8 @@ cd ~/Vitis-AI/yolov3-dlab/scripts_tf2
 cp convert_yolov3.sh convert_yolov3_608.sh
 ```
 
-`convert_yolov3.sh`をVSCodeで開いて、ソースコードを修正します。
-VSCodeでWSL2のディレクトリを開きます。Ubuntuコンソールで以下のコマンドを入力すると、現在のディレクトリでVSCodeが開きます。
+`convert_yolov3.sh`をVSCodeで開いて、ソースコードを修正します。  
+Ubuntuコンソールに以下のコマンドを入力すると、現在のディレクトリでVSCodeが開きます。
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
