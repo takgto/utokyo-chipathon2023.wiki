@@ -118,9 +118,22 @@ docker run -v $PWD:/workspace/ -v /data2:/data2 -w /workspace -it compose-ubuntu
 /workspace/darknet/darknet/darknet detector train work/obj.data work/yolov3-tiny.cfg yolov3-tiny.conv.15 -dont_show -gpus 0,1,2,3 -clear (最初から学習し直す時）
 (-gpus <空いているGPUボードの番号、nvidia-smi コマンドで調べられる>)
 ```
-mAPの計算
+## mAPの計算
 ```bash 
 /workspace/darknet/darknet/darknet detector map work/obj.data work/yolov3-tiny.cfg work/backup/yolov3-tiny_last.weights -dont_show -ext_output -gpus 0,1,2,3 < work/val.txt > results.txt 
+```
+9. 結果のlocal（自分の） PCへの転送  
+## weights file  
+```bash
+scp -r student@10.8.233.96:/home/studnet/darknet/<自分の名前>/work/backup/XXXX_final (もしくは_last).weights <local directory>
+```
+## グラフ類  
+```bash
+scp -r student@10.8.233.96:/home/studnet/darknet/<自分の名前>/*.png <local directory>
+``` 
+## mAPの結果  
+```bash
+scp -r student@10.8.233.96:/home/studnet/darknet/<自分の名前>/results.txt <local directory>
 ```
 
 ## 次はモデル変換に進みます。[次のページへはここをクリック。](https://github.com/takgto/utokyo-chipathon2023/wiki/%E3%83%A2%E3%83%87%E3%83%AB%E5%A4%89%E6%8F%9B)
