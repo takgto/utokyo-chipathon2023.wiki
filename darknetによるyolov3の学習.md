@@ -102,17 +102,25 @@ cp -r t_goto <自分の名前>
 ```
 6. <自分の名前>/workに自分のXXX.cfgファイルをコピーする。  
 7. <自分の名前>のディレクトリで以下の学習のコマンドを実行する。学習結果（*.weightsファイル）は<自分の名前>/work/backupにできる。  
-
+8. docker psを実行して次の状態だったら、  
+![image](https://github.com/user-attachments/assets/09ecc748-cbb3-4034-acc6-04e60396c959)  
+```bash
+docker attach <ID, この場合a9602fa5cb02>  
+```
+そうでなれけば
+</br>
 ```bash
 docker run -v $PWD:/workspace/ -v /data2:/data2 -w /workspace -it compose-ubuntu /bin/bash  
+```
+を実行してDockerを立ち上げる。  
 
 学習（yolov3 tinyの場合）
-/workspace/darknet/darknet detector train work/obj.data work/yolov3-tiny.cfg yolov3-tiny.conv.15 -dont_show -gpus 4,5,6,7 -clear (最初から学習し直す時）
+/workspace/darknet/darknet/darknet detector train work/obj.data work/yolov3-tiny.cfg yolov3-tiny.conv.15 -dont_show -gpus 0,1,2,3 -clear (最初から学習し直す時）
 
 (この場合、mAPの計算をしない。clearオプション無しでmAPを計算するかもしれない。 )
 
 mAPの計算 
-/workspace/darknet/darknet detector map work/obj.data work/yolov3-tiny.cfg work/backup/yolov3-tiny_last.weights -dont_show -ext_output -gpus 1,2,3,4,5 < work/val.txt > results.txt 
+/workspace/darknet/darknet detector map work/obj.data work/yolov3-tiny.cfg work/backup/yolov3-tiny_last.weights -dont_show -ext_output -gpus 0,1,2,3 < work/val.txt > results.txt 
 
 ```
 
