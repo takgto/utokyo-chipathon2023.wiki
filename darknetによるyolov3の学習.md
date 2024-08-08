@@ -123,15 +123,15 @@ docker run -v $PWD:/workspace/ -v /data2:/data2 -w /workspace -it compose-ubuntu
 /workspace/darknet/darknet/darknet detector map work/obj.data work/yolov3-tiny.cfg work/backup/yolov3-tiny_last.weights -dont_show -ext_output -gpus 0,1,2,3 < work/val.txt > results.txt 
 ```
 9. 結果のlocal（自分の） PCへの転送  
-## weights file  
+### weights file  
 ```bash
 scp -r student@10.8.233.96:/home/studnet/darknet/<自分の名前>/work/backup/XXXX_final (もしくは_last).weights <local directory>
 ```
-## グラフ類  
+### グラフ類  
 ```bash
 scp -r student@10.8.233.96:/home/studnet/darknet/<自分の名前>/*.png <local directory>
 ``` 
-## mAPの結果  
+### mAPの結果  
 ```bash
 scp -r student@10.8.233.96:/home/studnet/darknet/<自分の名前>/results.txt <local directory>
 ```
