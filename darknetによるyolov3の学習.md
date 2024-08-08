@@ -114,13 +114,14 @@ docker run -v $PWD:/workspace/ -v /data2:/data2 -w /workspace -it compose-ubuntu
 
 8. <自分の名前>のディレクトリで以下の学習のコマンドを実行する。学習結果（*.weightsファイル）は<自分の名前>/work/backupにできる
 ```bash
-学習（yolov3 tinyの場合）
-/workspace/darknet/darknet/darknet detector train work/obj.data work/yolov3-tiny.cfg yolov3-tiny.conv.15 -dont_show -gpus 0,1,2,3 -clear (最初から学習し直す時）
-(-gpus <空いているGPUボードの番号、nvidia-smi コマンドで調べられる>)
+### 学習（yolov3 tinyの場合）
+/workspace/darknet/darknet detector train work/obj.data work/yolov3-tiny.cfg yolov3-tiny.conv.15 -dont_show -gpus 0,1,2,3 -clear 
+-clear: 最初から学習し直す時  
+-gpus <空いているGPUボードの番号、nvidia-smi コマンドで調べられる>  
 ```
-## mAPの計算
+### mAPの計算
 ```bash 
-/workspace/darknet/darknet/darknet detector map work/obj.data work/yolov3-tiny.cfg work/backup/yolov3-tiny_last.weights -dont_show -ext_output -gpus 0,1,2,3 < work/val.txt > results.txt 
+/workspace/darknet/darknet detector map work/obj.data work/yolov3-tiny.cfg work/backup/yolov3-tiny_last.weights -dont_show -ext_output -gpus 0,1,2,3 < work/val.txt > results.txt 
 ```
 9. 結果のlocal（自分の） PCへの転送  
 ### weights file  
