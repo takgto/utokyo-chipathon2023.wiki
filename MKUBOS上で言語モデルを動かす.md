@@ -95,10 +95,7 @@ MenuのSettings--> X11のtab--> X11 remote accessをfullにする。
 
 また、MobaXtermを閉じてしまうとVitisのGUIが開かない場合があります。MobaXtermを開いたままコマンドを打ってVitisを使ってください。  
 
-
-
-
-## 3. swanアプリケーションプロジェクトを作る
+## 3. カスタムプラットフォームを作る
 最初に、CPUで動かすホストプログラムとFPGAに生成するカーネルを統括するアプリケーションプロジェクトを作成します。  
 アプリケーションプロジェクト用のディレクトリを作成します。  
 ```bash
@@ -113,15 +110,45 @@ vitis &
 ワークスペース ディレクトリとして`mkubos_custom_pkg`ディレクトリを選択します。  
 
 新しいプラットフォーム プロジェクトを作成します。  
-[File] → [New] → [Platform Project] をクリックし、プラットフォーム プロジェクトを作成します。  
+[Create platform project]または[File] → [New] → [Platform Project] をクリックし、プラットフォーム プロジェクトを作成します。  
 プロジェクト名を入力します。この例の場合、「mkubos_custom」と入力します。[Next] をクリックします。  
 [Platform] ページで次を実行します。  
-[Browse] ボタンをクリックし、mkubos_custom_platform.xsa を選択します。  
+[Browse] ボタンをクリックし、mkubos_cutom_pkgディレクトリにあるsystem_wrapper.xsa を選択します。  
 オペレーティング システムを [linux] に設定します。  
 プロセッサを [psu_cortexa53] に設定します。  
 アーキテクチャを [64-bit] に設定します。  
 [Generate boot components]: オフ。ここでは、PetaLinux で生成されたブートコンポーネントを使用します。  
 [Finish] をクリックします。  
+
+[mkubos_swan]タブでソフトウェア設定を指定します。    
+[linux on psu_cortexa53]を選択し、[Browse] ボタンを使用して次のようにファイルおよびディレクトリを選択します。  
+[Bif file]: ドロップダウン アイコンをクリックして、[Generate BIF] を選択します。  
+[Boot Components Directory]: mkubos_custom_pkg/pfm/boot を選択し、[OK] をクリックします。  
+[FAT32 Partition Directory]: mkubos_custom_pkg/pfm/sd_dir を選択し、[OK] をクリックします。  
+
+[Explorer]タブで mkubos_customと書いてあるところを触り、[Build] ボタン（トンカチのボタン）をクリックしてプラットフォームを生成します。  
+
+## 3. swanアプリケーションプロジェクトを作る
+いよいよFPGAのプロジェクトを作成します。  
+mkubos_swanディレクトリに戻り、アプリケーションプロジェクト用のディレクトリを作ります。同じ名前ですが、mkubos_swanがいいのではないかと思います。他の名前でもいいです。  
+```bash
+cd ..
+mkdir mkubos_swan 
+cd mkubos_swan
+```
+
+mkubos_swanディレクトリで、Vitisを起動します。  
+```bash
+vitis -workspace .
+```
+Vitisが起動したら、まず`Add Custom Platform`を選択します。  
+`＋`ボタンを押して、`mkubos_custom_pkg/mkubos_custom`ディレクトリに移動して、`Open`を押します。`OK`を押して閉じます。  
+
+`Create Application Project`を選択します。  
+`Next`を押した後、先程追加したプラットフォームの`mkubos_custom`を選択します。  
+Application Project Name を swan にします。この時、System project nameは自動的に swan_system になります。  
+`Sysroot Path`に配布した`mkubos_custom_pkg/sysroots/cortexa72-cortexa53-xilinx-linux`を選択してください。`Root FS`、`Kernel Image`は空欄で大丈夫です。  
+`Empty Application`を選択して`Finish`を押します。  
 
 ## 4. ビットストリームをビルドする
 
