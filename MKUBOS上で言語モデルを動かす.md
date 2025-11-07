@@ -39,7 +39,7 @@ chmod u+x sdk.sh
 以下のコマンドでswanをクローンします。  
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
-git clone git@github.com:turingmotors/swan.git
+git clone https://github.com/turingmotors/swan.git
 ```
 
 swanディレクトリに移動します。  
