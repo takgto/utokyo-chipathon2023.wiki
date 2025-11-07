@@ -151,6 +151,7 @@ Application Project Name を swan にします。この時、System project name
 `Empty Application`を選択して`Finish`を押します。  
 
 ## 4. ビットストリームをビルドする
+左上の Explorer から swan_kernels/src を右クリックし、Import Sources を選択します。すると選択ウィンドウが開くので、Browse… で swanリポジトリの srcディレクトリを選択し、kernel_*.cppと名前の付くファイルを追加します。
 
 ## 5. ホストプログラムをビルドする
 
