@@ -8,16 +8,32 @@ swanは、上記サイトの著者が作成した言語モデル（LLM）です�
 FPGAに実装して実行すると、PCで行った場合と比べてかなり遅いです。最後に速度が表示されるので、できるだけ早くなるよう改善してみてください。  
 
 ## 0. ファイルを準備する
-TAに「MKUBOS上でswanを動かしたい」と伝えてもらえたら、以下のファイルとMKUBOSの基板をお渡しします。
-* sysroots.tar.gz
-* mkubos_custom.zip
-MKUBOSの基板には、SDカードが既に入っているので、そのカードからブートしてください。  
+TAに「MKUBOS上でswanを動かしたい」と伝えてもらえたら、カスタムプラットフォーム用パッケージとsysrootsディレクトリと、MKUBOSの基板をお渡しします。
+MKUBOSの基板には、既にSDカードイメージが書き込まれているSDカードが既に入っているので、そのカードからブートしてください。  
 
 - 作業はUbuntuで行います。Dockerの起動は不要です。ホームにswan用のディレクトリを作って始めるといいかもしれません。
 ```bash
-mkdir swan
+mkdir mkubos_swan
+cd mkubos_swan
 ```
 等。  
+
+- 渡したプラットフォームとsysrootsはGUIまたは`cp`コマンドを使ってUbuntuに移動させます。`.tar.gz`ファイルは以下のように`tar`コマンドで解凍します。  
+```bash
+sudo tar -zxvf swan-test-pkg.tar.gz
+```
+解凍すると、software-componentディレクトリが出てきます。ディレクトリの名前をmkubos_custom_pkgにリネームします。  
+
+mkubos_custom_pkgに移動して、権限を付与します。  
+```bash
+chmod u+x sdk.sh
+```
+
+以下のコマンドを実行して、sysrootディレクトリを生成します。  
+```bash
+./sdk.sh -d .
+```
+途中で「続けますか？」と聞いてくるので`y`と答えてください。  
 
 ## 1. swanのクローン
 以下のコマンドでswanをクローンします。  
@@ -56,7 +72,56 @@ swanのソースコードの内容についてはここでは触れません。
 [言語モデルを高位合成でFPGAに実装してみた](https://zenn.dev/turing_motors/articles/82505880d27d65)  
 最初にも示したこのサイトに詳細が書かれているので読んでみてください。  
 
+## 3. プラットフォームプロジェクトを作る
+mkubos_custom_pkgディレクトリに移動し、Vitisを起動します。  
+KV260のサイトで使っているVitisと、PCに入れているVitisのバージョンが異なるため、`vitis &`で起動します。  
+```bash
+cd mkubos_custom_pkg
+vitis &
+```
+
+- Vitisが開かない時はMobaXtermでVitisのGUIを開く設定ができていない可能性があります。以下の作業を行ってください。  
+
+Mobaxtermで`start local terminal`ボタンをクリック  
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/22813874-2a0a-4dfc-afe0-5cdddb732790)
+表示されるDISPLAY環境変数を以下のように設定する。  
+```bash
+export DISPLAY=192.168.2.228:0.0 
+```
+  
+MobaXtermの設定を変更する  
+MenuのSettings--> X11のtab--> X11 remote accessをfullにする。  
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e2bb3f6e-4c44-400a-a24b-a7cd22b85741)
+
+また、MobaXtermを閉じてしまうとVitisのGUIが開かない場合があります。MobaXtermを開いたままコマンドを打ってVitisを使ってください。  
+
+
+
+
 ## 3. swanアプリケーションプロジェクトを作る
+最初に、CPUで動かすホストプログラムとFPGAに生成するカーネルを統括するアプリケーションプロジェクトを作成します。  
+アプリケーションプロジェクト用のディレクトリを作成します。  
+```bash
+mkdir mkubos_swan
+cd mkubos_swan
+```
+
+以下のコマンドを使ってVitisを起動してください。  
+```bash
+vitis &
+```
+ワークスペース ディレクトリとして`mkubos_custom_pkg`ディレクトリを選択します。  
+
+新しいプラットフォーム プロジェクトを作成します。  
+[File] → [New] → [Platform Project] をクリックし、プラットフォーム プロジェクトを作成します。  
+プロジェクト名を入力します。この例の場合、「mkubos_custom」と入力します。[Next] をクリックします。  
+[Platform] ページで次を実行します。  
+[Browse] ボタンをクリックし、mkubos_custom_platform.xsa を選択します。  
+オペレーティング システムを [linux] に設定します。  
+プロセッサを [psu_cortexa53] に設定します。  
+アーキテクチャを [64-bit] に設定します。  
+[Generate boot components]: オフ。ここでは、PetaLinux で生成されたブートコンポーネントを使用します。  
+[Finish] をクリックします。  
 
 ## 4. ビットストリームをビルドする
 
