@@ -8,19 +8,21 @@ swanは、上記サイトの著者が作成した言語モデル（LLM）です�
 FPGAに実装して実行すると、PCで行った場合と比べてかなり遅いです。最後に速度が表示されるので、できるだけ早くなるよう改善してみてください。  
 
 ## 0. ファイルを準備する
-TAに「MKUBOS上でswanを動かしたい」と伝えてもらえたら、カスタムプラットフォーム用パッケージとsysrootsディレクトリと、MKUBOSの基板をお渡しします。
+TAに「MKUBOS上でswanを動かしたい」と伝えてもらえたら、以下の必要なファイルとMKUBOSの基板をお渡しします。  
+* カスタムプラットフォーム用パッケージ`mkubos-swan-pkg.tar.gz`
+* デバイスツリー`swan.dtbo`
 MKUBOSの基板には、既にSDカードイメージが書き込まれているSDカードが既に入っているので、そのカードからブートしてください。  
 
-- 作業はUbuntuで行います。Dockerの起動は不要です。ホームにswan用のディレクトリを作って始めるといいかもしれません。
+作業はUbuntuで行います。Dockerの起動は不要です。ホームにswan用のディレクトリを作って始めるといいかもしれません。
 ```bash
 mkdir mkubos_swan
 cd mkubos_swan
 ```
 等。  
 
-- 渡したプラットフォームとsysrootsはGUIまたは`cp`コマンドを使ってUbuntuに移動させます。`.tar.gz`ファイルは以下のように`tar`コマンドで解凍します。  
+渡したファイルはGUIまたは`cp`コマンドを使ってUbuntuに移動させます。`.tar.gz`ファイルは以下のように`tar`コマンドで解凍します。  
 ```bash
-sudo tar -zxvf swan-test-pkg.tar.gz
+sudo tar -zxvf mkubos-swan-pkg.tar.gz
 ```
 解凍すると、software-componentディレクトリが出てきます。ディレクトリの名前をmkubos_custom_pkgにリネームします。  
 
@@ -39,7 +41,7 @@ chmod u+x sdk.sh
 以下のコマンドでswanをクローンします。  
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
-git clone https://github.com/turingmotors/swan.git
+git clone git@github.com:turingmotors/swan.git
 ```
 
 swanディレクトリに移動します。  
@@ -126,7 +128,7 @@ vitis &
 [Boot Components Directory]: mkubos_custom_pkg/pfm/boot を選択し、[OK] をクリックします。  
 [FAT32 Partition Directory]: mkubos_custom_pkg/pfm/sd_dir を選択し、[OK] をクリックします。  
 
-[Explorer]タブで mkubos_customと書いてあるところを触り、[Build] ボタン（トンカチのボタン）をクリックしてプラットフォームを生成します。  
+[Explorer]タブで mkubos_customと書いてあるところを触り、[Build] ボタン（金槌のボタン）をクリックしてプラットフォームを生成します。  
 
 ## 3. swanアプリケーションプロジェクトを作る
 いよいよFPGAのプロジェクトを作成します。  
@@ -151,12 +153,49 @@ Application Project Name を swan にします。この時、System project name
 `Empty Application`を選択して`Finish`を押します。  
 
 ## 4. ビットストリームをビルドする
-左上の Explorer から swan_kernels/src を右クリックし、Import Sources を選択します。すると選択ウィンドウが開くので、Browse… で swanリポジトリの srcディレクトリを選択し、kernel_*.cppと名前の付くファイルを追加します。
+左上の Explorer から swan_kernels/src を右クリックし、Import Sources を選択します。すると選択ウィンドウが開くので、Browse… で swan/srcディレクトリを選択し、kernel_*.cppと名前の付くファイルを追加します。  
+ファイルを追加できたら、左上のExplorerから swan_kernels/swan_kernels.prj を選択し、丸いアイコンの Add Hardware Functionsを押してkernel_*と名の付く関数を選択します。  
+カーネル関数を指定出来たら、左上のExplorerのswan_system_hw_link/swan_system_hw_link.prjをダブルクリックします。swan_system_hw_linkタブが開くので、右上のActive build configurationをHardwareに変更して、金槌のアイコンをクリックしてビットストリームのビルドを開始します。これには数分掛かります。  
+ビルドが完了すると、swan_system_hw_link/Hardware 以下に binary_container_1.xclbinが生成されています。これがビットストリームです。  
 
 ## 5. ホストプログラムをビルドする
+左上のExplorerで、swan/src を右クリックし、Import Sources を選択します。swan/srcディレクトリを選択し、kernel_*i以外の関数を追加します。  
+左上のExplorerのswan/swan.prjをダブルクリックした後、金槌アイコンをクリックしてホストプログラムをビルドします。  
+ビルドが完了すると、swan/Hardware以下に実行ファイルが生成されます。  
 
 ## 6. MKUBOSに各種ファイルを転送する
+scpコマンドを用いて、MKUBOSに以下のファイルを転送します。  
+* mkubos_swan/swan/Hardware/swan
+* mkubos_swan/swan_system_hw_link/Hardware/binary_container_1.xclbin をbinary_container_1.bin にリネームしたもの
+* swan.dtbo (渡したファイル)
+* modelディレクトリ
+
+MKUBOSをシリアルとイーサネットで接続します。  
+MobaXtermを起動して、まずシリアルでログインします。  
+ログインID：petalinux
+パスワード：petalinux
+
+アドレスを指定します。  
+```bash
+sudo ifconfig eth0 192.168.1.100 netmask 255.255.255.0 up
+```
+
+転送には以下のコマンドを使ってください。  
+```bash
+scp swan petalinux@192.168.137.67:~
+scp binary_container_1.bin petalinux@192.168.137.67:~
+scp swan.dtbo petalinux@192.168.137.67:~
+scp -r model petalinux@192.168.137.67:~
+```
 
 ## 7. MKUBOSににswanハードウェアを生成する
+以下のコマンドを使ってハードウェアを生成します。  
+```bash
+sudo fpgautil -b binary_container_1.bin -o swan.dtbo
+```
 
 ## 8. swan on FPGAを実行する
+以下のコマンドでswanを実行します。  
+```bash
+./swan
+```
