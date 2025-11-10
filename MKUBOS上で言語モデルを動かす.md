@@ -52,6 +52,7 @@ chmod u+x sdk.sh
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
+cd ~/mkubos_swan
 git clone git@github.com:turingmotors/swan.git
 ```
 
