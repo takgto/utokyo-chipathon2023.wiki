@@ -17,7 +17,8 @@ MKUBOSの基板には、既にSDカードイメージが書き込まれている
 * デバイスツリー`swan.dtbo`
 
 作業はUbuntu(WSL2)で行います。Dockerの起動は不要です。ホームにswan用のディレクトリを作って始めるといいかもしれません。  
-![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)  
+
+![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
 mkdir mkubos_swan
 cd mkubos_swan
