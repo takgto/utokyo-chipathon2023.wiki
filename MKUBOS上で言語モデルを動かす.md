@@ -9,7 +9,7 @@ FPGAに実装して実行すると、PCで行った場合と比べてかなり�
 
 ## 0. ファイルを準備する
 TAに「MKUBOS上でswanを動かしたい」と伝えてもらえたら、MKUBOSの基板をお渡しします。  
-MKUBOSの基板には、既にSDカードイメージが書き込まれているSDカードが既に入っているので、そのカードからブートしてください。  
+MKUBOSの基板には、既にSDカードイメージが書き込まれているSDカードが入っているので、電源を入れるとそのカードからブートします。  
 
 以下のグーグルドライブに必要なファイルが置いてあります。ダウンロードして使ってください。  
 [MKUBOS_swan[(https://drive.google.com/drive/folders/1OPNL9sytIqirgpBulz1wJrSdZ-ruGaMc)  
