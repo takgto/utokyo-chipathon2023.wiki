@@ -94,7 +94,8 @@ swanのソースコードの内容についてはここでは触れません。
 mkubos_custom_pkgディレクトリに移動し、Vitisを起動します。  
 KV260のサイトで使っているVitisと、PCに入れているVitisのバージョンが異なるため、`vitis &`で起動します。  
 
-![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)```bash
+![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
+```bash
 cd mkubos_custom_pkg
 vitis &
 ```
@@ -114,7 +115,7 @@ MenuのSettings--> X11のtab--> X11 remote accessをfullにする。
 
 また、MobaXtermを閉じてしまうとVitisのGUIが開かない場合があります。MobaXtermを開いたままコマンドを打ってVitisを使ってください。  
 
-## 3. カスタムプラットフォームを作る
+## 4. カスタムプラットフォームを作る
 最初に、CPUで動かすホストプログラムとFPGAに生成するカーネルを統括するアプリケーションプロジェクトを作成します。  
 アプリケーションプロジェクト用のディレクトリを作成します。  
 
@@ -150,7 +151,7 @@ vitis &
 
 [Explorer]タブで mkubos_customと書いてあるところを触り、[Build] ボタン（金槌のボタン）をクリックしてプラットフォームを生成します。  
 
-## 3. swanアプリケーションプロジェクトを作る
+## 5. swanアプリケーションプロジェクトを作る
 いよいよFPGAのプロジェクトを作成します。  
 mkubos_swanディレクトリに戻り、アプリケーションプロジェクト用のディレクトリを作ります。同じ名前ですが、mkubos_swanがいいのではないかと思います。他の名前でもいいです。  
 
@@ -176,18 +177,18 @@ Application Project Name を swan にします。この時、System project name
 `Sysroot Path`に配布した`mkubos_custom_pkg/sysroots/cortexa72-cortexa53-xilinx-linux`を選択してください。`Root FS`、`Kernel Image`は空欄で大丈夫です。  
 `Empty Application`を選択して`Finish`を押します。  
 
-## 4. ビットストリームをビルドする
+## 6. ビットストリームをビルドする
 左上の Explorer から swan_kernels/src を右クリックし、Import Sources を選択します。すると選択ウィンドウが開くので、Browse… で swan/srcディレクトリを選択し、kernel_*.cppと名前の付くファイルを追加します。  
 ファイルを追加できたら、左上のExplorerから swan_kernels/swan_kernels.prj を選択し、丸いアイコンの Add Hardware Functionsを押してkernel_*と名の付く関数を選択します。  
 カーネル関数を指定出来たら、左上のExplorerのswan_system_hw_link/swan_system_hw_link.prjをダブルクリックします。swan_system_hw_linkタブが開くので、右上のActive build configurationをHardwareに変更して、金槌のアイコンをクリックしてビットストリームのビルドを開始します。これには数分掛かります。  
 ビルドが完了すると、swan_system_hw_link/Hardware 以下に binary_container_1.xclbinが生成されています。これがビットストリームです。  
 
-## 5. ホストプログラムをビルドする
+## 7. ホストプログラムをビルドする
 左上のExplorerで、swan/src を右クリックし、Import Sources を選択します。swan/srcディレクトリを選択し、kernel_*i以外の関数を追加します。  
 左上のExplorerのswan/swan.prjをダブルクリックした後、金槌アイコンをクリックしてホストプログラムをビルドします。  
 ビルドが完了すると、swan/Hardware以下に実行ファイルが生成されます。  
 
-## 6. MKUBOSに各種ファイルを転送する
+## 8. MKUBOSに各種ファイルを転送する
 scpコマンドを用いて、MKUBOSに以下のファイルを転送します。  
 * mkubos_swan/swan/Hardware/swan
 * mkubos_swan/swan_system_hw_link/Hardware/binary_container_1.xclbin をbinary_container_1.bin にリネームしたもの
@@ -216,7 +217,7 @@ scp swan.dtbo petalinux@192.168.137.67:~
 scp -r model petalinux@192.168.137.67:~
 ```
 
-## 7. MKUBOSににswanハードウェアを生成する
+## 9. MKUBOSににswanハードウェアを生成する
 以下のコマンドを使ってハードウェアを生成します。  
 
 ![serial小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/14abc4b9-0c4a-4e88-8822-065579c94fa0)
@@ -224,7 +225,7 @@ scp -r model petalinux@192.168.137.67:~
 sudo fpgautil -b binary_container_1.bin -o swan.dtbo
 ```
 
-## 8. swan on FPGAを実行する
+## 10. swan on FPGAを実行する
 以下のコマンドでswanを実行します。  
 
 ![serial小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/14abc4b9-0c4a-4e88-8822-065579c94fa0)
