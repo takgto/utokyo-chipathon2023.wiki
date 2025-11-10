@@ -31,6 +31,7 @@ sudo tar -zxvf mkubos-swan-pkg.tar.gz
 
 mkubos_custom_pkgに移動して、権限を付与します。  
 ```bash
+cd mkubos_custom_pkg
 chmod u+x sdk.sh
 ```
 
