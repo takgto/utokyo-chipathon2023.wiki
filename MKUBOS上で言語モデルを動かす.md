@@ -12,7 +12,7 @@ TAに「MKUBOS上でswanを動かしたい」と伝えてもらえたら、MKUBO
 MKUBOSの基板には、既にSDカードイメージが書き込まれているSDカードが入っているので、電源を入れるとそのカードからブートします。  
 
 以下のグーグルドライブに必要なファイルが置いてあります。ダウンロードして使ってください。  
-[MKUBOS_swan[(https://drive.google.com/drive/folders/1OPNL9sytIqirgpBulz1wJrSdZ-ruGaMc)  
+[MKUBOS_swan](https://drive.google.com/drive/folders/1OPNL9sytIqirgpBulz1wJrSdZ-ruGaMc)  
 * カスタムプラットフォーム用パッケージ`mkubos-swan-pkg.tar.gz`
 * デバイスツリー`swan.dtbo`
 
