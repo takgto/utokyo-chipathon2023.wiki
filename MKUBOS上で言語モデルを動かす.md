@@ -26,18 +26,22 @@ cd mkubos_swan
 等。  
 
 渡したファイルはGUIまたは`cp`コマンドを使ってUbuntuに移動させます。`.tar.gz`ファイルは以下のように`tar`コマンドで解凍します。  
-```bash
+
+![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)```bash
 sudo tar -zxvf mkubos-swan-pkg.tar.gz
 ```
 解凍すると、software-componentディレクトリが出てきます。ディレクトリの名前をmkubos_custom_pkgにリネームします。  
 
 mkubos_custom_pkgに移動して、権限を付与します。  
-```bash
+
+![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)```bash
 cd mkubos_custom_pkg
 chmod u+x sdk.sh
 ```
 
 以下のコマンドを実行して、sysrootディレクトリを生成します。  
+
+![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
 ./sdk.sh -d .
 ```
@@ -45,17 +49,20 @@ chmod u+x sdk.sh
 
 ## 1. swanのクローン
 以下のコマンドでswanをクローンします。  
+
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
 git clone git@github.com:turingmotors/swan.git
 ```
 
 swanディレクトリに移動します。  
+
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
 cd swan
 ```
 swanのREADMEにある、以下のコマンドを使用して`model`ディレクトリを作ってください。  
+
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
 mkdir model
@@ -83,7 +90,8 @@ swanのソースコードの内容についてはここでは触れません。
 ## 3. プラットフォームプロジェクトを作る
 mkubos_custom_pkgディレクトリに移動し、Vitisを起動します。  
 KV260のサイトで使っているVitisと、PCに入れているVitisのバージョンが異なるため、`vitis &`で起動します。  
-```bash
+
+![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)```bash
 cd mkubos_custom_pkg
 vitis &
 ```
@@ -106,12 +114,15 @@ MenuのSettings--> X11のtab--> X11 remote accessをfullにする。
 ## 3. カスタムプラットフォームを作る
 最初に、CPUで動かすホストプログラムとFPGAに生成するカーネルを統括するアプリケーションプロジェクトを作成します。  
 アプリケーションプロジェクト用のディレクトリを作成します。  
-```bash
+
+![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)```bash
 mkdir mkubos_swan
 cd mkubos_swan
 ```
 
 以下のコマンドを使ってVitisを起動してください。  
+
+![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
 vitis &
 ```
@@ -139,6 +150,8 @@ vitis &
 ## 3. swanアプリケーションプロジェクトを作る
 いよいよFPGAのプロジェクトを作成します。  
 mkubos_swanディレクトリに戻り、アプリケーションプロジェクト用のディレクトリを作ります。同じ名前ですが、mkubos_swanがいいのではないかと思います。他の名前でもいいです。  
+
+![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
 cd ..
 mkdir mkubos_swan 
@@ -146,6 +159,8 @@ cd mkubos_swan
 ```
 
 mkubos_swanディレクトリで、Vitisを起動します。  
+
+![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
 vitis -workspace .
 ```
@@ -182,11 +197,15 @@ MobaXtermを起動して、まずシリアルでログインします。
 パスワード：petalinux
 
 アドレスを指定します。  
+
+![serial小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/14abc4b9-0c4a-4e88-8822-065579c94fa0)
 ```bash
 sudo ifconfig eth0 192.168.1.100 netmask 255.255.255.0 up
 ```
 
 転送には以下のコマンドを使ってください。  
+
+![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
 scp swan petalinux@192.168.137.67:~
 scp binary_container_1.bin petalinux@192.168.137.67:~
@@ -196,12 +215,16 @@ scp -r model petalinux@192.168.137.67:~
 
 ## 7. MKUBOSににswanハードウェアを生成する
 以下のコマンドを使ってハードウェアを生成します。  
+
+![serial小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/14abc4b9-0c4a-4e88-8822-065579c94fa0)
 ```bash
 sudo fpgautil -b binary_container_1.bin -o swan.dtbo
 ```
 
 ## 8. swan on FPGAを実行する
 以下のコマンドでswanを実行します。  
+
+![serial小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/14abc4b9-0c4a-4e88-8822-065579c94fa0)
 ```bash
 ./swan
 ```
