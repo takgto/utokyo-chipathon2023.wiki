@@ -25,7 +25,7 @@ mkdir kv260_swan
 
 ### swanのPCでの動作確認
 - FPGAによるLLM推論：Swanの章でswanのREADMEにあるコマンドがサイトには記載されていません。  
-swanをクローン（`git clone git@github.com:turingmotors/swan.git`）してswanディレクトリに移動（`cd swan`）後、以下のコマンドを使用して`model`ディレクトリを作ってください。  
+swanをクローン（`git clone git@github.com:turingmotors/swan.git`がうまくいかない時は`git clone https://github.com/turingmotors/swan.git`を試してみてください）してswanディレクトリに移動（`cd swan`）後、以下のコマンドを使用して`model`ディレクトリを作ってください。  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
