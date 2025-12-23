@@ -5,7 +5,7 @@
 
 まずは上記サイトの通りにswanをPC上で動作確認します。Xilinxのプラットフォームは授業用KV260のものがあるのでそれを用います。Xilinxチュートリアルはやらなくていいです。  
 プラットフォームとsysrootsは以下のドライブにあります。ダウンロードして使ってください。  
-![KV260_swan](https://drive.google.com/drive/my-drive)  
+![KV260_swan](https://drive.google.com/drive/folders/1lS4cJtz-gYzL9CIdsF9pntPcUTuAo1Ev?usp=drive_link)  
 kv260_customディレクトリの代わりに渡したプラットフォームのディレクトリを指定してください。  
 （Xilinxチュートリアルをやってもいいです。Xilinxチュートリアル用のSDカードもあります。このページの下の方に注意点等が書いてあるので参考にしてください）  
 基本的には上記サイトの通りに進めれば実装できますが、そのままやるとエラーになるところがあります。
