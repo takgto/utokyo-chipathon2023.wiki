@@ -18,6 +18,10 @@ swanはKV260で動作しますが、とても遅いです。改善して早く�
 ```bash
 sudo tar -zxvf sysroots.tar.gz
 ```
+`kv260_custom_platform.zip`は以下のコマンドで解凍してください。  
+```bash
+unzip kv260_custom_platform.zip
+```
 
 - インストールしてあるVitisとVivadoは2022.1です。サイトのやり方ではvitisコマンドに-classicオプションをつけていますが、不要です。    
 
