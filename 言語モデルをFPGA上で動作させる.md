@@ -130,14 +130,14 @@ Loaded to Slot 0と出れば成功です。
 ### 7. 改良するためには、
 主に応答速度を改良するには、次の方法があると思います。
 
-1. HLSプラグマ最適化
-#pragma HLS PIPELINE：ループのパイプライン化
-#pragma HLS UNROLL：ループ展開で並列度向上
-#pragma HLS ARRAY_PARTITION：BRAMの並列アクセス
-II（Initiation Interval）の改善
+1. HLSプラグマ最適化 
+* #pragma HLS PIPELINE：ループのパイプライン化
+* #pragma HLS UNROLL：ループ展開で並列度向上
+* #pragma HLS ARRAY_PARTITION：BRAMの並列アクセス
+* II（Initiation Interval）の改善
 
-2. カーネル統合 + Dataflow化
-現在は各カーネルが完全に終わってから次のカーネルが開始、中間データは毎回DRAMに書き戻しているので効率いいとは言えません。
+2. カーネル統合 + Dataflow化 
+現在は各カーネルが完全に終わってから次のカーネルが開始、中間データは毎回DRAMに書き戻しているので効率いいとは言えません。 
 <img width="734" height="211" alt="image" src="https://github.com/user-attachments/assets/7e945efb-157a-49af-bf66-4514a8a4910d" />
 
 <img width="728" height="229" alt="image" src="https://github.com/user-attachments/assets/ecd549c0-541e-4a9f-948c-fa32e512cbae" />  
@@ -145,7 +145,7 @@ II（Initiation Interval）の改善
 * 各処理が重なって動作（パイプライン） 
 * 中間データはFIFO経由（DRAM不要）
 
-3. タイリング + オンチップバッファ
+3. タイリング + オンチップバッファ 
 大きな行列を小さなタイル（ブロック）に分割し、タイル単位で処理する。
 行列演算を小ブロックに分割し、BRAMにタイルをキャッシュしてDRAMアクセス回数を削減。
 これは、
