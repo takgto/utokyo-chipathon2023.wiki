@@ -5,7 +5,18 @@
 
 TAにKV260でswanをやりたいと伝えてもらえれば必要ファイルをお渡しします。Xilinxチュートリアルで作成するファイルを渡すのでこちらを利用してください。  
 - `kv260_custom_pkg`ディレクトリ（`kv260_custom`と`sysroots`が入っています）  
-- `pl.dtbo`（デバイスツリー）  
+- `pl.dtbo`（デバイスツリー）
+
+以下、次の手順で言語モデルを作成してください。  
+
+1. Vitisの起動  
+```bash
+mkdir kv260_swan
+cd kv260_swan
+vitis
+``` 
+
+
 
 [swanアプリケーションプロジェクトを作る]の章で、Vitis起動後、チュートリアルで作成した`kv260_custom`ディレクトリを指定するところで`kv260_custom_pkg/kv260_custom`を指定します。その次の次のウインドウで`Sysroot Path`を指定するところで`kv260_custom_pkg/sysroots/cortexa72-cortexa53-xilinx-linux`を指定します。`rootfs.ext4`と`Image`は空欄で大丈夫です。  
 `pl.dtbo`は最後にKV260の`/lib/firmware/xilinx/swan`に置くファイルです。  
