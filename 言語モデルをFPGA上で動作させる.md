@@ -99,8 +99,8 @@ WSL2において、
 
 /lib/firmware/xilinx/swanディレクトリを作成しそこに置く  
 * kv260_swan/swan_system_hw_link/Hardware/binary_container_1.xclbin をbinary_container_1.bit.bin にリネームしたもの  
-* pl.dtbo (渡したファイル)  
-* shell.json (下の内容のテキストファイル)  
+* pl.dtbo (TAから)  
+* shell.json (下の内容のテキストファイル. 自分で作成する)  
 ```bash
 {
   "shell_type" : "XRT_FLAT",
@@ -109,6 +109,15 @@ WSL2において、
 ```
 
 ### 6. SWANの実行
+まず、xmutilコマンドを用いてPLにハードウェアを生成します。
+KV260上で、
+```bash
+sudo xmutil listapps
+sudo xmutil unloadapp
+sudo xmutil loadapp swan
+```
+Loaded to Slot 0と出れば成功です。
+
 これで、ホームディレクトリにある swanを実行すると、KV260上でLLMが動き出します。
 
 <img width="1242" height="500" alt="image" src="https://github.com/user-attachments/assets/a6837857-7495-4178-8d31-b7ea3420f86e" />
@@ -118,7 +127,7 @@ WSL2において、
 先の参考資料には、PCだけでSWANを実行する方法が載ってます。直ぐにできますのでやってみてください。
 
 ### 7. 改良するためには、
-
+昨年のハッカソンでは、プロファイリングの結果、行列演算(MatMul, MatMulti)に非常に時間がかかっていることがわかりました。なので
 
 
 
