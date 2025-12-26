@@ -4,8 +4,8 @@
 このサイトのやり方で、KV260上で言語モデルを動作させます。授業用PCの全てにVitis 2022.1がインストールされています。  
 
 TAにKV260でswanをやりたいと伝えてもらえれば必要ファイルをお渡しします。Xilinxチュートリアルで作成するファイルを渡すのでこちらを利用してください。  
-- `kv260_custom_pkg`ディレクトリ（`kv260_custom`と`sysroots`が入っています）
-- `pl.dtbo`（デバイスツリー）
+- `kv260_custom_pkg`ディレクトリ（`kv260_custom`と`sysroots`が入っています）  
+- `pl.dtbo`（デバイスツリー）  
 [swanアプリケーションプロジェクトを作る]の章で、Vitis起動後、チュートリアルで作成した`kv260_custom`ディレクトリを指定するところで`kv260_custom_pkg/kv260_custom`を指定します。その次の次のウインドウで`Sysroot Path`を指定するところで`kv260_custom_pkg/sysroots/cortexa72-cortexa53-xilinx-linux`を指定します。`rootfs.ext4`と`Image`は空欄で大丈夫です。  
 `pl.dtbo`は最後にKV260の`/lib/firmware/xilinx/swan`に置きます。  
 （Xilinxチュートリアルをやってもいいです。SDカードのデータを書き換えればできます。このページの下の方に注意点等が書いてあるので参考にしてください）  
