@@ -5,10 +5,12 @@
 TAに「KV260上でswanを動かしたい」と伝えてもらえたら、次のファイルをUSBからPCのDownloadフォルダにコピーします。
 - `kv260_custom_pkg`ディレクトリ（`kv260_custom`と`sysroots`が入っています）  
 - `pl.dtbo`（デバイスツリー）
-次に、これらフォルダとファイルをWSL側に移します。
+次に、これらフォルダとファイルをWSL側にコピーする。
 WSLのターミナルから
 ```bash
-mv 
+cp kv260_custom_pkg /mnt/c/Users/x-nics-kurod
+cp pl.dtbo /mnt/c/Users/x-nics-kurod
+```
 
 以下、次の手順で言語モデルを作成してください。  
 
