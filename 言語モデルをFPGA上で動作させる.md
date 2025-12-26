@@ -39,8 +39,11 @@ kv260が新たなプラットフォームとして加わったことを確認し
 次の画面ではApplication project nameにswanとだけ記入してNextをクリック。
 <img width="565" height="466" alt="image" src="https://github.com/user-attachments/assets/f69713ff-7a54-42c9-85b1-784c6fcd124c" />
 
-次の画面ではsysrootのパスのみを入力します。数の番号に従ってsysrootの下のcortexa72-cortexa53-xilinx-linuxディレクトリを入力してください。
+次の画面では、番号に従ってsysrootの下のcortexa72-cortexa53-xilinx-linuxディレクトリを入力してください。Root FS: と Kernel Imageは空欄のままで構いません。
 <img width="801" height="475" alt="image" src="https://github.com/user-attachments/assets/692ff0a6-8d5a-4219-85d5-3ab9331f1431" />
+
+次の画面ではEmpty Applicationを選択して（defaultでEmpty Applicaitonです）、Finishをクリック。
+<img width="554" height="453" alt="image" src="https://github.com/user-attachments/assets/f6d99ffc-2071-403d-bf89-f6e4047b54ad" />
 
 
 
