@@ -40,7 +40,8 @@ kv260が新たなプラットフォームとして加わったことを確認し
 <img width="565" height="466" alt="image" src="https://github.com/user-attachments/assets/f69713ff-7a54-42c9-85b1-784c6fcd124c" />
 
 次の画面ではsysrootのパスのみを入力します。数の番号に従ってsysrootの下のcortexa72-cortexa53-xilinx-linuxディレクトリを入力してください。
-<img width="812" height="488" alt="image" src="https://github.com/user-attachments/assets/d8a8833b-3411-4894-a116-caae609e304f" />
+<img width="801" height="475" alt="image" src="https://github.com/user-attachments/assets/692ff0a6-8d5a-4219-85d5-3ab9331f1431" />
+
 
 
 
