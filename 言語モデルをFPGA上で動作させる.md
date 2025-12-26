@@ -27,6 +27,13 @@ Vitis IDE Launcherが立ち上がるので、Worksapceの最後がkv260_swanで�
 <img width="713" height="432" alt="image" src="https://github.com/user-attachments/assets/ee29fb86-d42b-41e2-9840-4364d08ea319" />
 
 
+次の画面ではそのままNextをクリックする。
+<img width="970" height="793" alt="image" src="https://github.com/user-attachments/assets/57674eee-9185-46e1-9cee-2983e9630ead" />
+
+次の画面ではVitis Application Platformを選択する。図の番号の準に渡したkv260_custom_pkgの中のkv260_cutomディレクトリを指定します。
+<img width="708" height="420" alt="image" src="https://github.com/user-attachments/assets/fcacbe70-34a5-49cd-8474-fadaec3bea8f" />
+
+
 
 [swanアプリケーションプロジェクトを作る]の章で、Vitis起動後、チュートリアルで作成した`kv260_custom`ディレクトリを指定するところで`kv260_custom_pkg/kv260_custom`を指定します。その次の次のウインドウで`Sysroot Path`を指定するところで`kv260_custom_pkg/sysroots/cortexa72-cortexa53-xilinx-linux`を指定します。`rootfs.ext4`と`Image`は空欄で大丈夫です。  
 `pl.dtbo`は最後にKV260の`/lib/firmware/xilinx/swan`に置くファイルです。  
