@@ -10,8 +10,8 @@
 - [YOLOv3‐tinyを使う方法について](https://github.com/takgto/utokyo-chipathon2023/wiki/YOLOv3%E2%80%90tiny%E3%82%92%E4%BD%BF%E3%81%86%E6%96%B9%E6%B3%95%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)
 - [DPUのチューニング方法](https://github.com/takgto/utokyo-chipathon2023/wiki/DPU%E3%81%AE%E3%83%81%E3%83%A5%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E6%96%B9%E6%B3%95)
 - [言語モデルをFPGA上で動作させる](https://github.com/takgto/utokyo-chipathon2023/wiki/%E8%A8%80%E8%AA%9E%E3%83%A2%E3%83%87%E3%83%AB%E3%82%92FPGA%E4%B8%8A%E3%81%A7%E5%8B%95%E4%BD%9C%E3%81%95%E3%81%9B%E3%82%8B).
-- [MKUBOS上で言語モデルを動かす](https://github.com/takgto/utokyo-chipathon2023/wiki/MKUBOS%E4%B8%8A%E3%81%A7%E8%A8%80%E8%AA%9E%E3%83%A2%E3%83%87%E3%83%AB%E3%82%92%E5%8B%95%E3%81%8B%E3%81%99).
-- [swan改善案](https://github.com/takgto/utokyo-chipathon2023/wiki/swan%E6%94%B9%E5%96%84%E6%A1%88).
+- [MKUBOS上で言語モデルを動かす](https://github.com/takgto/utokyo-chipathon2023/wiki/MKUBOS%E4%B8%8A%E3%81%A7%E8%A8%80%E8%AA%9E%E3%83%A2%E3%83%87%E3%83%AB%E3%82%92%E5%8B%95%E3%81%8B%E3%81%99)
+- [swan改善案](https://github.com/takgto/utokyo-chipathon2023/wiki/swan%E6%94%B9%E5%96%84%E6%A1%88)
 - [Linuxコマンド入門](https://github.com/yutyan0119/utokyo-chipathon2023/wiki/Linux%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E5%85%A5%E9%96%80).
 - [Vim入門](https://github.com/yutyan0119/utokyo-chipathon2023/wiki/Vim%E5%85%A5%E9%96%80).
 - [SSHについて](https://github.com/yutyan0119/utokyo-chipathon2023/wiki/SSH%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6).
