@@ -74,7 +74,7 @@ kernel_と先頭についたファイルを選択してOKをクリック
 TargetがHardwareであることを確認すること。ビルドが終了するとHardwareのフォルダができ、そこにbinary_container_1.xclbinが生成されます。
 <img width="646" height="463" alt="image" src="https://github.com/user-attachments/assets/d5357667-ecb5-4c64-808e-d34c0e072aca" />
 
-### 4. ホスト側Programのビルド
+### 4. PS(ホスト側)Programのビルド
 PL側と同様に、今度はswan/srcを右クリックしてimport sourcesを選択、swan リポジトリのsrcディレクトリにあるホストプログラム（kernel_*以外全て）を追加します。
 <img width="621" height="445" alt="image" src="https://github.com/user-attachments/assets/d98c27cf-b229-46d8-a237-be1be6c07391" />
 
