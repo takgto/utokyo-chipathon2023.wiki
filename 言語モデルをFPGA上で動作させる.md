@@ -65,7 +65,10 @@ kv260が新たなプラットフォームとして加わったことを確認し
 kernel_と先頭についたファイルを選択してOKをクリック
 <img width="797" height="838" alt="image" src="https://github.com/user-attachments/assets/14c3a7fd-367c-41df-ba2f-5128d34a6da2" />
 
-<img width="1022" height="617" alt="image" src="https://github.com/user-attachments/assets/5dc7e2a8-2f26-407b-8594-bc449a2c03b2" />
+<img width="750" height="444" alt="image" src="https://github.com/user-attachments/assets/54f87d4c-0695-444b-be38-39919cd8a006" />
+
+
+
 
 
 - 「error while loading shared libraries: libxilinxopencl.so.2: cannot open shared object file: No such file or directory」のようなエラーが出る場合は、KV260 のデフォルトの rootfs に XRT がインストールされていないことが原因です。しかし、`sudo apt install xrt`ではなく以下のコマンドを使用してください。  
