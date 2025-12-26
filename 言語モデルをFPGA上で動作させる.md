@@ -97,15 +97,27 @@ WSL2において、
 * ~/swan/model (TAから)
 
 /lib/firmware/xilinx/swanディレクトリを作成しそこに置く  
-・kv260_swan/swan_system_hw_link/Hardware/binary_container_1.xclbin をbinary_container_1.bit.bin にリネームしたもの  
-・pl.dtbo (渡したファイル)  
-・shell.json (下の内容のテキストファイル)  
+* kv260_swan/swan_system_hw_link/Hardware/binary_container_1.xclbin をbinary_container_1.bit.bin にリネームしたもの  
+* pl.dtbo (渡したファイル)  
+* shell.json (下の内容のテキストファイル)  
 ```bash
 {
   "shell_type" : "XRT_FLAT",
   "num_slots": "1"
 }
 ```
+
+### SWANの実行
+これで、ホームディレクトリにある swanを実行すると、KV260上でLLMが動き出します。
+
+<img width="1242" height="500" alt="image" src="https://github.com/user-attachments/assets/a6837857-7495-4178-8d31-b7ea3420f86e" />
+
+お世辞にも早いとは言い難いですが、わずか4,5GBメモリのFPGAボード上で小型LLMが動きます。
+
+先の参考資料には、PCだけでSWANを実行する方法が載ってます。直ぐにできますのでやってみてください。
+
+### 改良するためには、
+
 
 
 
