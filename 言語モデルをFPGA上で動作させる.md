@@ -92,9 +92,9 @@ xrtに含まれるzoclのバージョンが新しいと正常に動作しない�
 ### KV260へのファイル転送
 次の３つのファイルはKV260のホームディレクトリ(/home/root)に置きます。自分用のディレクトリを作ってその下に置いても構いません。
 WSL2において、
-~/kv260_swan/swan_system_hw_link/Hardware/binary_container_1.xclbin をbinary_container_1.bin にリネームしたもの
-~/kv260_swan/swan/Hardware/swan
-~/swan/model (TAから)
+* ~/kv260_swan/swan_system_hw_link/Hardware/binary_container_1.xclbin をbinary_container_1.bin にリネームしたもの
+* ~/kv260_swan/swan/Hardware/swan
+* ~/swan/model (TAから)
 
 /lib/firmware/xilinx/swanディレクトリを作成しそこに置く  
 ・kv260_swan/swan_system_hw_link/Hardware/binary_container_1.xclbin をbinary_container_1.bit.bin にリネームしたもの  
