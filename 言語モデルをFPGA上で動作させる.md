@@ -13,8 +13,11 @@ cp pl.dtbo /mnt/c/Users/x-nics-kuroda
 ```
 
 以下、次の手順で言語モデルを作成してください。  
-
-1. Vitisの起動  
+1. swanをgit cloneする。swanというディレクトリができます。その下にsrcフォルダがあり、swanのソースコードが入っています（上の参考サイトにコードの中身や解説が書かれています。）
+```bash
+https://github.com/turingmotors/swan.git
+``` 
+2. Vitisの起動  
 ```bash
 mkdir kv260_swan
 cd kv260_swan
@@ -45,6 +48,23 @@ kv260が新たなプラットフォームとして加わったことを確認し
 次の画面ではEmpty Applicationを選択して（defaultでEmpty Applicaitonです）、Finishをクリック。
 <img width="554" height="453" alt="image" src="https://github.com/user-attachments/assets/f6d99ffc-2071-403d-bf89-f6e4047b54ad" />
 
+次の画面に切り替わるはずです。
+<img width="1280" height="757" alt="image" src="https://github.com/user-attachments/assets/2df5bbbe-7181-4cee-bf58-bc0835fa08d9" />
+
+次にPL(FPGA)側のソースコードをimportします。まず次の画面の左上の Explorer から swan_kernels/src を右クリックし、Import Sources を選択します。
+この時、Active build configuarationをHardwareにします。
+<img width="755" height="451" alt="image" src="https://github.com/user-attachments/assets/5293a7ed-6fec-4baa-85aa-3c7483421913" />
+
+次の画面のFrom directoryでBrowseを選択し、git cloneしてできたswanの下のsrcを選択してOpenします。次の画面が現れるはずです。ここで、Kernel_と先頭についてたファイルを選択してFinishをクリックします。Kernel_がつくとFPGA側の高位合成C program(HLSC)であることを意味します。
+<img width="715" height="696" alt="image" src="https://github.com/user-attachments/assets/ab7da9ca-afb4-45b7-bcc8-4d9f4c29c4b4" />
+
+
+
+
+
+
+
+
 
 
 
@@ -55,7 +75,9 @@ kv260が新たなプラットフォームとして加わったことを確認し
 基本的には上記サイトの通りに進めれば実装できますが、そのままやるとエラーになるところがあります。  
 以下に回避策を記載しておきますので、確認しつつ進めてください。  
 
-swanはKV260で動作しますが、とても遅いです。改善して早くしたいのですが、KV260に実装されているFPGAは容量が少なくできることが限られています。そのため、より大きいFPGAが実装されているMKUBOSという基板を使ってswanを動かすこともできるようにしました。興味があればTAに声をかけてください。ちなみにMKUBOSでswanを動かしたり改善したりするのは結構時間が掛かります。  
+swanはKV260で動作しますが、とても遅いです。改善して早くしたいのですが、KV260に実装されているFPGAは容量が少なくできることが限られています。そのため、より大きいFPGAが実装されているMKUBOSという基板を使ってswanを動かすこともできるようにしました。興味があればTAに声をかけてください。ちなみにMKUBOSでswanを動かしたり改善したりするのは結構時間が掛かります。
+
+
 
 ### 流れ
 上記サイトとこのページを見比べてやってみてください。  
