@@ -13,11 +13,12 @@ cp pl.dtbo /mnt/c/Users/x-nics-kuroda
 ```
 
 以下、次の手順で言語モデルを作成してください。  
-1. swanをgit cloneする。swanというディレクトリができます。その下にsrcフォルダがあり、swanのソースコードが入っています（上の参考サイトにコードの中身や解説が書かれています。）
+### 1. swanをgit cloneする。
+swanというディレクトリができます。その下にsrcフォルダがあり、swanのソースコードが入っています（上の参考サイトにコードの中身や解説が書かれています。）
 ```bash
 git clone https://github.com/turingmotors/swan.git
 ``` 
-2. Vitisの起動  
+### 2. Vitisの起動  
 ```bash
 mkdir kv260_swan
 cd kv260_swan
@@ -68,12 +69,12 @@ kernel_と先頭についたファイルを選択してOKをクリック
 次の図はKV260の構成を示したものです。図のPL側とPS側のビルドを次に行います。
 <img width="480" height="293" alt="image" src="https://github.com/user-attachments/assets/50d46f9c-8e03-4ded-9168-c140339f329c" />
 
-### PL(FPGA)側Programのビルド
+### 3. PL(FPGA)側Programのビルド
 エクスプローラの左側のswan_system_hw_linkを選択して上のメニューの下にある金づちマークをクリックするとビルドが始まります。約50分かかります。  
 TargetがHardwareであることを確認すること。ビルドが終了するとHardwareのフォルダができ、そこにbinary_container_1.xclbinが生成されます。
 <img width="646" height="463" alt="image" src="https://github.com/user-attachments/assets/d5357667-ecb5-4c64-808e-d34c0e072aca" />
 
-### ホスト側Programのビルド
+### 4. ホスト側Programのビルド
 PL側と同様に、今度はswan/srcを右クリックしてimport sourcesを選択、swan リポジトリのsrcディレクトリにあるホストプログラム（kernel_*以外全て）を追加します。
 <img width="621" height="445" alt="image" src="https://github.com/user-attachments/assets/d98c27cf-b229-46d8-a237-be1be6c07391" />
 
@@ -89,7 +90,7 @@ $ sudo apt install packagegroup-petalinux-opencv
 ```
 xrtに含まれるzoclのバージョンが新しいと正常に動作しないようです。  
 
-### KV260へのファイル転送
+### 5. KV260へのファイル転送
 次の３つのファイルはKV260のホームディレクトリ(/home/root)に置きます。自分用のディレクトリを作ってその下に置いても構いません。
 WSL2において、
 * ~/kv260_swan/swan_system_hw_link/Hardware/binary_container_1.xclbin をbinary_container_1.bin にリネームしたもの
@@ -107,7 +108,7 @@ WSL2において、
 }
 ```
 
-### SWANの実行
+### 6. SWANの実行
 これで、ホームディレクトリにある swanを実行すると、KV260上でLLMが動き出します。
 
 <img width="1242" height="500" alt="image" src="https://github.com/user-attachments/assets/a6837857-7495-4178-8d31-b7ea3420f86e" />
@@ -116,7 +117,7 @@ WSL2において、
 
 先の参考資料には、PCだけでSWANを実行する方法が載ってます。直ぐにできますのでやってみてください。
 
-### 改良するためには、
+### 7. 改良するためには、
 
 
 
