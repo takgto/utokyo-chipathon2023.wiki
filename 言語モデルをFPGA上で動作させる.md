@@ -80,10 +80,7 @@ PL側と同様に、今度はswan/srcを右クリックしてimport sourcesを�
 swan.prjを選択して、メニューの金づちマークをクリックします。こちらのビルドは直ぐに終了します。swan/Hardwareの下にswanという実行ファイルができます。
 <img width="682" height="458" alt="image" src="https://github.com/user-attachments/assets/15319288-7358-4775-bebb-5720dece783d" />
 
-
-
-
-
+[注意点]
 - 「error while loading shared libraries: libxilinxopencl.so.2: cannot open shared object file: No such file or directory」のようなエラーが出る場合は、KV260 のデフォルトの rootfs に XRT がインストールされていないことが原因です。しかし、`sudo apt install xrt`ではなく以下のコマンドを使用してください。  
 ```bash
 $ sudo apt install zocl-202210.2.13.479-r0.0.xilinx_k26_kv
@@ -92,14 +89,14 @@ $ sudo apt install packagegroup-petalinux-opencv
 ```
 xrtに含まれるzoclのバージョンが新しいと正常に動作しないようです。  
 
-- 「V260にswanハードウェアを生成する」で「swanディレクトリを作成し、そこにビットストリーム、pl.dtbo、shell.jsonをコピーします。」と書いてありますが、ホームディレクトリに置くファイルとswanディレクトリに置くファイルが違います。以下のように置いてください。  
+### KV260へのファイル転送
+次の３つのファイルはKV260のホームディレクトリ(/home/root)に置きます。自分用のディレクトリを作ってその下に置いても構いません。
+WSL2において、
+~/kv260_swan/swan_system_hw_link/Hardware/binary_container_1.xclbin をbinary_container_1.bin にリネームしたもの
+~/kv260_swan/swan/Hardware/swan
+~/swan/model (TAから)
 
-　ホームディレクトリに置く  
-・kv260_swan/swan/Hardware/swan  
-・kv260_swan/swan_system_hw_link/Hardware/binary_container_1.xclbin をbinary_container_1.bin にリネームしたもの  
-・swan/model (ディレクトリ)  
-
-　/lib/firmware/xilinx/swanディレクトリを作成しそこに置く  
+/lib/firmware/xilinx/swanディレクトリを作成しそこに置く  
 ・kv260_swan/swan_system_hw_link/Hardware/binary_container_1.xclbin をbinary_container_1.bit.bin にリネームしたもの  
 ・pl.dtbo (渡したファイル)  
 ・shell.json (下の内容のテキストファイル)  
@@ -109,4 +106,7 @@ xrtに含まれるzoclのバージョンが新しいと正常に動作しない�
   "num_slots": "1"
 }
 ```
+
+
+
 
