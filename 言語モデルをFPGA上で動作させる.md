@@ -83,6 +83,7 @@ swan.prjを選択して、メニューの金づちマークをクリックしま
 
 [注意点]
 - 「error while loading shared libraries: libxilinxopencl.so.2: cannot open shared object file: No such file or directory」のようなエラーが出る場合は、KV260 のデフォルトの rootfs に XRT がインストールされていないことが原因です。しかし、`sudo apt install xrt`ではなく以下のコマンドを使用してください。  
+--> 次のコマンドを実行するにはKV260とPCをネットワーク共有して、KV260からインターネットサイトが見えるようにしないとなりません。行う前にTAに相談ください。
 ```bash
 $ sudo apt install zocl-202210.2.13.479-r0.0.xilinx_k26_kv
 $ sudo apt install xrt-202210.2.13.479-r0.0.cortexa72_cortexa53
