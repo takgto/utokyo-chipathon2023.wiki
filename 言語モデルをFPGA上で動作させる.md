@@ -49,7 +49,8 @@ kv260が新たなプラットフォームとして加わったことを確認し
 <img width="554" height="453" alt="image" src="https://github.com/user-attachments/assets/f6d99ffc-2071-403d-bf89-f6e4047b54ad" />
 
 次の画面に切り替わるはずです。
-<img width="1280" height="757" alt="image" src="https://github.com/user-attachments/assets/2df5bbbe-7181-4cee-bf58-bc0835fa08d9" />
+<img width="754" height="449" alt="image" src="https://github.com/user-attachments/assets/16a2505c-1114-4c99-a694-ba2cc466602b" />
+
 
 次にPL(FPGA)側のソースコードをimportします。まず次の画面の左上の Explorer から swan_kernels/src を右クリックし、Import Sources を選択します。
 この時、Active build configuarationをHardwareにします。
