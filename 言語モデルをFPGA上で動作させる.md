@@ -3,7 +3,7 @@
 [言語モデルを高位合成でFPGAに実装してみた](https://zenn.dev/turing_motors/articles/82505880d27d65)  
 このサイトのやり方で、KV260上で言語モデルを動作させます。授業用PCの全てにVitis 2022.1がインストールされています。  
 
-TAにswanをやりたいと伝えてもらえれば必要ファイルをお渡しします。Xilinxチュートリアルで作成するファイルを渡すのでこちらを利用してください。  
+TAにKV260でswanをやりたいと伝えてもらえれば必要ファイルをお渡しします。Xilinxチュートリアルで作成するファイルを渡すのでこちらを利用してください。  
 - `kv260_custom_pkg`ディレクトリ（`kv260_custom`と`sysroots`が入っています）
 - `pl.dtbo`（デバイスツリー）
 [swanアプリケーションプロジェクトを作る]の章で、Vitis起動後、チュートリアルで作成した`kv260_custom`ディレクトリを指定するところで`kv260_custom_pkg/kv260_custom`を指定します。その次の次のウインドウで`Sysroot Path`を指定するところで`kv260_custom_pkg/sysroots/cortexa72-cortexa53-xilinx-linux`を指定します。`rootfs.ext4`と`Image`は空欄で大丈夫です。  
