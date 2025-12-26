@@ -8,7 +8,7 @@ TAにKV260でswanをやりたいと伝えてもらえれば必要ファイルを
 - `pl.dtbo`（デバイスツリー）  
 
 [swanアプリケーションプロジェクトを作る]の章で、Vitis起動後、チュートリアルで作成した`kv260_custom`ディレクトリを指定するところで`kv260_custom_pkg/kv260_custom`を指定します。その次の次のウインドウで`Sysroot Path`を指定するところで`kv260_custom_pkg/sysroots/cortexa72-cortexa53-xilinx-linux`を指定します。`rootfs.ext4`と`Image`は空欄で大丈夫です。  
-`pl.dtbo`は最後にKV260の`/lib/firmware/xilinx/swan`に置きます。  
+`pl.dtbo`は最後にKV260の`/lib/firmware/xilinx/swan`に置くファイルです。  
 （Xilinxチュートリアルをやってもいいです。SDカードのデータを書き換えればできます。このページの下の方に注意点等が書いてあるので参考にしてください）  
 
 基本的には上記サイトの通りに進めれば実装できますが、そのままやるとエラーになるところがあります。  
