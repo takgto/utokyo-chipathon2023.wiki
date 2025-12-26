@@ -142,8 +142,8 @@ II（Initiation Interval）の改善
 
 <img width="728" height="229" alt="image" src="https://github.com/user-attachments/assets/ecd549c0-541e-4a9f-948c-fa32e512cbae" />  
 
-※ 各処理が重なって動作（パイプライン） 
-※ 中間データはFIFO経由（DRAM不要）
+* 各処理が重なって動作（パイプライン） 
+* 中間データはFIFO経由（DRAM不要）
 
 3. タイリング + オンチップバッファ
 大きな行列を小さなタイル（ブロック）に分割し、タイル単位で処理する。
