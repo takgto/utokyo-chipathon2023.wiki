@@ -8,8 +8,8 @@ TAに「KV260上でswanを動かしたい」と伝えてもらえたら、次の
 次に、これらフォルダとファイルをWSL側にコピーする。
 WSLのターミナルから
 ```bash
-cp kv260_custom_pkg /mnt/c/Users/x-nics-kurod
-cp pl.dtbo /mnt/c/Users/x-nics-kurod
+cp kv260_custom_pkg /mnt/c/Users/x-nics-kuroda
+cp pl.dtbo /mnt/c/Users/x-nics-kuroda
 ```
 
 以下、次の手順で言語モデルを作成してください。  
@@ -18,8 +18,11 @@ cp pl.dtbo /mnt/c/Users/x-nics-kurod
 ```bash
 mkdir kv260_swan
 cd kv260_swan
-vitis
+vitis&
 ``` 
+Vitis IDE Launcherが立ち上がるので、Worksapceの最後がkv260_swanであることを確認して右下のLaunchをクリックすう。  
+<img width="673" height="378" alt="image" src="https://github.com/user-attachments/assets/2982f8aa-392f-4e4d-b9dc-26c8e3f5dbc6" />
+
 
 
 
