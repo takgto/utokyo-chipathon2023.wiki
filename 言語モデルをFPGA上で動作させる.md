@@ -20,9 +20,11 @@ mkdir kv260_swan
 cd kv260_swan
 vitis&
 ``` 
-Vitis IDE Launcherが立ち上がるので、Worksapceの最後がkv260_swanであることを確認して右下のLaunchをクリックすう。  
+Vitis IDE Launcherが立ち上がるので、Worksapceの最後がkv260_swanであることを確認して右下のLaunchをクリックする。  
 <img width="673" height="378" alt="image" src="https://github.com/user-attachments/assets/2982f8aa-392f-4e4d-b9dc-26c8e3f5dbc6" />
 
+次の画面でCreate Application Projectをクリックする。
+<img width="713" height="432" alt="image" src="https://github.com/user-attachments/assets/ee29fb86-d42b-41e2-9840-4364d08ea319" />
 
 
 
