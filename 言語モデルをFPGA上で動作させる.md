@@ -30,8 +30,11 @@ Vitis IDE Launcherが立ち上がるので、Worksapceの最後がkv260_swanで�
 次の画面ではそのままNextをクリックする。
 <img width="970" height="793" alt="image" src="https://github.com/user-attachments/assets/57674eee-9185-46e1-9cee-2983e9630ead" />
 
-次の画面ではVitis Application Platformを選択する。図の番号の準に渡したkv260_custom_pkgの中のkv260_cutomディレクトリを指定します。  
+次の画面ではVitis Application Platformを選択する。図の番号の準に渡したkv260_custom_pkgの中のkv260_cutomディレクトリを指定してOpenをクリック。  
 <img width="708" height="420" alt="image" src="https://github.com/user-attachments/assets/fcacbe70-34a5-49cd-8474-fadaec3bea8f" />
+
+kv260が新たなプラットフォームとして加わったことを確認してNextをクリック。
+<img width="568" height="466" alt="image" src="https://github.com/user-attachments/assets/6e2230b6-15d1-4159-bdb3-21bdfedada70" />
 
 
 
