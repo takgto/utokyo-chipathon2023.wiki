@@ -69,7 +69,8 @@ kernel_と先頭についたファイルを選択してOKをクリック
 <img width="1085" height="656" alt="image" src="https://github.com/user-attachments/assets/d01d64f0-d5c4-4da0-9430-80fc5e6d4be6" />
 
 ### PL(FPGA)側Programのビルド
-エクスプローラの左側のswan_system_hw_linkを選択して上のメニューの下にある金づちマークをクリックするとビルドが始まります。約50分かかります。TargetがHardwareであることを確認すること。ビルドが終了するとHardwareのフォルダができ、そこに
+エクスプローラの左側のswan_system_hw_linkを選択して上のメニューの下にある金づちマークをクリックするとビルドが始まります。約50分かかります。  
+TargetがHardwareであることを確認すること。ビルドが終了するとHardwareのフォルダができ、そこに
 <img width="646" height="463" alt="image" src="https://github.com/user-attachments/assets/d5357667-ecb5-4c64-808e-d34c0e072aca" />
 
 ### ホスト側Programのビルド
