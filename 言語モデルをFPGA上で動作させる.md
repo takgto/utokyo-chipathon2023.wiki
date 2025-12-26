@@ -3,9 +3,11 @@
 [言語モデルを高位合成でFPGAに実装してみた](https://zenn.dev/turing_motors/articles/82505880d27d65)  
 このサイトのやり方で、KV260上で言語モデルを動作させます。授業用PCの全てにVitis 2022.1がインストールされています。  
 
-プラットフォームとsysrootsが以下のドライブにあります。ダウンロードして使ってください。  
-[KV260_swan](https://drive.google.com/drive/folders/1lS4cJtz-gYzL9CIdsF9pntPcUTuAo1Ev?usp=drive_link)  
-kv260_customディレクトリの代わりに渡したプラットフォームのディレクトリを指定してください。  
+TAにswanをやりたいと伝えてもらえれば必要ファイルをお渡しします。Xilinxチュートリアルで作成するファイルを渡すのでこちらを利用してください。  
+- `kv260_custom_pkg`ディレクトリ（`kv260_custom`と`sysroots`が入っています）
+- `pl.dtbo`（デバイスツリー）
+[swanアプリケーションプロジェクトを作る]の章で、Vitis起動後、チュートリアルで作成した`kv260_custom`ディレクトリを指定するところで`kv260_custom_pkg/kv260_custom`を指定します。その次の次のウインドウで`Sysroot Path`を指定するところで`kv260_custom_pkg/sysroots/cortexa72-cortexa53-xilinx-linux`を指定します。`rootfs.ext4`と`Image`は空欄で大丈夫です。  
+`pl.dtbo`は最後にKV260の`/lib/firmware/xilinx/swan`に置きます。  
 （Xilinxチュートリアルをやってもいいです。SDカードのデータを書き換えればできます。このページの下の方に注意点等が書いてあるので参考にしてください）  
 基本的には上記サイトの通りに進めれば実装できますが、そのままやるとエラーになるところがあります。
 以下に回避策を記載しておきますので、確認しつつ進めてください。  
@@ -54,22 +56,7 @@ wget https://raw.githubusercontent.com/leloykun/llama2.cpp/master/tokenizer.bin 
 vitis –workspace .
 ```
 
-- Vitisが開かない時はMobaXtermでVitisのGUIを開く設定ができていない可能性があります。以下の作業を行ってください。  
-
-Mobaxtermで`start local terminal`ボタンをクリック  
-![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/22813874-2a0a-4dfc-afe0-5cdddb732790)
-表示されるDISPLAY環境変数を以下のように設定する。  
-```bash
-export DISPLAY=192.168.2.228:0.0 
-```
-  
-MobaXtermの設定を変更する  
-MenuのSettings--> X11のtab--> X11 remote accessをfullにする。  
-![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e2bb3f6e-4c44-400a-a24b-a7cd22b85741)
-
-また、MobaXtermを閉じてしまうとVitisのGUIが開かない場合があります。MobaXtermを開いたままコマンドを打ってVitisを使ってください。  
-
-- Vitisのプロジェクトを作る時、サイトではDomainの画面でSysroot Path, Root FS, Kernel Imageを指定しています。ここはSysroot Pathに配布したsysroots/cortexa72-cortexa53-xilinx-linuxを選択してください。Root FS, Kernel Imageは空欄で大丈夫です。  
+- Vitisのプロジェクトを作る時、サイトではDomainの画面でSysroot Path, Root FS, Kernel Imageを指定しています。ここはSysroot Pathに配布した`kv260_custom_pkg/sysroots/cortexa72-cortexa53-xilinx-linux`を選択してください。Root FS, Kernel Imageは空欄で大丈夫です。  
 
 - 「ビットストリームをビルドする」の「選択する」とは、ダブルクリックのことです。  
 例えば「swan_kernels/swan_kernels.prjを選択し、」とは、以下の画像の赤枠のところをダブルクリックします。
@@ -92,7 +79,7 @@ xrtに含まれるzoclのバージョンが新しいと正常に動作しない�
 
 　/lib/firmware/xilinx/swanディレクトリを作成しそこに置く  
 ・kv260_swan/swan_system_hw_link/Hardware/binary_container_1.xclbin をbinary_container_1.bit.bin にリネームしたもの  
-・Kv260_custom/pl.dtbo (チュートリアルにて生成)  
+・pl.dtbo (渡したファイル)  
 ・shell.json (下の内容のテキストファイル)  
 ```bash
 {
