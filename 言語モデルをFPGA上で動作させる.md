@@ -138,21 +138,9 @@ II（Initiation Interval）の改善
 
 2. カーネル統合 + Dataflow化
 現在は各カーネルが完全に終わってから次のカーネルが開始、中間データは毎回DRAMに書き戻しているので効率いいとは言えません。
+<img width="734" height="211" alt="image" src="https://github.com/user-attachments/assets/7e945efb-157a-49af-bf66-4514a8a4910d" />
 
-時間 →
-
-[RMSNorm] ──完了──→ [DRAM書込] → [DRAM読込] → [MatMul] ──完了──→ [DRAM書込] → [DRAM読込] → [Softmax]
-                      ↑                           ↑
-                      └─── 毎回DRAMを経由 ─────────┘ 
-Dataflow化（パイプライン） 
-時間 →
- 
-[RMSNorm] ─────────────────────────→
-     ↓ (hls::stream / FIFO)
-     └──→ [MatMul] ─────────────────────────→
-               ↓ (hls::stream / FIFO)
-               └──→ [Softmax] ─────────────────→
-
+<img width="728" height="229" alt="image" src="https://github.com/user-attachments/assets/ecd549c0-541e-4a9f-948c-fa32e512cbae" />
 ※ 各処理が重なって動作（パイプライン）
 ※ 中間データはFIFO経由（DRAM不要）
 
