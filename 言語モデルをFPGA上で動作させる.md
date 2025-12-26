@@ -162,3 +162,5 @@ Loaded to Slot 0と出れば成功です。
 * DSPの利用効率も向上
 
 ### どれも難易度は高いです。特に、量子化やネットワークの変更はLLMの重み係数を学習し直しする必要がでてくるかもしれませんので更に難易度は上がります。
+
+## より大きいFPGAの乗っているMKUBOSでswanを動かしたい方は[こちらへ](https://github.com/takgto/utokyo-chipathon2023/wiki/MKUBOS%E4%B8%8A%E3%81%A7%E8%A8%80%E8%AA%9E%E3%83%A2%E3%83%87%E3%83%AB%E3%82%92%E5%8B%95%E3%81%8B%E3%81%99)
