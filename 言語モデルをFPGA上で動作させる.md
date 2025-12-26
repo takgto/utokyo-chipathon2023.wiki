@@ -143,10 +143,10 @@ II（Initiation Interval）の改善
 
 [RMSNorm] ──完了──→ [DRAM書込] → [DRAM読込] → [MatMul] ──完了──→ [DRAM書込] → [DRAM読込] → [Softmax]
                       ↑                           ↑
-                      └─── 毎回DRAMを経由 ─────────┘
-Dataflow化（パイプライン）
+                      └─── 毎回DRAMを経由 ─────────┘ 
+Dataflow化（パイプライン） 
 時間 →
-
+ 
 [RMSNorm] ─────────────────────────→
      ↓ (hls::stream / FIFO)
      └──→ [MatMul] ─────────────────────────→
