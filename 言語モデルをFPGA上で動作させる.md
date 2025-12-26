@@ -15,7 +15,7 @@ cp pl.dtbo /mnt/c/Users/x-nics-kuroda
 以下、次の手順で言語モデルを作成してください。  
 1. swanをgit cloneする。swanというディレクトリができます。その下にsrcフォルダがあり、swanのソースコードが入っています（上の参考サイトにコードの中身や解説が書かれています。）
 ```bash
-https://github.com/turingmotors/swan.git
+git clone https://github.com/turingmotors/swan.git
 ``` 
 2. Vitisの起動  
 ```bash
