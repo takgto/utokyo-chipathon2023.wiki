@@ -61,7 +61,7 @@ kv260が新たなプラットフォームとして加わったことを確認し
 次の画面のFrom directoryでBrowseを選択し、git cloneしてできたswanの下のsrcを選択してOpenします。次の画面が現れるはずです。ここで、Kernel_と先頭についてたファイル（計6つ）を選択してFinishをクリックします。Kernel_がつくとFPGA側の高位合成C program(HLSC)であることを意味します。
 <img width="715" height="696" alt="image" src="https://github.com/user-attachments/assets/ab7da9ca-afb4-45b7-bcc8-4d9f4c29c4b4" />
 
-ァイルを追加できたら、右上のExplorerから swan_kernels/swan_kernels.prj を選択し、丸いアイコンの Add Hardware Functionsをクリック
+ファイルを追加できたら、右上のExplorerから swan_kernels/swan_kernels.prj を選択し、丸いアイコンの Add Hardware Functionsをクリック
 <img width="786" height="469" alt="image" src="https://github.com/user-attachments/assets/7e2c4ef0-5db7-4817-b019-d446d9eb7f8a" />
 
 kernel_と先頭についたファイルを選択してOKをクリック
