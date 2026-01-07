@@ -13,6 +13,7 @@ MobaXtermを使って、Serial（USBケーブル）やSSH（イーサケーブ�
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fd7adb80-15e5-4adc-a6e3-d284dd27f6d2)
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/f49cff1b-727e-4ef1-9d71-755d0eb3125c)
 COM4もしくはCOM7など、2つ見えているうちの小さいほうの番号のポートを選び、Speedは115200bps。    
+もし小さいほうの番号のポートで接続できない場合は、大きいほうの番号のポートも試してみてください。  
 
 ![serial小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/14abc4b9-0c4a-4e88-8822-065579c94fa0)アイコンのタブが開いたら、電源を接続します。  
 すると、コンソールに文字が表示されます。`root@xilinx-kv260-starterkit-20221:~#`と出てきて表示が止まったら正常に起動しています。
