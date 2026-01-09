@@ -3,8 +3,9 @@
 [言語モデルを高位合成でFPGAに実装してみた](https://zenn.dev/turing_motors/articles/82505880d27d65)  
 このサイトのやり方で、KV260上で言語モデルを動作させます。授業用PCの全てにVitis 2022.1がインストールされています。  
 TAに「KV260上でswanを動かしたい」と伝えてもらえたら、次のファイルをUSBからPCのDownloadフォルダにコピーします。
-- `kv260_custom_pkg`ディレクトリ（`kv260_custom`と`sysroots`が入っています）  
-- `pl.dtbo`（デバイスツリー）
+- `kv260_custom_pkg`ディレクトリ（`kv260_custom`,`sysroots`,`pl.dtbo`（デバイスツリー）が入っています）
+
+
 
 次に、これらフォルダとファイルをWSL側にコピーする。
 WSLのターミナルから
@@ -93,7 +94,7 @@ $ sudo apt install packagegroup-petalinux-opencv
 xrtに含まれるzoclのバージョンが新しいと正常に動作しないようです。  
 
 ### 5. KV260へのファイル転送
-次の３つのファイルはKV260のホームディレクトリ(/home/root)に置きます。自分用のディレクトリを作ってその下に置いても構いません。
+次の３つのファイルはKV260のホームディレクトリ(/home/root)に置きます。
 WSL2において、
 * ~/kv260_swan/swan_system_hw_link/Hardware/binary_container_1.xclbin をbinary_container_1.bin にリネームしたもの
 * ~/kv260_swan/swan/Hardware/swan
