@@ -5,14 +5,18 @@
 TAに「KV260上でswanを動かしたい」と伝えてもらえたら、次のファイルをUSBからPCのDownloadフォルダにコピーします。
 - `kv260_custom_pkg`ディレクトリ（`kv260_custom`,`sysroots`,`pl.dtbo`（デバイスツリー）が入っています）
 
-
-
 次に、これらフォルダとファイルをWSL側にコピーする。
 WSLのターミナルから
 ```bash
-cp kv260_custom_pkg /mnt/c/Users/x-nics-kuroda
-cp pl.dtbo /mnt/c/Users/x-nics-kuroda
+cp -r kv260_custom_pkg /mnt/c/Users/x-nics-kuroda
 ```
+
+sysrootはkv260_custom_pkgの中のkv260_sysroot.tar.gzを解凍して取り出します。
+```bash
+tar -xvzf kv260_sysroot.tar.gz
+```
+
+解凍してできた、kv260_sysroot/sysrootsの下のcortexa72-cortexa53-xilinx-linuxをsysrootsとして後で出てくるVitis applicationで指定します。 
 
 以下、次の手順で言語モデルを作成してください。  
 ### 1. swanをgit cloneする。
