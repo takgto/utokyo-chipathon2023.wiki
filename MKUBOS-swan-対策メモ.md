@@ -1,14 +1,14 @@
 MKUBOS swan をやろうとしたけどうまく動かない時に見るページ。
 
 # cmake がうまくいかない
-とりあえずアップデートする  
+とりあえずアップデートする。  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
 sudo apt update
 ```  
   
-そもそもcmakeがない  
+そもそもcmakeがない。  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
@@ -26,11 +26,11 @@ rm libidn11_1.33-2.2ubuntu2_amd64.deb
 ```
 
 # Vitis うまく動かない
-## カスタムプラットフォームを作れない
-XSAファイルを指定しても下のOperation systemとProcesser選ぶところがグレーアウトしている時  
+## カスタムプラットフォームを作れない。
+XSAファイルを指定しても下のOperation systemとProcesser選ぶところがグレーアウトしている時。  
 
-xsctない説  
-→ Ubuntuコンソールに`xsct`って打つとError出る  
+xsctない説。  
+→ Ubuntuコンソールに`xsct`と打つとError出る。  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
@@ -47,36 +47,36 @@ export XIL_CSE_SKIP_RLWRAP=1
 `xsct`をコンソールに打ってもセグメンテーション違反は出るが、`vitis &`で起動してビルドは成功する。  
 
 ## kernelビルドできない  
-Unable to load Tcl app ~みたいなエラーが出る  
-→tclstoreディレクトリ（キャッシュ）をクリアする  
-linuxの`$home/.Xilinx/Vivado/2022.2/XilinxTclStore`ディレクトリを削除する
+Unable to load Tcl app ~ みたいなエラーが出る時。  
+→tclstoreディレクトリ（キャッシュ）をクリアする。  
+linuxの`$home/.Xilinx/Vivado/2022.2/XilinxTclStore`ディレクトリを削除する。
 
-unzipコマンドが見つからない  
+`unzip`コマンドが見つからないというエラーが出る時。  
 ```bash
 sudo apt update
 sudo apt install unzip
 ```
 
 # XRTコマンド
-適当な場所に移動してXRTをダウンロードします。コマンドは以下です。  
+適当な場所に移動してXRTをダウンロードする。コマンドは以下。  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
 wget -O xrt_202220.2.14.354_20.04-amd64-xrt.deb "https://www.xilinx.com/bin/public/openDownload?filename=xrt_202220.2.14.354_20.04-amd64-xrt.deb"
 ```
-`xrt_202220.2.14.354_20.04-amd64-xrt.deb`というファイルができるので、それをインストールします。  
+`xrt_202220.2.14.354_20.04-amd64-xrt.deb`というファイルができるので、それをインストールする。  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
 sudo apt update
 ```
-この後に、以下のコマンドを使ってください。  
+この後に、以下のコマンドを使う。  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
 sudo apt install ./xrt_202220.2.14.354_20.04-amd64-xrt.deb
 ```
-`/opt/xilinx/xrt/`ディレクトリができます。以下のコマンドと再起動が多分必要。（再起動後にコマンド？）  
+`/opt/xilinx/xrt/`ディレクトリができる。以下のコマンドと再起動が多分必要。（再起動後にコマンド？）  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
