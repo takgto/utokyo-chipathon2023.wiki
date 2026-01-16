@@ -29,6 +29,11 @@ rm libidn11_1.33-2.2ubuntu2_amd64.deb
 ## カスタムプラットフォームを作れない。
 XSAファイルを指定しても下のOperation systemとProcesser選ぶところがグレーアウトしている時。  
 
+Workspaceが指定できていないかも。  
+→ `vitis &`すると出てくる`Vitis IDE Launcher`ウインドウで、`Workspace:`に`mkubos_custom_pkg`ディレクトリを指定できていない。  
+コピーを失敗して`mkubos_custom_pkg`ディレクトリが不完全かも。  
+プロジェクト作る時に間違えていたら、１回`mkubos_custom_pkg`ディレクトリを削除してコピーし直して作り直すのがいいかも。  
+
 xsctない説。  
 → Ubuntuコンソールに`xsct`と打つとError出る。  
 
