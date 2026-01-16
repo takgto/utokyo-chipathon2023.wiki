@@ -11,7 +11,7 @@ TAに「MKUBOS上でswanを動かしたい」と伝えてもらえたら、MKUBO
 USBに必要なファイルとVitis 2022.2が入っています。  
 
 先に進めていくと、期待通りに動かないことがあります。その時は以下のページに解決方法があるかもしれません。  
-[MKUBOS swan 解決策メモ](https://github.com/takgto/utokyo-chipathon2023/wiki/MKUBOS-swan-%E5%AF%BE%E7%AD%96%E3%83%A1%E3%83%A2)  
+[MKUBOS swan 解決策メモ](https://github.com/takgto/utokyo-chipathon2023/wiki/MKUBOS-swan-%E8%A7%A3%E6%B1%BA%E7%AD%96%E3%83%A1%E3%83%A2)  
 解決策がなかったり分からなかったりしたらTAを呼んで訊いてください。  
 
 ## 1. Vitis 2022.2をマウントする
