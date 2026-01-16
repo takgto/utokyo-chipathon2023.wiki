@@ -38,7 +38,7 @@ sudo apt update
 sudo apt install -y x11-utils
 ```
 
-インストール後に再度`xsct`を打つとセグメンテーション違反が出るなら、以下のコマンドビルド時に`rlwrap`をスキップする。  
+インストール後に再度`xsct`を打つとセグメンテーション違反が出るなら、以下のコマンドを使う。すると、ビルド時に`rlwrap`をスキップする。  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
