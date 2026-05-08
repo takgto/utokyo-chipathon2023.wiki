@@ -1,8 +1,8 @@
 # 半導体デザインハッカソン2024 wiki
 - [作業の流れ](https://github.com/takgto/utokyo-chipathon2023/wiki/%E4%BD%9C%E6%A5%AD%E3%81%AE%E6%B5%81%E3%82%8C)
 - [darknetによるyolov3の学習](https://github.com/takgto/utokyo-chipathon2023/wiki/darknet%E3%81%AB%E3%82%88%E3%82%8Byolov3%E3%81%AE%E5%AD%A6%E7%BF%92).
-- [モデル変換](https://github.com/takgto/utokyo-chipathon2023/wiki/%E3%83%A2%E3%83%87%E3%83%AB%E5%A4%89%E6%8F%9B).
 - [FPGA接続方法](https://github.com/takgto/utokyo-chipathon2023/wiki/FPGA%E3%81%AE%E6%8E%A5%E7%B6%9A).
+- [モデル変換](https://github.com/takgto/utokyo-chipathon2023/wiki/%E3%83%A2%E3%83%87%E3%83%AB%E5%A4%89%E6%8F%9B).
 - [FPGAボード(KV260)での推論](https://github.com/takgto/utokyo-chipathon2023/wiki/FPGA%E3%83%9C%E3%83%BC%E3%83%89(KV260)%E3%81%A7%E3%81%AE%E6%8E%A8%E8%AB%96).
 - [yolov3_video_subject1.cpp構造](https://github.com/takgto/utokyo-chipathon2023/wiki/yolov3_video_subject1.cpp%E6%A7%8B%E9%80%A0).
 - [USBカメラ接続](https://github.com/takgto/utokyo-chipathon2023/wiki/USB%E3%82%AB%E3%83%A1%E3%83%A9%E6%8E%A5%E7%B6%9A).
