@@ -137,4 +137,4 @@ scp -r student@10.8.233.96:/home/studnet/darknet/<自分の名前>/*.png <local 
 scp -r student@10.8.233.96:/home/studnet/darknet/<自分の名前>/results.txt <local directory>
 ```
 
-## 次はモデル変換に進みます。[次のページへはここをクリック。](https://github.com/takgto/utokyo-chipathon2023/wiki/%E3%83%A2%E3%83%87%E3%83%AB%E5%A4%89%E6%8F%9B)
+## 次はFPGA接続に進みます。[次のページへはここをクリック。](https://github.com/takgto/utokyo-chipathon2023/wiki/FPGA%E3%81%AE%E6%8E%A5%E7%B6%9A)
