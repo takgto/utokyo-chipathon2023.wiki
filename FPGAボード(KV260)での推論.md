@@ -8,18 +8,8 @@ MobaXtermを使用する場面もあります。
 ![serial小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/14abc4b9-0c4a-4e88-8822-065579c94fa0)このアイコンのついているコマンドはMobaXtermのSerial接続したコンソールに一行ずつ入力してください。  
 ![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)このアイコンのついているコマンドはMobaXtermのSSH接続したコンソールに一行ずつ入力してください。  
 
-## 1. MobaXtermでSerial接続
-タスクバーまたはスタートメニューからMobaXtermを立ち上げSessionからSerialで接続します。  
-![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/c46f1679-037d-4197-952a-7bdf8fae78b8)  
-![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fd7adb80-15e5-4adc-a6e3-d284dd27f6d2)
-![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/f49cff1b-727e-4ef1-9d71-755d0eb3125c)
-COM4もしくはCOM7など、2つ見えているうちの小さいほうの番号のポートを選び、Speedは115200bps。    
-もし小さいほうの番号のポートで接続できない場合は、大きいほうの番号のポートも試してみてください。  
-
-![serial小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/14abc4b9-0c4a-4e88-8822-065579c94fa0)アイコンのタブが開いたら、電源を接続します。  
-すると、コンソールに文字が表示されます。`root@xilinx-kv260-starterkit-20221:~#`と出てきて表示が止まったら正常に起動しています。
-
-ここで、ファイルを編集するためにVSCodeでSSHをし、FPGAに接続しましょう。私はVim使いになるんだ！という人は以下の面倒な手順は踏まなくても大丈夫です。  
+## 1. VSCode接続
+ファイルを編集するためにVSCodeでSSHをし、FPGAに接続しましょう。私はVim使いになるんだ！という人は以下の手順は踏まなくても大丈夫です。  
 タスクバーまたはスタートメニューからVSCode（Visual Studio Code）を立ち上げます。  
 ![スクリーンショット 2024-05-14 175228](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/d38f564a-52ed-4e9e-af23-2d8e09e87d44)  
 VSCodeの左下の青いマーク![unnamed](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/7a881419-d21e-43d6-b892-3bbcd89e6129)をクリックして、以下のような画面を出します。  
