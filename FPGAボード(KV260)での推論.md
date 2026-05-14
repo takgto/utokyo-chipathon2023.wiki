@@ -9,7 +9,7 @@ MobaXtermを使用する場面もあります。
 ![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)このアイコンのついているコマンドはMobaXtermのSSH接続したコンソールに一行ずつ入力してください。  
 
 ## 1. VSCode接続
-ファイルを編集するためにVSCodeでSSHをし、FPGAに接続しましょう。私はVim使いになるんだ！という人は以下の手順は踏まなくても大丈夫です。  
+ファイルを編集するにはVSCodeでSSHをし、FPGAに接続しましょう。私はVim使いになるんだ！という人は以下の手順は踏まなくても大丈夫です。  
 タスクバーまたはスタートメニューからVSCode（Visual Studio Code）を立ち上げます。  
 ![スクリーンショット 2024-05-14 175228](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/d38f564a-52ed-4e9e-af23-2d8e09e87d44)  
 VSCodeの左下の青いマーク![unnamed](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/7a881419-d21e-43d6-b892-3bbcd89e6129)をクリックして、以下のような画面を出します。  
@@ -36,13 +36,14 @@ VSCodeターミナルに以下のコマンドを入力します。
   
 ![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)（ターミナル）
 ```bash
-code /usr/share/vitis_ai_library/models/dpu_yolov3-608
+code /usr/share/vitis_ai_library/models/dpu-yolov3_416_final
 ```
-新しいウィンドウでdpu_yolov3-608フォルダが開きます。`dpu_yolov3-608.prototxt`を開いてください。  
-Vimで編集したい人は`/usr/share/vitis_ai_library/models/dpu_yolov3-608/dpu_yolov3-608.prototxt`を開いてください。 
+新しいウィンドウで`dpu-yolov3_416_final`ディレクトリが開きます。`dpu-yolov3_416_final.prototxt`を開いてください。  
+
+Vimで編集したい人は`/usr/share/vitis_ai_library/models/dpu-yolov3_416_final/dpu-yolov3_416_final.prototxt`を開いてください。  
 
 
-`dpu_yolov3-608.prototxt`を以下のように変更します。  
+`dpu-yolov3_416_final.prototxt`を以下のように変更します。  
   
 ![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)
 ```bash
@@ -54,13 +55,6 @@ num_classes: 80
 num_classes: 3
 ```
 に変更して保存してください。
-
-**注意  
-ディレクトリ名とファイル名(拡張子なし)は一致させてください。
-例えば、
-`/usr/share/vitis_ai_library/models/my_dpu_yolov3`としたら、その下のファイル名は、
-`my_dpu_yolov3.xmodel`, `my_dpu_yolov3.prototxt`, `md5sum.txt`, `meta.json`
-とする必要があります。**
 
 ## 4. 画像推論
 モデルをビルドします。FPGA上で`test_jpeg_yolov3.cpp`と`test_file_yolov3.cpp`をコンパイルしましょう。
