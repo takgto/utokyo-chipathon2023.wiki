@@ -127,7 +127,7 @@ make.shの結果、yolov3(１つ上のカレントディレクトリの名前）
 ![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
 ```bash
 cd ~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3
-./test_file_yolov3 dpu_yolov3-608 val2017.txt
+./test_file_yolov3 dpu_yolov3 val2017_500.txt
 cd mAP
 python3 main.py -na
 ```
