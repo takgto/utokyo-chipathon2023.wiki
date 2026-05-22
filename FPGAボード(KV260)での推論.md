@@ -65,7 +65,7 @@ xmutil loadapp kv260-benchmark-b4096
 ```bash
 cd ~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3
 cp ~/data/COCO_mydata/val2017/000000020904.jpg .
-./test_jpeg_yolov3 dpu_yolov3-608 000000020904.jpg
+./test_jpeg_yolov3 yolov3-416 000000020904.jpg
 ```
 `~/data/COCO_mydata/val2017`ディレクトリのjpgファイル（上記の例では000000020904.jpg）をコピーして、`testu_jpeg_yolov3`を実行しています。
 すると、yolov3ディレクトリに0_000000020904_result.jpgが作られます。`ls`コマンドで確認できます。
@@ -97,7 +97,7 @@ make.shの結果、yolov3(１つ上のカレントディレクトリの名前）
   
 ![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
 ```bash
-./yolov3 dpu_yolov3-608.xmodel ./video/adas.webm
+./yolov3 yolov3-416.xmodel ./video/adas.webm
 ```
 もしVSCodeで動画が見えない場合はMobaXterm（ssh接続）で実行してください。
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/01600ac4-6048-49df-b40a-587027e01052)
