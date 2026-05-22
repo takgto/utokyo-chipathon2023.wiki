@@ -93,13 +93,13 @@ ln -s /usr/share/vitis_ai_library/models/yolov3-416/yolov3-416.xmodel yolov3-416
 ./make.sh yolov3_video_subject1.cpp
 ```
 make.shの結果、yolov3(１つ上のカレントディレクトリの名前）が実行ファイルとしてできます。  
-動画推論を実行するため、次のコマンドをFPGAに接続したMobaXTermのSSHコンソールまたはVSCodeのターミナルに入力します。  
+動画推論を実行するため、次のコマンドをFPGAに接続したMobaXTermのSSHコンソールに入力します。  
   
 ![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
 ```bash
 ./yolov3 yolov3-416.xmodel ./video/adas.webm
 ```
-もしVSCodeで動画が見えない場合はMobaXterm（ssh接続）で実行してください。
+
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/01600ac4-6048-49df-b40a-587027e01052)
 
 動画をアクティブにしてEscボタンまたはqボタンを押すと動画を閉じます。
