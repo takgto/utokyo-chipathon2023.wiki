@@ -29,11 +29,11 @@ Host kv260
 上記の作業でVSCodeでFPGA上のテキストを編集することができます。
 
 VSCodeの右下側にターミナルを表示します。ターミナルが表示されていない場合は左上のメニューバー、または、メニューバーの・・・にある「ターミナル」を選択してターミナルのウインドウを表示します。  
-例えば、`dpu-yolov3_416_final`ディレクトリを開きたい時はVSCodeターミナルに以下のコマンドを入力します。  
+例えば、`yolov3-416`ディレクトリを開きたい時はVSCodeターミナルに以下のコマンドを入力します。  
   
 ![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)（ターミナル）
 ```bash
-code /usr/share/vitis_ai_library/models/dpu-yolov3_416_final
+code /usr/share/vitis_ai_library/models/yolov3-416
 ```
 
 ## 2. 画像推論
@@ -89,7 +89,7 @@ MobaXtermは貼り付けで行が折り返った時、同じ行に上書きし�
 ![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
 ```bash
 cd ~/Vitis-AI/examples/VART/yolov3
-ln -s /usr/share/vitis_ai_library/models/dpu_yolov3-608/dpu_yolov3-608.xmodel dpu_yolov3-608.xmodel
+ln -s /usr/share/vitis_ai_library/models/yolov3-416/yolov3-416.xmodel yolov3-416.xmodel
 ./make.sh yolov3_video_subject1.cpp
 ```
 make.shの結果、yolov3(１つ上のカレントディレクトリの名前）が実行ファイルとしてできます。  
