@@ -1,4 +1,4 @@
-# 半導体デザインハッカソン2024 wiki
+# 半導体デザインハッカソン2026 wiki
 - [作業の流れ](https://github.com/takgto/utokyo-chipathon2023/wiki/%E4%BD%9C%E6%A5%AD%E3%81%AE%E6%B5%81%E3%82%8C)
 - [darknetによるyolov3の学習](https://github.com/takgto/utokyo-chipathon2023/wiki/darknet%E3%81%AB%E3%82%88%E3%82%8Byolov3%E3%81%AE%E5%AD%A6%E7%BF%92).
 - [FPGA接続方法](https://github.com/takgto/utokyo-chipathon2023/wiki/FPGA%E3%81%AE%E6%8E%A5%E7%B6%9A).
