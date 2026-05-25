@@ -1,5 +1,5 @@
 YOLOv3には認識精度が落ちる代わりに高速で動作するYOLOv3-tinyというモデルがあります。  
-以下にyolov3-tinyを用いる場合について示します。608と同じ環境にtinyのファイルもあるので、コマンドやコードを変更することでtinyを動かすことができます。  
+以下にyolov3-tinyを用いる場合について示します。416と同じ環境にtinyのファイルもあるので、コマンドやコードを変更することでtinyを動かすことができます。  
 
 ## 1.darknetによるyolov3の学習(tinyを用いる場合)
 マイドライブにアップロードしたdarknetにtinyの環境も含まれています。  
@@ -30,7 +30,7 @@ cp /mnt/c/Users/x-nics-kuroda/Downloads/work/yolov3-tiny_best_weights/yolov3-tin
 ```
 
 ### 2.Docker起動
-次にDockerを起動してConda環境を立ち上げます。これは608と同様です。  
+次にDockerを起動してConda環境を立ち上げます。これは416と同様です。  
 
 ディレクトリを移動します。
 
@@ -41,7 +41,7 @@ cd /workspace/yolov3-dlab/scripts_tf2
 
 ### 3.darknet2keras
 以下のコマンドはUbuntuコンソールに入力します。  
-darknet2kerasで実行する`yolov3-dlab/scripts_tf2/convert_yolov3.sh`を編集して、読み込みファイルと保存ファイル名を変更します。元の`convert_yolov3.sh`はコピーしてファイル名を`convert_yolov3_608.sh`等に変更しておくといいでしょう。  
+darknet2kerasで実行する`yolov3-dlab/scripts_tf2/convert_yolov3.sh`を編集して、読み込みファイルと保存ファイル名を変更します。元の`convert_yolov3.sh`はコピーしてファイル名を`convert_yolov3_416.sh`等に変更しておくといいでしょう。  
 
 ファイルのある場所に移動するコマンド  
 
@@ -53,7 +53,7 @@ cd ~/Vitis-AI/yolov3-dlab/scripts_tf2
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
-cp convert_yolov3.sh convert_yolov3_608.sh
+cp convert_yolov3.sh convert_yolov3_416.sh
 ```
 
 `convert_yolov3.sh`をVSCodeで開いて、ソースコードを修正します。  
@@ -94,7 +94,7 @@ cd yolov3-dlab/scripts_tf2
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
-cp my_quantizer.py my_quantizer_608.py 
+cp my_quantizer.py my_quantizer_416.py 
 ```
 `my_quantizer.py`をVSCodeで開いて、ソースコードを修正します。  
 8行目  
@@ -130,7 +130,7 @@ cd yolov3-dlab/scripts_tf2
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
-cp compile_yolov3.sh compile_yolov3_608.sh
+cp compile_yolov3.sh compile_yolov3_416.sh
 ```
 `compile_yolov3.sh`をVSCodeで開いて、ソースコードを修正します。`my_quantizer.py`と同様にファイル名を変更します。  
 17行目  
