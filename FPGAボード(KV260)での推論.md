@@ -111,6 +111,13 @@ make.shの結果、yolov3(１つ上のカレントディレクトリの名前）
 ```bash
 cd ~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3
 ./test_file_yolov3 dpu_yolov3 val2017_500.txt
+```
+このコマンドは、500枚の画像推論を行い、教師ファイルと比較するため、時間が掛かります。（目安：〇分程度）  
+画面に推論の進捗状況（ログ）が次々と表示され続けていれば正常に処理中ですので、完了するまで待ちます。  
+次の入力待ち（プロンプト）に戻ったら、次のコマンドを入力すると、結果画像が作られます。  
+
+![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
+```bash
 cd mAP
 python3 main.py -na
 ```
