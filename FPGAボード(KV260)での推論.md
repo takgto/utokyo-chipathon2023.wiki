@@ -121,6 +121,8 @@ cd ~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3
 cd mAP
 python3 main.py -na
 ```
+
+mAP/outputディレクトリに結果画像が保存されているので、VSCode等で確認しましょう。  
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/d11f1e02-188c-427c-b7e7-82078d781888)
 ### 一番左の画像をキャプチャしてアップロードすること。
 
