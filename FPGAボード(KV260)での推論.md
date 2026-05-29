@@ -36,7 +36,16 @@ VSCodeの右下側にターミナルを表示します。ターミナルが表�
 code /usr/share/vitis_ai_library/models/yolov3-416
 ```
 
-## 2. 画像推論
+## 2. エイリアス設定
+SSHコンソールでも以下のコマンドを入力すると、エイリアス（ショートカットのようなもの）を使えるようになります。  
+
+![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
+```bash
+source ./aliases
+```
+（`source ./init260.sh`でも同じです）  
+
+## 3. 画像推論
 モデルをビルドします。FPGA上で`test_jpeg_yolov3.cpp`と`test_file_yolov3.cpp`をコンパイルしましょう。
 SSHコンソールに以下のコマンドを入力します。  
   
@@ -80,7 +89,7 @@ VSCodeまたはMobaXtermの左のファイル一覧で0_000000020904_result.jpg�
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/c02fb4bc-f964-46a4-bb29-203b22e29adc)
 
 
-## 3. 動画推論
+## 4. 動画推論
 ここではVART(Vitis-AI Runtime Library)を使ったコードをコンパイルします（4.のコードはXilinxの提供するAPIを使うためソースコードレベルの変更が容易ではありません）。
 FPGAに接続したMobaXTermのSSHコンソールまたはVSCodeのターミナルに以下のコマンドを入力します。  
 ** 注意 **
@@ -104,7 +113,7 @@ make.shの結果、yolov3(１つ上のカレントディレクトリの名前）
 
 動画をアクティブにしてEscボタンまたはqボタンを押すと動画を閉じます。
 
-## 4. 精度検証
+## 5. 精度検証
 以下でmAPを計算します。  
   
 ![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
@@ -126,16 +135,16 @@ mAP/outputディレクトリに結果画像が保存されているので、VSCo
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/d11f1e02-188c-427c-b7e7-82078d781888)
 ### 一番左の画像をキャプチャしてアップロードすること。
 
-## 5.コード実装の理解
+## 6.コード実装の理解
 (1) 動画の読み込み  
 (2) AIモデルのセットアップと実行  
 (3)出力処理  
 上記の処理は全て、yolov3_video_subject1.cppで行っています。  
 その中身を見てみましょう。[このページ](https://github.com/takgto/utokyo-chipathon2023/wiki/yolov3_video_subject1.cpp%E6%A7%8B%E9%80%A0)で説明しています。  
 
-## 6.USBカメラ接続
+## 7.USBカメラ接続
 ここまでは保存されているビデオ画像を解析してきましたが、USBカメラを接続すると、カメラ映像をリアルタイムで解析できます。  
 入力画像をUSBカメラからに変更する方法は[ここをクリック。](https://github.com/takgto/utokyo-chipathon2023/wiki/USB%E3%82%AB%E3%83%A1%E3%83%A9%E6%8E%A5%E7%B6%9A)
 
-## 7.処理速度を早くする
+## 8.処理速度を早くする
 ### 機能改善のヒントは[ここをクリック。](https://github.com/takgto/utokyo-chipathon2023/wiki/%E7%99%BA%E5%B1%95%E8%AA%B2%E9%A1%8C%E3%82%A2%E3%82%A4%E3%83%87%E3%82%A2%E6%A1%88)
