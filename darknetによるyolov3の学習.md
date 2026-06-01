@@ -62,7 +62,7 @@ os.getcwd()
 
 ## 6. 学習の実行
 ```bash
-!./darknet detector train work/obj.data work/yolov3-608.cfg darknet53.conv.74 -dont_show
+!./darknet detector train work/obj.data work/yolov3-416.cfg darknet53.conv.74 -dont_show
 ```
 **全ての学習を行うためには３時間ほどかかる。**  
 
@@ -75,7 +75,7 @@ os.getcwd()
 
 ## 8. 学習結果の計算(入力が416×416より大きい時)
 ```bash
-!./darknet detector map work/obj.data work/yolov3-608.cfg work/backup/yolov3-608_1000.weights -dont_show -ext_output < work/val.txt
+!./darknet detector map work/obj.data work/yolov3-416.cfg work/backup/yolov3-416_1000.weights -dont_show -ext_output < work/val.txt
 ```
 出力の最後の方にmAPが表示されます。
  calculation mAP (mean average precision)...  
