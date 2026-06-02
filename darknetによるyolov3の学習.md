@@ -106,7 +106,7 @@ cp -r t_goto <自分の名前>
 ```bash
 docker attach <ID, この場合a9602fa5cb02>  
 ```
-そうでなれけば
+そうでなければ
 ```bash
 docker run -v $PWD:/workspace/ -v /data2:/data2 -w /workspace -it compose-ubuntu /bin/bash  
 ```
