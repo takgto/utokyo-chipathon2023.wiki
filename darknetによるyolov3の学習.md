@@ -50,6 +50,7 @@ scp -r student@10.8.233.96:/home/studnet/darknet/<自分の名前>/results.txt <
 ## 次はFPGA接続に進みます。[次のページへはここをクリック。](https://github.com/takgto/utokyo-chipathon2023/wiki/FPGA%E3%81%AE%E6%8E%A5%E7%B6%9A)
 
 学習はGoogle Colaboratoryを用いて行うこともできます。ただ、無料版では十分に学習できず、有料版を使う必要があります。  
+darknetフォルダが必要です。  
 
 ## 1. darknetフォルダを自分のgoogle driveへアップロード  
 受け取ったdarknetフォルダをマイドライブへアップしましょう。
