@@ -1,5 +1,53 @@
-授業では学習済みのモデルを使います。自分でyolov3の学習を行う場合は以下の手順を参考にしてください。
-この手順を行うにはdarknetフォルダが必要です。配布のPCには含まれていないためTAに問い合わせて受け取ってください。
+授業では学習済みのモデルを使います。自分でyolov3の学習を行う場合は以下の手順を参考にしてください。  
+この手順を行うにはdarknetフォルダが必要です。配布のPCには含まれていないためTAに問い合わせて受け取ってください。  
+
+## darknetのdockerを使う場合  
+1. serverに繋ぐため専用のUSBを挿す。  
+2. PCのネットワーク設定でWifi → Wifi2 → 利用できるネットワークからeng.utを選んで接続。パスワードを聞かれるのでTAを呼ぶ。  
+3. 自分のPCでwork/XXX.cfgを用意しておく。  
+4. ssh student@10.8.233.96 でserverに入る。ログインパスワードはTAに聞く。
+5. cd darknetでt_gotoのファルダを自分の名前でコピーして自分用のフォルダを作る。例えば、
+```bash
+cp -r t_goto <自分の名前>
+```
+6. <自分の名前>/workに自分のXXX.cfgファイルをコピーする。    
+7. docker psを実行して次の状態だったら、  
+![image](https://github.com/user-attachments/assets/09ecc748-cbb3-4034-acc6-04e60396c959)  
+```bash
+docker attach <ID, この場合a9602fa5cb02>  
+```
+そうでなければ
+```bash
+docker run -v $PWD:/workspace/ -v /data2:/data2 -w /workspace -it compose-ubuntu /bin/bash  
+```
+を実行してDockerを立ち上げる。  
+
+8. <自分の名前>のディレクトリで以下の学習のコマンドを実行する。学習結果（*.weightsファイル）は<自分の名前>/work/backupにできる
+```bash
+### 学習（yolov3 tinyの場合）
+/workspace/darknet/darknet detector train work/obj.data work/yolov3-tiny.cfg yolov3-tiny.conv.15 -dont_show -gpus 0,1,2,3 -clear 
+-clear: 最初から学習し直す時  
+-gpus <空いているGPUボードの番号、nvidia-smi コマンドで調べられる>  
+```
+### mAPの計算
+```bash 
+/workspace/darknet/darknet detector map work/obj.data work/yolov3-tiny.cfg work/backup/yolov3-tiny_last.weights -dont_show -ext_output -gpus 0,1,2,3 < work/val.txt > results.txt 
+```
+9. 結果のlocal（自分の） PCへの転送  
+### weights file  
+```bash
+scp -r student@10.8.233.96:/home/studnet/darknet/<自分の名前>/work/backup/XXXX_final (もしくは_last).weights <local directory>
+```
+### グラフ類  
+```bash
+scp -r student@10.8.233.96:/home/studnet/darknet/<自分の名前>/*.png <local directory>
+``` 
+### mAPの結果  
+```bash
+scp -r student@10.8.233.96:/home/studnet/darknet/<自分の名前>/results.txt <local directory>
+```
+
+## 次はFPGA接続に進みます。[次のページへはここをクリック。](https://github.com/takgto/utokyo-chipathon2023/wiki/FPGA%E3%81%AE%E6%8E%A5%E7%B6%9A)
 
 ## 1. darknetフォルダを自分のgoogle driveへアップロード  
 受け取ったdarknetフォルダをマイドライブへアップしましょう。
@@ -90,51 +138,3 @@ class_id = 2, name = car, ap = 16.41%   	 (TP = 246, FP = 179)
  IoU threshold = 50 %, used Area-Under-Curve for each unique Recall  
  **mean average precision (mAP@0.50) = 0.098192, or 9.82 %**  
 Total Detection Time: 266 Seconds  
-
-## darknetのdockerを使う場合  
-1. serverに繋ぐため専用のUSBを挿す。  
-2. PCのネットワーク設定でWifi → Wifi2 → 利用できるネットワークからeng.utを選んで接続。パスワードを聞かれるのでTAを呼ぶ。  
-3. 自分のPCでwork/XXX.cfgを用意しておく。  
-4. ssh student@10.8.233.96 でserverに入る。ログインパスワードはTAに聞く。
-5. cd darknetでt_gotoのファルダを自分の名前でコピーして自分用のフォルダを作る。例えば、
-```bash
-cp -r t_goto <自分の名前>
-```
-6. <自分の名前>/workに自分のXXX.cfgファイルをコピーする。    
-7. docker psを実行して次の状態だったら、  
-![image](https://github.com/user-attachments/assets/09ecc748-cbb3-4034-acc6-04e60396c959)  
-```bash
-docker attach <ID, この場合a9602fa5cb02>  
-```
-そうでなければ
-```bash
-docker run -v $PWD:/workspace/ -v /data2:/data2 -w /workspace -it compose-ubuntu /bin/bash  
-```
-を実行してDockerを立ち上げる。  
-
-8. <自分の名前>のディレクトリで以下の学習のコマンドを実行する。学習結果（*.weightsファイル）は<自分の名前>/work/backupにできる
-```bash
-### 学習（yolov3 tinyの場合）
-/workspace/darknet/darknet detector train work/obj.data work/yolov3-tiny.cfg yolov3-tiny.conv.15 -dont_show -gpus 0,1,2,3 -clear 
--clear: 最初から学習し直す時  
--gpus <空いているGPUボードの番号、nvidia-smi コマンドで調べられる>  
-```
-### mAPの計算
-```bash 
-/workspace/darknet/darknet detector map work/obj.data work/yolov3-tiny.cfg work/backup/yolov3-tiny_last.weights -dont_show -ext_output -gpus 0,1,2,3 < work/val.txt > results.txt 
-```
-9. 結果のlocal（自分の） PCへの転送  
-### weights file  
-```bash
-scp -r student@10.8.233.96:/home/studnet/darknet/<自分の名前>/work/backup/XXXX_final (もしくは_last).weights <local directory>
-```
-### グラフ類  
-```bash
-scp -r student@10.8.233.96:/home/studnet/darknet/<自分の名前>/*.png <local directory>
-``` 
-### mAPの結果  
-```bash
-scp -r student@10.8.233.96:/home/studnet/darknet/<自分の名前>/results.txt <local directory>
-```
-
-## 次はFPGA接続に進みます。[次のページへはここをクリック。](https://github.com/takgto/utokyo-chipathon2023/wiki/FPGA%E3%81%AE%E6%8E%A5%E7%B6%9A)
