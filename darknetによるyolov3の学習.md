@@ -1,12 +1,47 @@
 授業では学習済みのモデルを使います。自分でyolov3の学習を行う場合は以下の手順を参考にしてください。  
-この手順を行うにはUSB Wifiアダプターが必要です。TAから借りてください。  
+かなり時間が掛かるので気を付けてください。  
+この手順を行うにはUSB Wi-Fiアダプターが必要です。TAから借りてください。  
+![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)このアイコンのついているコマンドはPowerShellコンソールに一行ずつ入力してください。  
 
-## 1. serverに繋ぐため専用のUSBを挿す。 
- 
-## 2. PCのネットワーク設定でWifi → Wifi2 → 利用できるネットワークからeng.utを選んで接続。パスワードを聞かれるのでTAを呼ぶ。  
-## 3. 自分のPCでwork/XXX.cfgを用意しておく。  
-## 4. ssh student@10.8.233.96 でserverに入る。ログインパスワードはTAに聞く。
-## 5. cd darknetでt_gotoのファルダを自分の名前でコピーして自分用のフォルダを作る。例えば、
+## 1. Wi-Fi接続
+TAから受け取ったUSB Wi-FiアダプターをPCに挿します。  
+PCのネットワーク設定でWifi → Wifi2 → 利用できるネットワークからeng.utを選んで接続します。  
+パスワードを聞かれるのでTAを呼んでください。  
+
+## 2. サーバーへログイン
+タスクバーかスタートメニューから以下のアイコンをクリックします。  
+![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/5884d8eb-89c6-4039-99f4-0052a23e7a7b)  
+PowerShellのコンソールに以下のコマンドを入力します。  
+
+![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)
+```bash
+ssh guest@10.8.233.96
+```
+ログインパスワードはTAに聞く。  
+ログインできると以下のような表示になります。  
+
+## 3. 作業ディレクトリを作る
+自分の作業ディレクトリを`/data2/goto_data/darknet/dnet-work`に作ります。  
+元となる環境`/data2/goto_data/darknet/dnet-work/work_dir`をコピーして、自分専用の作業ディレクトリを作ってください。  
+以下のコマンドの <名前> の部分を自分のローマ字（小文字）に書き換えて実行し、ディレクトリを作成します。  
+
+![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)
+```bash
+cp -r /data2/goto_data/darknet/dnet-work/work_dir /data2/goto_data/darknet/dnet-work/<名前>_dir
+```
+（ディレクトリ名の例：nitami_dir）
+⚠️ 注意： 名前_dir という日本語のまま入力しないよう注意してください。
+
+## 4. 学習の実行
+cd /data2/goto_data/darknet
+
+conda activate darknet
+
+
+
+## 5. 
+自分のPCで.cfgファイルをを用意しておきます。  
+cd darknetでt_gotoのファルダを自分の名前でコピーして自分用のフォルダを作る。例えば、
 ```bash
 cp -r t_goto <自分の名前>
 ```
