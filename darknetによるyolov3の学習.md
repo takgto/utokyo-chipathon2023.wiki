@@ -29,17 +29,35 @@ ssh guest@10.8.233.96
 ```bash
 cp -r /data2/goto_data/darknet/dnet-work/work_dir /data2/goto_data/darknet/dnet-work/<名前>_dir
 ```
-（ディレクトリ名の例：nitami_dir）
-⚠️ 注意： 名前_dir という日本語のまま入力しないよう注意してください。
+（ディレクトリ名の例：nitami_dir）  
+⚠️ 注意： <名前>_dir という日本語のまま入力しないよう注意してください。
 
-## 4. 学習の実行
+## 4. conda環境の有効化
+まずディレクトリを移動します。  
+
+![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)
+```bash
 cd /data2/goto_data/darknet
+```
+conda環境を有効にします。  
 
+![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)
+```bash
 conda activate darknet
+```
+
+## 5. 学習の実行
+以下のコマンドを実行して学習を開始します。-w の後ろには、必ず先ほど作成した「自分の作業ディレクトリ（例: dnet-work/nitami_dir）」を指定してください。  
+
+![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)
+```bash
+python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名前>_dir --gpus-train 0 --gpus-map 0
+```
+- -r: 入力画像の解像度を指定します（上の例では 512x512）。
+- -m: YOLOv3のタイプを指定します。上の例では軽量版の yolov3-tiny を指定しています。-tiny を付けずに -m yolov3 とすると、通常のYOLOv3で学習を行います。
+- --gpus-train / --gpus-map: 学習用およびmAP計算用のGPU番号です。今回はどちらも 0 としてください。
 
 
-
-## 5. 
 自分のPCで.cfgファイルをを用意しておきます。  
 cd darknetでt_gotoのファルダを自分の名前でコピーして自分用のフォルダを作る。例えば、
 ```bash
