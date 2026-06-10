@@ -56,32 +56,62 @@ python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名�
 - -r: 入力画像の解像度を指定します（上の例では 512x512）。
 - -m: YOLOv3のタイプを指定します。上の例では軽量版の yolov3-tiny を指定しています。-tiny を付けずに -m yolov3 とすると、通常のYOLOv3で学習を行います。
 - --gpus-train / --gpus-map: 学習用およびmAP計算用のGPU番号です。今回はどちらも 0 としてください。
+AIの「学習（Train）」と、現在の賢さを測る「精度計算（mAP）」が裏で交互に自動実行されます。（そのため、引数に --gpus-train と --gpus-map の両方が指定されています）  
+
+### コマンド例1：最初から学習をやり直したい場合（リセット）
+
+設定ファイル（.cfg）を書き換えた場合や、途中で学習が失敗して最初からやり直したい場合は、コマンドの末尾に --clear をつけて実行します。  
+
+![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)
+Bash```
+python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名前>_dir --clear
+```
+--clear: 過去の学習途中のバックアップデータをすべて無視し、完全に最初（0から）学習をやり直すオプションです。  
+⚠️ 注意: 前回の続きから学習を再開したい場合は、この --clear は絶対に付けないでください。  
+
+### コマンド例2：途中のデータから学習を再開したい場合（レジューム）
+
+途中で学習が止まってしまった場合や、保存された特定の重みデータから続きを学習させたい場合は、コマンドの末尾に --resume をつけて実行します。
+
+![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)
+Bash```
+python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名前>_dir --resume work/backup/yolov3-tiny-512_10000.weights
+```
+--resume <ファイルのパス>: 指定した .weights ファイル（学習済みの重み）を読み込み、その続きから学習を再開するオプションです。
+
+⚠️ 注意: > * --resume の後ろに指定するファイルパスは、必ず自分の作業ディレクトリ内にある実際のファイル名（10000 や 20000 など、保存されている数字）に合わせて書き換えてください。
+
+これを使う時は、先ほどの --clear は絶対に付けないでください。
+
+### コマンド例3：mAP計算のみ実行
+
+![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)
+Bash```
+python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名前>_dir --skip-train
+```
+
+### コマンド例3：
+
+![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)
+Bash```
+python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名前>_dir --gpus-train 0,1,2,3 --gpus-map 0,1
+```
+
+| オプション | 短縮形 | 説明 |
+| -- | -- | -- |
+| --resolution | -r | 入力解像度（32の倍数） |
+| --model | -m | モデルタイプ（yolov3/yolov3-tiny） |
+| --work-dir | -w | 作業ディレクトリ（work/の位置） |
+| --batch | なし | バッチモードで実行 |
+| --config | なしc | 設定ファイルパス |
+| --clear | なし | 最初から学習し直す |
+| --resume | なし | 指定weightsから再開 |
+| --skip-train | なし | 学習スキップ（mAP計算のみ） |
+| --gpus-train | なし | 学習用GPU |
+| --gpus-map | なし | mAP計算用GPU |
+| --docker-image | なし | Docker環境を指定して学習する |
 
 
-自分のPCで.cfgファイルをを用意しておきます。  
-cd darknetでt_gotoのファルダを自分の名前でコピーして自分用のフォルダを作る。例えば、
-```bash
-cp -r t_goto <自分の名前>
-```
-## 6. <自分の名前>/workに自分のXXX.cfgファイルをコピーする。    
-## 7. docker psを実行して次の状態だったら、  
-![image](https://github.com/user-attachments/assets/09ecc748-cbb3-4034-acc6-04e60396c959)  
-```bash
-docker attach <ID, この場合a9602fa5cb02>  
-```
-そうでなければ
-```bash
-docker run -v $PWD:/workspace/ -v /data2:/data2 -w /workspace -it compose-ubuntu /bin/bash  
-```
-を実行してDockerを立ち上げる。  
-
-## 8. <自分の名前>のディレクトリで以下の学習のコマンドを実行する。学習結果（*.weightsファイル）は<自分の名前>/work/backupにできる
-```bash
-### 学習（yolov3 tinyの場合）
-/workspace/darknet/darknet detector train work/obj.data work/yolov3-tiny.cfg yolov3-tiny.conv.15 -dont_show -gpus 0,1,2,3 -clear 
--clear: 最初から学習し直す時  
--gpus <空いているGPUボードの番号、nvidia-smi コマンドで調べられる>  
-```
 ### mAPの計算
 ```bash 
 /workspace/darknet/darknet detector map work/obj.data work/yolov3-tiny.cfg work/backup/yolov3-tiny_last.weights -dont_show -ext_output -gpus 0,1,2,3 < work/val.txt > results.txt 
