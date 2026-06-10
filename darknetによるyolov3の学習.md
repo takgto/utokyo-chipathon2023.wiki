@@ -113,10 +113,8 @@ python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名�
 
 ## 6. 途中結果の確認
 
-### mAPの計算
-```bash 
-/workspace/darknet/darknet detector map work/obj.data work/yolov3-tiny.cfg work/backup/yolov3-tiny_last.weights -dont_show -ext_output -gpus 0,1,2,3 < work/val.txt > results.txt 
-```
+
+
 ## 7. 結果の転送
 weights file  
 ```bash
