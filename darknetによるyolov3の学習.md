@@ -59,11 +59,10 @@ python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名�
 AIの「学習（Train）」と、現在の賢さを測る「精度計算（mAP）」が裏で交互に自動実行されます。（そのため、引数に --gpus-train と --gpus-map の両方が指定されています）  
 
 ### コマンド例1：最初から学習をやり直したい場合（リセット）
-
 設定ファイル（.cfg）を書き換えた場合や、途中で学習が失敗して最初からやり直したい場合は、コマンドの末尾に --clear をつけて実行します。  
 
 ![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)  
-Bash```
+```bash
 python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名前>_dir --clear
 ```
 --clear: 過去の学習途中のバックアップデータをすべて無視し、完全に最初（0から）学習をやり直すオプションです。  
@@ -74,7 +73,7 @@ python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名�
 途中で学習が止まってしまった場合や、保存された特定の重みデータから続きを学習させたい場合は、コマンドの末尾に --resume をつけて実行します。
 
 ![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)  
-Bash```
+```bash
 python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名前>_dir --resume work/backup/yolov3-tiny-512_10000.weights
 ```
 --resume <ファイルのパス>: 指定した .weights ファイル（学習済みの重み）を読み込み、その続きから学習を再開するオプションです。
@@ -86,14 +85,14 @@ python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名�
 ### コマンド例3：mAP計算のみ実行
 
 ![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)  
-Bash```
+```bash
 python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名前>_dir --skip-train
 ```
 
 ### コマンド例3：
 
 ![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)  
-Bash```
+```bash
 python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名前>_dir --gpus-train 0,1,2,3 --gpus-map 0,1
 ```
 
