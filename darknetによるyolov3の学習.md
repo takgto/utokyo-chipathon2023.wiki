@@ -96,6 +96,7 @@ python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名�
 python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名前>_dir --gpus-train 0,1,2,3 --gpus-map 0,1
 ```
 
+オプション一覧
 | オプション | 短縮形 | 説明 |
 | -- | -- | -- |
 | --resolution | -r | 入力解像度（32の倍数） |
@@ -110,21 +111,22 @@ python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名�
 | --gpus-map | なし | mAP計算用GPU |
 | --docker-image | なし | Docker環境を指定して学習する |
 
+## 6. 途中結果の確認
 
 ### mAPの計算
 ```bash 
 /workspace/darknet/darknet detector map work/obj.data work/yolov3-tiny.cfg work/backup/yolov3-tiny_last.weights -dont_show -ext_output -gpus 0,1,2,3 < work/val.txt > results.txt 
 ```
-## 9. 結果のlocal（自分の） PCへの転送  
-### weights file  
+## 7. 結果の転送
+weights file  
 ```bash
 scp -r student@10.8.233.96:/home/studnet/darknet/<自分の名前>/work/backup/XXXX_final (もしくは_last).weights <local directory>
 ```
-### グラフ類  
+グラフ類  
 ```bash
 scp -r student@10.8.233.96:/home/studnet/darknet/<自分の名前>/*.png <local directory>
 ``` 
-### mAPの結果  
+mAPの結果  
 ```bash
 scp -r student@10.8.233.96:/home/studnet/darknet/<自分の名前>/results.txt <local directory>
 ```
