@@ -78,7 +78,7 @@ python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名�
 ```
 --resume <ファイルのパス>: 指定した .weights ファイル（学習済みの重み）を読み込み、その続きから学習を再開するオプションです。
 
-⚠️ 注意: > * --resume の後ろに指定するファイルパスは、必ず自分の作業ディレクトリ内にある実際のファイル名（10000 や 20000 など、保存されている数字）に合わせて書き換えてください。
+⚠️ 注意: --resume の後ろに指定するファイルパスは、必ず自分の作業ディレクトリ内にある実際のファイル名（10000 や 20000 など、保存されている数字）に合わせて書き換えてください。
 
 これを使う時は、先ほどの --clear は絶対に付けないでください。
 
@@ -89,7 +89,7 @@ python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名�
 python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名前>_dir --skip-train
 ```
 
-### コマンド例4：
+### コマンド例4：GPUを指定する
 
 ![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)  
 ```bash
@@ -111,8 +111,19 @@ python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名�
 | --gpus-map | なし | mAP計算用GPU |
 | --docker-image | なし | Docker環境を指定して学習する |
 
-## 6. 途中結果の確認
+これらオプションのデフォルト値は、次のconfig.yamlに記述されている。  
 
+![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)  
+```bash
+/data2/goto_data/darknet/dnet-work/scripts/config.yaml
+```
+コマンドラインオプションで指定しなくともこのファイルの記述を変えればオプション値は変更可能である。  
+
+## 6. 途中結果の確認
+先程作った`dnet-work/<名前>_dir`ディレクトリの下に  
+- chart.png
+- cart_yolov3-#####.png (#####はconfig名になる） 
+ができて、途中経過のグラフ(Loss vs iteration）を見ることができる。  
 
 
 ## 7. 結果の転送
