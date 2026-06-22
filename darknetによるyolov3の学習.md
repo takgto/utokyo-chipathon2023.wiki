@@ -126,6 +126,8 @@ python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名�
 ができて、途中経過のグラフ(Loss vs iteration）を見ることができる。  
 ![グラフ1](https://github.com/user-attachments/assets/ddac545b-6fe1-4929-a463-db10d60b8ead)
 
+![グラフ2](https://github.com/user-attachments/assets/2696754a-e427-4ea9-b1a6-36c1af8f4150)
+
 
 ## 7. 結果の転送
 weights file  
