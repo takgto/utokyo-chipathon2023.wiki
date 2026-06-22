@@ -124,7 +124,7 @@ python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名�
 - chart.png  
 - cart_yolov3-#####.png (#####はconfig名になる）  
 ができて、途中経過のグラフ(Loss vs iteration）を見ることができる。  
-![グラフ1]("https://github.com/user-attachments/assets/ddac545b-6fe1-4929-a463-db10d60b8ead")
+![グラフ1](https://github.com/user-attachments/assets/ddac545b-6fe1-4929-a463-db10d60b8ead)
 
 
 ## 7. 結果の転送
