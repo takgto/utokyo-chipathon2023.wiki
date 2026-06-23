@@ -111,22 +111,33 @@ python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名�
 | --gpus-map | なし | mAP計算用GPU |
 | --docker-image | なし | Docker環境を指定して学習する |
 
+####💡 学習回数や設定を変更したい場合
+学習回数（iterations）などの詳細な設定を変更したい場合は、大元のひな形である [path] ファイルを編集してください。
+
+本システムは、実行時に [path] を元にして、Pythonが自動で実行用の .cfg ファイルを生成する仕組みになっています。そのため、変更を反映させたい場合は、必ず元の [path] の方を書き換えるようにしてください。
+
+⚠️ 注意：
+学習回数（max_batches）を増やす場合は、数行下にある steps（学習率を下げるタイミング）の数値も一緒に増やす必要があります（例：40,000回にするなら、stepsは 32000, 36000 など、全体の8割・9割の数値に設定します）。
+
 ## 6. 途中結果の確認
+初期設定（デフォルト）では、最大学習回数は 24,000 iterations に設定されています。変更せずに実行した場合、24,000回の反復学習が終了した時点で自動的にプログラムが停止します。かなり時間が掛かるので気長に待ってください。ログが出ていれば正常に進んでいます。ログの行の最初に、何回目の反復を行っているか回数が表示されています。  
+
 先程作った`dnet-work/<名前>_dir`ディレクトリの下に  
 - chart.png  
-- cart_yolov3-#####.png (#####はconfig名になる）  
-ができて、途中経過のグラフ(Loss vs iteration）を見ることができる。  
+- chart_yolov3-#####.png (#####はconfig名になる）  
+ができて、途中経過のグラフ(Loss vs iteration）を見ることができます。  
 
 ![グラフ1](https://github.com/user-attachments/assets/ddac545b-6fe1-4929-a463-db10d60b8ead)  
 
-結果の重みファイルは、dnet-work/work_dir/work/backup に次のようにできる。  
+結果の重みファイルは、`dnet-work/<名前>_dir/work/backup`に以下のように生成されます。  
 yolov3-tiny-512_10000.weights  
 yolov3-tiny-512_20000.weights  
 yolov3-tiny-512_last.weights  
 yolov3-tiny-512_final.weights  
-この場合、24000 iterations行うことに設定したので、途中の10000と20000のIteration結果が保存されている。`*_last.weights`は最終24000 iteration後のweights結果であり、`*_final.weights`は全体を通して一番Lossが低かった時のweightsである。  
+10000回毎にバックアップを取るため、途中の10000 iterationsの時と20000 iterationsの時の反復結果が保存されています。  
+`*_last.weights`は最終24000 iterations後のweights結果であり、`*_final.weights`は全体を通して一番Lossが低かった時のweightsです。  
 
-最終的なLossのカーブは次のようになった。  
+最終的なLossのカーブは次のようになります。  
 ![グラフ2](https://github.com/user-attachments/assets/2696754a-e427-4ea9-b1a6-36c1af8f4150)  
 
 
