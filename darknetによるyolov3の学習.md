@@ -111,13 +111,13 @@ python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名�
 | --gpus-map | なし | mAP計算用GPU |
 | --docker-image | なし | Docker環境を指定して学習する |
 
-これらオプションのデフォルト値は、次のconfig.yamlに記述されている。  
+これらオプションのデフォルト値は、次のconfig.yamlに記述されています。  
 
 ![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)  
 ```bash
 /data2/goto_data/darknet/dnet-work/scripts/config.yaml
 ```
-コマンドラインオプションで指定しなくともこのファイルの記述を変えればオプション値は変更可能である。  
+コマンドラインオプションで指定しなくともこのファイルの記述を変えればオプション値は変更可能です。  
 
 ## 6. 途中結果の確認
 先程作った`dnet-work/<名前>_dir`ディレクトリの下に  
