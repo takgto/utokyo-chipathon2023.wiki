@@ -126,6 +126,9 @@ python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名�
 
 ![グラフ1](https://github.com/user-attachments/assets/ddac545b-6fe1-4929-a463-db10d60b8ead)  
 
+最終的なLossのカーブは次のようになります。  
+![グラフ2](https://github.com/user-attachments/assets/2696754a-e427-4ea9-b1a6-36c1af8f4150)  
+
 結果の重みファイルは、`dnet-work/<名前>_dir/work/backup`に以下のように生成されます。  
 yolov3-tiny-512_10000.weights  
 yolov3-tiny-512_20000.weights  
@@ -134,16 +137,13 @@ yolov3-tiny-512_final.weights
 10000回毎にバックアップを取るため、途中の10000 iterationsの時と20000 iterationsの時の反復結果が保存されています。  
 `*_last.weights`は最終24000 iterations後のweights結果であり、`*_final.weights`は全体を通して一番Lossが低かった時のweightsです。  
 
-最終的なLossのカーブは次のようになります。  
-![グラフ2](https://github.com/user-attachments/assets/2696754a-e427-4ea9-b1a6-36c1af8f4150)  
-
 
 ## 7. 結果の転送
 出来上がったファイルを自分のPCにコピーします。以下のコマンドを  
 
 weights file  
 ```bash
-scp -r student@10.8.233.96:/home/studnet/darknet/<自分の名前>/work/backup/XXXX_final (もしくは_last).weights <local directory>
+scp -r guest@10.8.233.96:/home/data2/goto_data/darknet/dnet-work/<名前>_dir/work/backup/XXXX_final (もしくは_last).weights .
 ```
 グラフ類  
 ```bash
