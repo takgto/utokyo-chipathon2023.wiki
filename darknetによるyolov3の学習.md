@@ -58,7 +58,7 @@ python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名�
 - --gpus-train / --gpus-map: 学習用およびmAP計算用のGPU番号です。今回はどちらも 0 としてください。
 AIの「学習（Train）」と、現在の賢さを測る「精度計算（mAP）」が裏で交互に自動実行されます。（そのため、引数に --gpus-train と --gpus-map の両方が指定されています）  
 
-### コマンド例1：最初から学習をやり直したい場合（リセット）
+### コマンド例1：最初から学習をやり直す（リセット）
 設定ファイル（.cfg）を書き換えた場合や、途中で学習が失敗して最初からやり直したい場合は、コマンドの末尾に --clear をつけて実行します。  
 
 ![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)  
@@ -68,7 +68,7 @@ python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名�
 --clear: 過去の学習途中のバックアップデータをすべて無視し、完全に最初（0から）学習をやり直すオプションです。  
 ⚠️ 注意: 前回の続きから学習を再開したい場合は、この --clear は絶対に付けないでください。  
 
-### コマンド例2：途中のデータから学習を再開したい場合（レジューム）
+### コマンド例2：途中のデータから学習を再開する（レジューム）
 
 途中で学習が止まってしまった場合や、保存された特定の重みデータから続きを学習させたい場合は、コマンドの末尾に --resume をつけて実行します。
 
@@ -82,7 +82,7 @@ python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名�
 
 これを使う時は、先ほどの --clear は絶対に付けないでください。
 
-### コマンド例3：mAP計算のみ実行
+### コマンド例3：mAP計算のみ実行する
 
 ![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)  
 ```bash
@@ -132,7 +132,7 @@ yolov3-tiny-512_10000.weights
 yolov3-tiny-512_20000.weights  
 yolov3-tiny-512_last.weights  
 yolov3-tiny-512_final.weights  
-この場合、24000 iterations行うことに設定したので、途中の10000と20000のIteration結果が保存されている。*_last.weightsは最終24000 iteration後のweights結果であり、*_final.weightsは全体を通して一番Lossが低かった時のweightsである。  
+この場合、24000 iterations行うことに設定したので、途中の10000と20000のIteration結果が保存されている。`*_last.weights`は最終24000 iteration後のweights結果であり、`*_final.weights`は全体を通して一番Lossが低かった時のweightsである。  
 
 最終的なLossのカーブは次のようになった。  
 ![グラフ2](https://github.com/user-attachments/assets/2696754a-e427-4ea9-b1a6-36c1af8f4150)  
