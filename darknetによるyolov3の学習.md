@@ -111,7 +111,7 @@ python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名�
 | --gpus-map | なし | mAP計算用GPU |
 | --docker-image | なし | Docker環境を指定して学習する |
 
-###💡 学習回数や設定を変更したい場合
+### 💡 学習回数や設定を変更したい場合
 学習回数（iterations）などの詳細な設定を変更したい場合は、大元のひな形である`dnet-work/<名前>_dir/work/yolov3-tiny-416.cfg`ファイルまたは`dnet-work/<名前>_dir/work/yolov3-416.cfg`ファイルを編集してください。  
 実行時に`yolov3-tiny-416.cfg`または`yolov3-416.cfg`を元にして、Pythonが自動でwidth/heightを変更して実行用の.cfgファイルを生成する仕組みになっています。そのため、変更を反映させたい場合は、前の実行で作られた`yolov3-tiny-512.cfg`ではなく元のファイルの方を書き換えるようにしてください。
 
