@@ -84,14 +84,14 @@ python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名�
 
 ### コマンド例3：mAP計算のみ実行する
 
-![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)  
+![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)
 ```bash
 python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名前>_dir --skip-train
 ```
 
 ### コマンド例4：GPUを指定する
 
-![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)  
+![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)
 ```bash
 python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名前>_dir --gpus-train 0,1,2,3 --gpus-map 0,1
 ```
@@ -140,7 +140,14 @@ yolov3-tiny-512_final.weights
 
 
 ## 7. 結果の転送
-出来上がったファイルを自分のPCにコピーします。以下のコマンドを  
+出来上がったファイルを自分のPCにコピーします。  
+Windows PowerShellの＋タブをクリックして新しいコンソールを開くか、`Exit`コマンドでサーバーから抜けてから、以下のコマンドを使って転送します。  
+まずは、`cd`コマンドでコピーしたいディレクトリに移動します。例えば、以下のコマンドはダウンロードディレクトリへの移動コマンドです。  
+
+![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)
+```bash
+cd Downloads
+```
 
 weights file  
 ```bash
