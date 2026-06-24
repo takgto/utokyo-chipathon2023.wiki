@@ -120,8 +120,9 @@ python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名�
 初期設定（デフォルト）では、最大学習回数は 24000 iterations に設定されています。変更せずに実行した場合、24000回の反復学習が終了した時点で自動的にプログラムが停止します。かなり時間が掛かるので気長に待ってください。ログが出ていれば正常に進んでいます。ログの行の最初に、何回目の反復を行っているか回数が表示されています。  
 
 先程作った`dnet-work/<名前>_dir`ディレクトリの下に  
-- chart.png  
-- chart_yolov3-#####.png (#####はconfig名になる）  
+- chart.png
+- chart_yolov3-#####.png (#####はconfig名になる）
+
 ができて、途中経過のグラフ(Loss vs iteration）を見ることができます。  
 
 ![グラフ1](https://github.com/user-attachments/assets/ddac545b-6fe1-4929-a463-db10d60b8ead)  
