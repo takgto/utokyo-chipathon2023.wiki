@@ -158,7 +158,7 @@ scp -r guest@10.8.233.96:/home/data2/goto_data/darknet/dnet-work/<名前>_dir/wo
 
 ![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)
 ```bash
-scp -r student@10.8.233.96:/home/studnet/darknet/<名前>_dir/*.png .
+scp -r student@10.8.233.96:/home/studnet/darknet/<名前>_dir/chart.png .
 ``` 
 
 ![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)
