@@ -149,17 +149,21 @@ Windows PowerShellの＋タブをクリックして新しいコンソールを�
 cd Downloads
 ```
 
-weights file  
+以下のコマンドで、重みファイル、グラフ、mAPの結果を自PCの現在のフォルダに転送します。  
+
+![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)
 ```bash
-scp -r guest@10.8.233.96:/home/data2/goto_data/darknet/dnet-work/<名前>_dir/work/backup/XXXX_final (もしくは_last).weights .
+scp -r guest@10.8.233.96:/home/data2/goto_data/darknet/dnet-work/<名前>_dir/work/backup/yolov3-tiny-512_final.weights .
 ```
-グラフ類  
+
+![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)
 ```bash
-scp -r student@10.8.233.96:/home/studnet/darknet/<自分の名前>/*.png <local directory>
+scp -r student@10.8.233.96:/home/studnet/darknet/<名前>_dir/*.png .
 ``` 
-mAPの結果  
+
+![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)
 ```bash
-scp -r student@10.8.233.96:/home/studnet/darknet/<自分の名前>/results.txt <local directory>
+scp -r student@10.8.233.96:/home/studnet/darknet/<名前>_dir/results.txt .
 ```
 
 ## 次はFPGA接続に進みます。[次のページへはここをクリック。](https://github.com/takgto/utokyo-chipathon2023/wiki/FPGA%E3%81%AE%E6%8E%A5%E7%B6%9A)
