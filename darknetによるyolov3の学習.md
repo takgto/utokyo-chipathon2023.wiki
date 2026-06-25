@@ -151,6 +151,7 @@ cd Downloads
 ```
 
 以下のコマンドで、重みファイル、グラフ、mAPの結果を自PCの現在のディレクトリへ転送します。  
+ディレクトリ名は自分のディレクトリ名に変更してください。  
 
 ![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)
 ```bash
