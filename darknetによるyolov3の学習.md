@@ -122,7 +122,7 @@ python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名�
 
 先程作った`dnet-work/<名前>_dir`ディレクトリの下に  
 - chart.png
-- chart_yolov3-#####.png (#####はconfig名になる）
+- chart_yolov3-tiny-512.png
 
 ができて、途中経過のグラフ(Loss vs iteration）を見ることができます。  
 
@@ -161,11 +161,12 @@ scp -r guest@10.8.233.96:/data2/goto_data/darknet/dnet-work/<名前>_dir/work/ba
 ![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)
 ```bash
 scp -r guest@10.8.233.96:/data2/goto_data/darknet/dnet-work/<名前>_dir/chart.png .
-``` 
+```
+mAPの結果は、日付を含んだファイル名で保存されています。自分のディレクトリの下の`log`ディレクトリにできています。ファイル名を確認して、コマンドの「#」の部分をそのファイル名に変更してください。  
 
 ![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)
 ```bash
-scp -r guest@10.8.233.96:/data2/goto_data/darknet/dnet-work/<名前>_dir/results.txt .
+scp -r guest@10.8.233.96:/data2/goto_data/darknet/dnet-work/<名前>_dir/log/yolov3-tiny-512_########_######_results.txt .
 ```
 
 ## 次はFPGA接続に進みます。[次のページへはここをクリック。](https://github.com/takgto/utokyo-chipathon2023/wiki/FPGA%E3%81%AE%E6%8E%A5%E7%B6%9A)
