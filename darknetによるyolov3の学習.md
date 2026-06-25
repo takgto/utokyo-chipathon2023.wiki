@@ -171,7 +171,9 @@ scp -r guest@10.8.233.96:/data2/goto_data/darknet/dnet-work/<名前>_dir/log/yol
 
 ## 次はFPGA接続に進みます。[次のページへはここをクリック。](https://github.com/takgto/utokyo-chipathon2023/wiki/FPGA%E3%81%AE%E6%8E%A5%E7%B6%9A)
 
-
+<br>
+<br>
+<br>
 # Google Colaboratoryを用いた学習方法
 
 学習はGoogle Colaboratoryを用いて行うこともできます。ただ、無料版では十分に学習できず、有料版を使う必要があります。  
