@@ -160,12 +160,12 @@ scp -r guest@10.8.233.96:/data2/goto_data/darknet/dnet-work/<名前>_dir/work/ba
 
 ![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)
 ```bash
-scp -r student@10.8.233.96:/data2/goto_data/darknet/dnet-work/<名前>_dir/chart.png .
+scp -r guest@10.8.233.96:/data2/goto_data/darknet/dnet-work/<名前>_dir/chart.png .
 ``` 
 
 ![PowerShell](https://github.com/user-attachments/assets/7e03c9d3-3cc7-4cb8-aa9c-82a45607cf64)
 ```bash
-scp -r student@10.8.233.96:/data2/goto_data/darknet/dnet-work/<名前>_dir/results.txt .
+scp -r guest@10.8.233.96:/data2/goto_data/darknet/dnet-work/<名前>_dir/results.txt .
 ```
 
 ## 次はFPGA接続に進みます。[次のページへはここをクリック。](https://github.com/takgto/utokyo-chipathon2023/wiki/FPGA%E3%81%AE%E6%8E%A5%E7%B6%9A)
