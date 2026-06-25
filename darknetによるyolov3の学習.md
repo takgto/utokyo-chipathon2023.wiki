@@ -175,6 +175,7 @@ scp -r guest@10.8.233.96:/data2/goto_data/darknet/dnet-work/<名前>_dir/log/yol
 <br>
 <br>
 
+
 # Google Colaboratoryを用いた学習方法
 
 学習はGoogle Colaboratoryを用いて行うこともできます。ただ、無料版では十分に学習できず、有料版を使う必要があります。  
