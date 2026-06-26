@@ -139,6 +139,22 @@ yolov3-tiny-512_final.weights
 10000回毎にバックアップを取るため、途中の10000 iterationsの時と20000 iterationsの時の反復結果が保存されています。  
 `*_last.weights`は最終24000 iterations後のweights結果であり、`*_final.weights`は全体を通して一番Lossが低かった時のweightsです。  
 
+mAPは`dnet-work/<名前>_dir/log/yolov3-tiny-512_########_######_results.txt`にあります。「#」の部分は実行した日付や時刻の数字になっています。  
+ファイルには、各クラスごとの「AP」（Average Precision：平均適合率）と3つのAPの数値を全部足して3で割った値「mAP」（Mean Average Precision：総合平均適合率）が書かれています。  
+```text
+ calculation mAP (mean average precision)...  
+detections_count = 107068, unique_truth_count = 8698  
+class_id = 0, name = person, ap = 10.20%   	 (TP = 151, FP = 199)   
+class_id = 1, name = bicycle, ap = 2.85%   	 (TP = 0, FP = 0)   
+class_id = 2, name = car, ap = 16.41%   	 (TP = 246, FP = 179)   
+
+ for conf_thresh = 0.25, precision = 0.51, recall = 0.05, F1-score = 0.08   
+ for conf_thresh = 0.25, TP = 397, FP = 378, FN = 8301, average IoU = 32.82 %  
+
+ IoU threshold = 50 %, used Area-Under-Curve for each unique Recall  
+ **mean average precision (mAP@0.50) = 0.098192, or 9.82 %**  
+Total Detection Time: 266 Seconds  
+```
 
 ## 7. 結果の転送
 出来上がったファイルを自分のPCにコピーします。  
