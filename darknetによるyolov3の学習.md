@@ -274,7 +274,7 @@ os.getcwd()
 ```bash
 !./darknet detector map work/obj.data work/yolov3-416.cfg work/backup/yolov3-416_1000.weights -dont_show -ext_output < work/val.txt
 ```
-出力の最後の方にmAPが表示されます。
+出力の最後の方にmAPが表示されます。  
  calculation mAP (mean average precision)...  
 detections_count = 107068, unique_truth_count = 8698  
 class_id = 0, name = person, ap = 10.20%   	 (TP = 151, FP = 199)   
