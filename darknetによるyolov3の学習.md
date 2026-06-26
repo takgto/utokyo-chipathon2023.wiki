@@ -264,7 +264,7 @@ os.getcwd()
 **全ての学習を行うためには３時間ほどかかる。**  
 
 ## 7. 学習結果の確認
-/darknet/cahrt.png に学習結果がグラフ化されているので確認すること。
+/darknet/chart.png に学習結果がグラフ化されているので確認すること。
 
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/26f82463-c4af-4196-99e8-f115e6301f69)
 
@@ -275,6 +275,7 @@ os.getcwd()
 !./darknet detector map work/obj.data work/yolov3-416.cfg work/backup/yolov3-416_1000.weights -dont_show -ext_output < work/val.txt
 ```
 出力の最後の方にmAPが表示されます。  
+```text
  calculation mAP (mean average precision)...  
 detections_count = 107068, unique_truth_count = 8698  
 class_id = 0, name = person, ap = 10.20%   	 (TP = 151, FP = 199)   
@@ -287,3 +288,4 @@ class_id = 2, name = car, ap = 16.41%   	 (TP = 246, FP = 179)
  IoU threshold = 50 %, used Area-Under-Curve for each unique Recall  
  **mean average precision (mAP@0.50) = 0.098192, or 9.82 %**  
 Total Detection Time: 266 Seconds  
+```
