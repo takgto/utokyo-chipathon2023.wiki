@@ -128,6 +128,7 @@ python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名�
 
 ![グラフ1](https://github.com/user-attachments/assets/ddac545b-6fe1-4929-a463-db10d60b8ead)  
 
+## 7. 結果確認
 最終的なLossのカーブは次のようになります。  
 ![グラフ2](https://github.com/user-attachments/assets/2696754a-e427-4ea9-b1a6-36c1af8f4150)  
 
@@ -156,7 +157,7 @@ class_id = 2, name = car, ap = 16.41%   	 (TP = 246, FP = 179)
 Total Detection Time: 266 Seconds  
 ```
 
-## 7. 結果の転送
+## 8. 結果の転送
 出来上がったファイルを自分のPCにコピーします。  
 Windows PowerShellの＋タブをクリックして新しいコンソールを開くか、`Exit`コマンドでサーバーから抜けてから、以下のコマンドを使って転送します。  
 まずは、`cd`コマンドでコピーしたいディレクトリに移動します。例えば、以下のコマンドはダウンロードディレクトリへの移動コマンドです。  
