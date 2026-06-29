@@ -128,6 +128,8 @@ python dnet-work/scripts/train_yolo.py -r 512 -m yolov3-tiny -w dnet-work/<名�
 
 ![グラフ1](https://github.com/user-attachments/assets/ddac545b-6fe1-4929-a463-db10d60b8ead)  
 
+また、重みファイルは`dnet-work/<名前>_dir/work/backup`に1万回毎に生成されます。例えば、1万回目に`yolov3-tiny-512_10000.weights`という名前のファイルができます。もし途中で止まってしまった場合、途中の重みファイルの続きから学習を再開できます。  
+
 ## 7. 結果確認
 最終的なLossのカーブは次のようになります。  
 ![グラフ2](https://github.com/user-attachments/assets/2696754a-e427-4ea9-b1a6-36c1af8f4150)  
