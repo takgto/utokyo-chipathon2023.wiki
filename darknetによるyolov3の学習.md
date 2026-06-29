@@ -291,3 +291,5 @@ class_id = 2, name = car, ap = 16.41%   	 (TP = 246, FP = 179)
  **mean average precision (mAP@0.50) = 0.098192, or 9.82 %**  
 Total Detection Time: 266 Seconds  
 ```
+
+## 次はFPGA接続に進みます。[次のページへはここをクリック。](https://github.com/takgto/utokyo-chipathon2023/wiki/FPGA%E3%81%AE%E6%8E%A5%E7%B6%9A)
