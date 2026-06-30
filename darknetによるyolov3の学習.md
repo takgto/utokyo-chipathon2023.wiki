@@ -143,7 +143,7 @@ yolov3-tiny-512_final.weights
 `*_last.weights`は最終24000 iterations後のweights結果であり、`*_final.weights`は全体を通して一番Lossが低かった時のweightsです。  
 
 mAPは`dnet-work/<名前>_dir/log/yolov3-tiny-512_########_######_results.txt`にあります。「#」の部分は実行した日付や時刻の数字になっています。  
-ファイルには、各クラスごとの「AP」（Average Precision：平均適合率）と3つのAPの数値を全部足して3で割った値「mAP」（Mean Average Precision：総合平均適合率）が書かれています。  
+ファイルには、各クラスごとの「ap」（Average Precision：平均適合率）と3つのapの数値を全部足して3で割った値「mAP」（Mean Average Precision：総合平均適合率）が書かれています。  
 ```text
 class_id = 0, name = person, ap = 46.92%   	 (TP = 2200, FP = 1381) 
 class_id = 1, name = bicycle, ap = 53.56%   	 (TP = 269, FP = 169) 
