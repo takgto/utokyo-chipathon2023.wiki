@@ -145,18 +145,15 @@ yolov3-tiny-512_final.weights
 mAPは`dnet-work/<名前>_dir/log/yolov3-tiny-512_########_######_results.txt`にあります。「#」の部分は実行した日付や時刻の数字になっています。  
 ファイルには、各クラスごとの「AP」（Average Precision：平均適合率）と3つのAPの数値を全部足して3で割った値「mAP」（Mean Average Precision：総合平均適合率）が書かれています。  
 ```text
- calculation mAP (mean average precision)...  
-detections_count = 107068, unique_truth_count = 8698  
-class_id = 0, name = person, ap = 10.20%   	 (TP = 151, FP = 199)   
-class_id = 1, name = bicycle, ap = 2.85%   	 (TP = 0, FP = 0)   
-class_id = 2, name = car, ap = 16.41%   	 (TP = 246, FP = 179)   
+class_id = 0, name = person, ap = 46.92%   	 (TP = 2200, FP = 1381) 
+class_id = 1, name = bicycle, ap = 53.56%   	 (TP = 269, FP = 169) 
+class_id = 2, name = car, ap = 50.74%   	 (TP = 1573, FP = 991) 
 
- for conf_thresh = 0.25, precision = 0.51, recall = 0.05, F1-score = 0.08   
- for conf_thresh = 0.25, TP = 397, FP = 378, FN = 8301, average IoU = 32.82 %  
+ for conf_thresh = 0.25, precision = 0.61, recall = 0.46, F1-score = 0.53 
+ for conf_thresh = 0.25, TP = 4042, FP = 2541, FN = 4656, average IoU = 43.35 % 
 
- IoU threshold = 50 %, used Area-Under-Curve for each unique Recall  
- **mean average precision (mAP@0.50) = 0.098192, or 9.82 %**  
-Total Detection Time: 266 Seconds  
+ IoU threshold = 50 %, used Area-Under-Curve for each unique Recall 
+ mean average precision (mAP@0.50) = 0.504069, or 50.41 % 
 ```
 
 ## 8. 結果の転送
