@@ -169,4 +169,5 @@ Loaded to Slot 0と出れば成功です。
 
 ### どれも難易度は高いです。特に、量子化やネットワークの変更はLLMの重み係数を学習し直しする必要がでてくるかもしれませんので更に難易度は上がります。
 
+## `5. 量子化`を試してみたい方は[こちらへ](https://github.com/takgto/utokyo-chipathon2023/wiki/%E9%87%8F%E5%AD%90%E5%8C%96%EF%BC%88INT8%EF%BC%89%E7%89%88-swan_q-%E3%81%AE%E3%83%93%E3%83%AB%E3%83%89%E3%81%A8KV260%E3%81%A7%E3%81%AE%E5%AE%9F%E8%A1%8C)
 ## より大きいFPGAの乗っているMKUBOSでswanを動かしたい方は[こちらへ](https://github.com/takgto/utokyo-chipathon2023/wiki/MKUBOS%E4%B8%8A%E3%81%A7%E8%A8%80%E8%AA%9E%E3%83%A2%E3%83%87%E3%83%AB%E3%82%92%E5%8B%95%E3%81%8B%E3%81%99)
