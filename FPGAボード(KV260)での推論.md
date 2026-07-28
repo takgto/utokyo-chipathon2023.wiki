@@ -5,38 +5,7 @@ FPGA上でC++のソースコードをコンパイルして実行し、画像や�
 モデル変換で使用したMobaXtermを使用する場面もあります。  
 ![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)このアイコンのついているコマンドはMobaXtermのSSH接続したコンソールに一行ずつ入力してください。  
 
-## 1. VSCode接続
-ファイルを編集するにはVSCodeでSSHをし、FPGAに接続しましょう。私はVim使いになるんだ！という人は以下の手順は踏まなくても大丈夫です。  
-タスクバーまたはスタートメニューからVSCode（Visual Studio Code）を立ち上げます。  
-![スクリーンショット 2024-05-14 175228](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/d38f564a-52ed-4e9e-af23-2d8e09e87d44)  
-VSCodeの左下の青いマーク![unnamed](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/7a881419-d21e-43d6-b892-3bbcd89e6129)をクリックして、以下のような画面を出します。  
-
-![image](https://github.com/yutyan0119/utokyo-chipathon2023/assets/78634880/acd1aaa8-7504-4b53-bfc2-11a7925e308b)
-
-ホストに接続する、を押します。ここで、「KV260」という選択肢があれば選択します。
-
-KV260がない場合、または、KV260を選択しても接続できなかった場合は1番下のSSHホストを構成する...を押します。  SSH構成ファイルがいくつか出てくるので、1番上のものを選択します。SSH構成ファイルに以下のように追加します。既にKV260がある場合は違う部分を修正してください。  
-  
-![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)
-```bash
-Host kv260
-  HostName 192.168.1.100
-  User root
-```
-保存したらさっきと同じように、左下の青色矢印からホストに接続するを押し、kv260を選びます。
-
-「KV260」を選択後、OSの選択が出てきたらLinuxを、パスワードを要求されたらパスワード（root）を入力してください。  
-上記の作業でVSCodeでFPGA上のテキストを編集することができます。
-
-VSCodeの右下側にターミナルを表示します。ターミナルが表示されていない場合は左上のメニューバー、または、メニューバーの・・・にある「ターミナル」を選択してターミナルのウインドウを表示します。  
-例えば、`yolov3-416`ディレクトリを開きたい時はVSCodeターミナルに以下のコマンドを入力します。  
-  
-![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)（ターミナル）
-```bash
-code /usr/share/vitis_ai_library/models/yolov3-416
-```
-
-## 2. エイリアス設定
+## 1. エイリアス設定
 SSHコンソールでも以下のコマンドを入力すると、エイリアス（ショートカットのようなもの）を使えるようになります。  
 
 ![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
@@ -45,7 +14,7 @@ source ./aliases
 ```
 （`source ./init260.sh`でも同じです）  
 
-## 3. 画像推論
+## 2. 画像推論
 モデルをビルドします。FPGA上で`test_jpeg_yolov3.cpp`と`test_file_yolov3.cpp`をコンパイルしましょう。
 SSHコンソールに以下のコマンドを入力します。  
   
@@ -89,7 +58,7 @@ VSCodeまたはMobaXtermの左のファイル一覧で0_000000020904_result.jpg�
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/c02fb4bc-f964-46a4-bb29-203b22e29adc)
 
 
-## 4. 動画推論
+## 3. 動画推論
 ここではVART(Vitis-AI Runtime Library)を使ったコードをコンパイルします（4.のコードはXilinxの提供するAPIを使うためソースコードレベルの変更が容易ではありません）。
 FPGAに接続したMobaXTermのSSHコンソールまたはVSCodeのターミナルに以下のコマンドを入力します。  
 ** 注意 **
@@ -113,7 +82,7 @@ make.shの結果、yolov3(１つ上のカレントディレクトリの名前）
 
 動画をアクティブにしてEscボタンまたはqボタンを押すと動画を閉じます。
 
-## 5. 精度検証
+## 4. 精度検証
 以下でmAPを計算します。  
   
 ![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
@@ -135,12 +104,44 @@ mAP/outputディレクトリに結果画像が保存されているので、VSCo
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/d11f1e02-188c-427c-b7e7-82078d781888)
 ### 一番左の画像をキャプチャしてアップロードすること。
 
+## 5. VSCode接続
+ここから本格的に高速化を行います。そのためにはFPGA上にあるソースコード等のファイルを編集する必要があります。  
+ファイルを編集するにはVSCodeでSSHをし、FPGAに接続しましょう。私はVim使いになるんだ！という人は以下の手順は踏まなくても大丈夫です。  
+タスクバーまたはスタートメニューからVSCode（Visual Studio Code）を立ち上げます。  
+![スクリーンショット 2024-05-14 175228](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/d38f564a-52ed-4e9e-af23-2d8e09e87d44)  
+VSCodeの左下の青いマーク![unnamed](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/7a881419-d21e-43d6-b892-3bbcd89e6129)をクリックして、以下のような画面を出します。  
+
+![image](https://github.com/yutyan0119/utokyo-chipathon2023/assets/78634880/acd1aaa8-7504-4b53-bfc2-11a7925e308b)
+
+ホストに接続する、を押します。ここで、「KV260」という選択肢があれば選択します。
+
+KV260がない場合、または、KV260を選択しても接続できなかった場合は1番下のSSHホストを構成する...を押します。  SSH構成ファイルがいくつか出てくるので、1番上のものを選択します。SSH構成ファイルに以下のように追加します。既にKV260がある場合は違う部分を修正してください。  
+  
+![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)
+```bash
+Host kv260
+  HostName 192.168.1.100
+  User root
+```
+保存したらさっきと同じように、左下の青色矢印からホストに接続するを押し、kv260を選びます。
+
+「KV260」を選択後、OSの選択が出てきたらLinuxを、パスワードを要求されたらパスワード（root）を入力してください。  
+上記の作業でVSCodeでFPGA上のテキストを編集することができます。
+
+VSCodeの右下側にターミナルを表示します。ターミナルが表示されていない場合は左上のメニューバー、または、メニューバーの・・・にある「ターミナル」を選択してターミナルのウインドウを表示します。  
+例えば、`yolov3`ディレクトリを開きたい時はVSCodeターミナルに以下のコマンドを入力します。  
+  
+![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)（ターミナル）
+```bash
+code ~/Vitis-AI/examples/VART/yolov3
+```
+
 ## 6.コード実装の理解
 (1) 動画の読み込み  
 (2) AIモデルのセットアップと実行  
 (3)出力処理  
-上記の処理は全て、yolov3_video_subject1.cppで行っています。  
-その中身を見てみましょう。[このページ](https://github.com/takgto/utokyo-chipathon2023/wiki/yolov3_video_subject1.cpp%E6%A7%8B%E9%80%A0)で説明しています。  
+上記の処理は全て、先程コンパイルしたファイル`yolov3_video_subject1.cpp`で行っています。  
+その中身をVSCodeで開いて見てみましょう。[このページ](https://github.com/takgto/utokyo-chipathon2023/wiki/yolov3_video_subject1.cpp%E6%A7%8B%E9%80%A0)で説明しています。  
 
 ## 7.USBカメラ接続
 ここまでは保存されているビデオ画像を解析してきましたが、USBカメラを接続すると、カメラ映像をリアルタイムで解析できます。  
