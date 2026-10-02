@@ -10,18 +10,8 @@
 <img width="606" height="96" alt="image" src="https://github.com/user-attachments/assets/5b2812fd-96dc-422e-9143-5932ade54e99" />  
 画像の読み出し --> 前処理 --> 検出(yolov3) --> 後処理 --> 表示 を繰り返し行います。前処理・検出・後処理はrunYOLO()が行います。表示は201行目でimshowが行います。runYOLO()の中でimgに結果（Bbox)が上書きされます。  
 <img width="832" height="477" alt="image" src="https://github.com/user-attachments/assets/d3d989f1-f4b7-49be-bcaa-6409b1b6ffc0" />  
-ループの始めの時刻：loop_startとループ終わりの時刻206行目steady_clock::now()の差からFPSを算出します。  
-<img width="811" height="98" alt="image" src="https://github.com/user-attachments/assets/9df3cb5c-6a4b-4309-8298-0841c682e408" />
-`show_time - start_time`が処理時間です。  
-![20240719_3](https://github.com/user-attachments/assets/e3a7097f-4df6-4d49-8a40-adb6fc1d48fe)
-`chrono::system_clock::now()`で時刻を取得できます。例として、以下の行で処理開始前の時刻を`start_time`に格納しています。
-![image](https://github.com/user-attachments/assets/e53d1396-70e5-47d4-9664-e44179327e79)
-コメントアウトされていますが各処理時刻を格納する変数があるので、コメントアウトを外すとそれぞれの処理にかかる時間が測れます。  
-以下の行がコメントアウトの行です。`//`を行の最初に書くとその行がコメントアウトされてプログラムとして動作しません。  
-![image](https://github.com/user-attachments/assets/eb182ea5-8e3d-4b48-beb8-86461e42f168)
-`//`を削除すると動作するようになります。VSCodeではコメントアウトの行は緑色になります。  
-`cout`を使うとコンソールに値や文字を表示できます。以下のように記述します。  
-![image](https://github.com/user-attachments/assets/8ced3794-e691-4975-ba85-2116bb326519)
+ループの始めの時刻：loop_startとループ終わりの時刻：206行目steady_clock::now()の差からFPSを算出します。  
+<img width="811" height="98" alt="image" src="https://github.com/user-attachments/assets/9df3cb5c-6a4b-4309-8298-0841c682e408" />  
 
 ## 関数runYOLO ##
 以下の行から始まる関数です。この関数内でYOLOV3を処理しています。  
