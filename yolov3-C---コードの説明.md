@@ -7,7 +7,7 @@
 以下の行から始まる関数です。まずこの関数が動作して他の関数を呼び出します。  
 <img width="477" height="22" alt="image" src="https://github.com/user-attachments/assets/19c9475c-c668-4530-8177-d3c2232338cc" />  
 ベタ打ちで動画を読み出しています。`VideoCapture video`に動画をキャプチャしています。  
-![20240719_1](https://github.com/user-attachments/assets/9dacec26-0cc5-496f-85d1-22f1886400e3)
+<img width="832" height="477" alt="image" src="https://github.com/user-attachments/assets/d3d989f1-f4b7-49be-bcaa-6409b1b6ffc0" />  
 `frame`にYOLOV3処理後の画像が入ります。変数`imshow`で画像を表示しています。  
 ![20240719_2](https://github.com/user-attachments/assets/fe1f381c-7e66-4a16-ac9f-e78ede13ed82)
 変数`start_time`に処理開始前の時刻を格納していて、変数`show_time`に画像表示後の時刻を格納しています。  
