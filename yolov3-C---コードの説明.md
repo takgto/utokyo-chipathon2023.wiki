@@ -10,9 +10,8 @@
 <img width="606" height="96" alt="image" src="https://github.com/user-attachments/assets/5b2812fd-96dc-422e-9143-5932ade54e99" />  
 画像の読み出し --> 前処理 --> 検出(yolov3) --> 後処理 --> 表示 を繰り返し行います。前処理・検出・後処理はrunYOLO()が行います。表示は201行目でimshowが行います。  
 <img width="832" height="477" alt="image" src="https://github.com/user-attachments/assets/d3d989f1-f4b7-49be-bcaa-6409b1b6ffc0" />  
-`frame`にYOLOV3処理後の画像が入ります。変数`imshow`で画像を表示しています。  
-![20240719_2](https://github.com/user-attachments/assets/fe1f381c-7e66-4a16-ac9f-e78ede13ed82)
 変数`start_time`に処理開始前の時刻を格納していて、変数`show_time`に画像表示後の時刻を格納しています。  
+<img width="811" height="98" alt="image" src="https://github.com/user-attachments/assets/9df3cb5c-6a4b-4309-8298-0841c682e408" />
 `show_time - start_time`が処理時間です。  
 ![20240719_3](https://github.com/user-attachments/assets/e3a7097f-4df6-4d49-8a40-adb6fc1d48fe)
 `chrono::system_clock::now()`で時刻を取得できます。例として、以下の行で処理開始前の時刻を`start_time`に格納しています。
