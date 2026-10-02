@@ -1,4 +1,4 @@
-`~/Vitis-AI/examples/VART/yolov3/yolov3_video_subject1.cpp`の説明です。  
+`kv260上 ~/Vitis-AI/examples/VART/yolov3/yolov3_video_subject1.cpp`の説明です。  
 ソースコードと見比べてください。  
 
 ## main関数 ##
