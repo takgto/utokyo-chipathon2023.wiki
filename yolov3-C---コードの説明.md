@@ -1,4 +1,6 @@
-`kv260上 ~/Vitis-AI/examples/VART/yolov3/yolov3_video_subject1.cpp`の説明です。  
+`kv260： ~/Vitis-AI/examples/VART/yolov3/yolov3_video_series.cpp`　<-- こちらを自分なりに変更する。
+`WSL2：上 ~/Vitis-AI/examples/VART/yolov3/yolov3_video_series.cpp` <-- こちらは変更しない。
+の説明です。
 ソースコードと見比べてください。  
 
 ## main関数 ##
