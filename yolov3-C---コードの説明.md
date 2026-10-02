@@ -8,7 +8,7 @@
 <img width="477" height="22" alt="image" src="https://github.com/user-attachments/assets/19c9475c-c668-4530-8177-d3c2232338cc" />  
 まず、ビデオファイルをオープンします。  
 <img width="606" height="96" alt="image" src="https://github.com/user-attachments/assets/5b2812fd-96dc-422e-9143-5932ade54e99" />  
-画像の読み出し --> 前処理 --> 検出(yolov3) --> 後処理 --> 表示 を繰り返し行います。前処理・検出・後処理はrunYOLO()が行います。  
+画像の読み出し --> 前処理 --> 検出(yolov3) --> 後処理 --> 表示 を繰り返し行います。前処理・検出・後処理はrunYOLO()が行います。表示は201行目でimshowが行います。  
 <img width="832" height="477" alt="image" src="https://github.com/user-attachments/assets/d3d989f1-f4b7-49be-bcaa-6409b1b6ffc0" />  
 `frame`にYOLOV3処理後の画像が入ります。変数`imshow`で画像を表示しています。  
 ![20240719_2](https://github.com/user-attachments/assets/fe1f381c-7e66-4a16-ac9f-e78ede13ed82)
