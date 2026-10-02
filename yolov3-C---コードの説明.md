@@ -5,7 +5,7 @@
 
 ## main関数 ##
 以下の行から始まる関数です。まずこの関数が動作して他の関数を呼び出します。  
-![20240719_0](https://github.com/user-attachments/assets/6e3200d6-c5d6-41f1-b295-ac0dc6a011fe) 
+<img width="477" height="22" alt="image" src="https://github.com/user-attachments/assets/19c9475c-c668-4530-8177-d3c2232338cc" />
 ベタ打ちで動画を読み出しています。`VideoCapture video`に動画をキャプチャしています。  
 ![20240719_1](https://github.com/user-attachments/assets/9dacec26-0cc5-496f-85d1-22f1886400e3)
 `frame`にYOLOV3処理後の画像が入ります。変数`imshow`で画像を表示しています。  
