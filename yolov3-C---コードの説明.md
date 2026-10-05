@@ -9,7 +9,7 @@
 <img width="477" height="22" alt="image" src="https://github.com/user-attachments/assets/19c9475c-c668-4530-8177-d3c2232338cc" />  
 まず、ビデオファイルをオープンします。  
 <img width="606" height="96" alt="image" src="https://github.com/user-attachments/assets/5b2812fd-96dc-422e-9143-5932ade54e99" />  
-画像の読み出し --> 前処理 --> 検出(yolov3) --> 後処理 --> 表示 を繰り返し行います。前処理・検出・後処理はrunYOLO()が行います。  
+whileループで、画像の読み出し --> 前処理 --> 検出(yolov3) --> 後処理 --> 表示 を繰り返し行います。前処理・検出・後処理はrunYOLO()が行います。  
 if (is_shown){}で検出した画像を表示するかしないかのコントロールができます。SHOW_EVERY(上の方で#define)は何枚に1回表示するかを表し、１なら毎回表示、2ならwhileループの2回に1回表示します。  
 表示は201行目でimshowが行います。runYOLO()の中でimgに結果（Bbox:Bounding box)が上書きされます。  
 <img width="832" height="477" alt="image" src="https://github.com/user-attachments/assets/d3d989f1-f4b7-49be-bcaa-6409b1b6ffc0" />  
@@ -40,6 +40,11 @@ main()に追加されたプロファイリングでコードです。
 runYOLO()に追加されたプロファイリング用コードです。
 <img width="676" height="441" alt="image" src="https://github.com/user-attachments/assets/48d66908-c348-45a6-af61-54fddb4b9504" />  
 
+## yolov3_video_study.cpp ##
+本コードでは並列処理を行うためスレッドを使っています。スレッドとその使用方法については演習形式で[cpp-lab](https://github.com/takgto/cpp-lab)に詳しい解説があります。
+コードの最初のコメント部分をよく読んでください。
+<img width="633" height="557" alt="image" src="https://github.com/user-attachments/assets/eb4075d7-a066-4b0b-b25b-94de576ccd6f" />  
+コードには、プロファイリングのコードとmAP測定用のコードが埋め込まれており、#define PROFILE 1、#define SAVE_LOG 1、でそれぞれ有効になります。そのため、変更して良い部分と変更してはいけない部分（[DO NOT MODIFY] で囲まれた部分）があるので注意してください。またプロファイリングは、yolov3_video_seriesとは違ってもっと簡略化されたものです。
 
 以下の関数は使用されていませんが、`yolov3_video_study.cpp`にあって、`main`関数に組み込めば使うことができます。  
 
