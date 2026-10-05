@@ -12,7 +12,7 @@
 if (is_shown){}で検出した画像を表示するかしないかのコントロールができます。SHOW_EVERY(上の方で#define)は何枚に1回表示するかを表し、１なら毎回表示、2ならwhileループの2回に1回表示します。  
 表示は201行目でimshowが行います。runYOLO()の中でimgに結果（Bbox:Bounding box)が上書きされます。  
 <img width="832" height="477" alt="image" src="https://github.com/user-attachments/assets/d3d989f1-f4b7-49be-bcaa-6409b1b6ffc0" />  
-。  
+
 ループの始めの時刻：loop_startとループ終わりの時刻：206行目steady_clock::now()の差からFPSを算出します。  
 <img width="811" height="98" alt="image" src="https://github.com/user-attachments/assets/9df3cb5c-6a4b-4309-8298-0841c682e408" />  
 
