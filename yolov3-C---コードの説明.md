@@ -35,7 +35,7 @@ runYOLO()の最後の2行で、検出したBboxの情報(results)を元に入力
 yolov3_video_series.cppにプロファイリング用のコードを付け足したコードです。プロファイリング用コードの詳細はcpp-labの演習４で詳しく学べます。他にmAP計測用のコード（#define SAVE_LOG 1でON）も含まれていますが、ここではプロファイリンクについて説明します。  
 class Profilerはプロファイリングのためのclassです。Profilerの定義の後にグローバルとしてインスタンスを作っています。  
 <img width="663" height="37" alt="image" src="https://github.com/user-attachments/assets/f718d11c-eb93-4fa0-bdf4-735952a5cdc8" />  
-main(){}に追加されたプロファイリングでコードです。  
+main()に追加されたプロファイリングでコードです。  
 <img width="652" height="835" alt="image" src="https://github.com/user-attachments/assets/2f47682e-f46d-4bd1-8151-2b832934d2b9" />  
 runYOLO()に追加されたプロファイリング用コードです。
 <img width="676" height="441" alt="image" src="https://github.com/user-attachments/assets/48d66908-c348-45a6-af61-54fddb4b9504" />  
