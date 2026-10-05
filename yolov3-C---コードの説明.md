@@ -19,8 +19,9 @@
   
 runYOLOの中で元画像をYOLOv3の既定入力に合うようにresizeします。resizeのためsetInputImageForYOLO()とsetInputPointer()の2種類を用意しており、定数Lbox_on（上の方で#defineされている）で切り替えられます。両関数で得られる返還後の画像の例を以下に示します。setInputImageForYOLO()ではアスペクト比を固定したまま、416×416の画像に変換しています。また両関数とも後半で8ビット量子化を行っています。
 <img width="756" height="262" alt="image" src="https://github.com/user-attachments/assets/2e4f44bc-b8e0-424d-a5fd-61a279ab2ed8" />
-
-![image](https://github.com/user-attachments/assets/fe7a989e-a80e-41c4-a3c8-b45c3a7b3018)
+次はDPUを起動するステップです。118-127行目までは起動に必要な変数とメモリ領域の確保です。ここは通常変更の必要はありません。
+<img width="912" height="267" alt="image" src="https://github.com/user-attachments/assets/afb046cb-bec9-4115-a75b-61ba9cf8225e" />
+DPUはKV260の場合、１つしかないので他のタスクが使っているとrunner->wait()で終わるまで待って実行されます。
 `post_process`を呼び出します。  
 ![image](https://github.com/user-attachments/assets/f6d26490-c24a-41a1-9296-f7aa7784700c)
 この関数で物体検出と検出ボックスの描画をしています。  
