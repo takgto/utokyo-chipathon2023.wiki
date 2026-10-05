@@ -39,6 +39,8 @@ main()に追加されたプロファイリングでコードです。
 <img width="652" height="835" alt="image" src="https://github.com/user-attachments/assets/2f47682e-f46d-4bd1-8151-2b832934d2b9" />  
 runYOLO()に追加されたプロファイリング用コードです。
 <img width="676" height="441" alt="image" src="https://github.com/user-attachments/assets/48d66908-c348-45a6-af61-54fddb4b9504" />  
+次にKV260での実行結果の例を示す。使うモデルや条件によって結果は異なる。なお、動画再生中に中断してもそれまで再生したフレーム数による統計処理結果が表示される。
+<img width="585" height="200" alt="image" src="https://github.com/user-attachments/assets/92b31e41-d525-4d66-8f98-3b34779215b0" />  
 
 ## yolov3_video_study.cpp ##
 本コードでは並列処理を行うためスレッドを使っています。スレッドとその使用方法については演習形式で[cpp-lab](https://github.com/takgto/cpp-lab)に詳しい解説があります。
