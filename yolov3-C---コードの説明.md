@@ -18,7 +18,7 @@
 <img width="697" height="150" alt="image" src="https://github.com/user-attachments/assets/d1ea8bea-f383-42ee-b5a9-80f9f3c5b11e" />  
   
 runYOLOの中で元画像をYOLOv3の既定入力に合うようにresizeします。resizeの仕方は次のように2種類用意しており、定数Lbox_on（上の方で#defineされている）で切り替えられます。
-<img width="436" height="157" alt="image" src="https://github.com/user-attachments/assets/94ee0e0d-5658-4003-9db3-f17d76c49bdd" />  
+<img width="756" height="262" alt="image" src="https://github.com/user-attachments/assets/94ee0e0d-5658-4003-9db3-f17d76c49bdd" />  
 
 `setInputImageForYOLO`を呼び出します。  
 ![image](https://github.com/user-attachments/assets/dc925e32-7111-4314-9fa8-dcdda23be05a)
