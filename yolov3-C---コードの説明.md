@@ -15,7 +15,8 @@
 
 ## 関数runYOLO ##
 以下の行から始まる関数です。この関数内でYOLOV3を処理しています。  
-![20240719_4](https://github.com/user-attachments/assets/91fcd347-389e-44e0-a72c-1b84330f6afa)
+<img width="616" height="156" alt="image" src="https://github.com/user-attachments/assets/a8257f61-5344-4786-b2ef-9794025bcf5a" />  
+
 `setInputImageForYOLO`を呼び出します。  
 ![image](https://github.com/user-attachments/assets/dc925e32-7111-4314-9fa8-dcdda23be05a)
 この関数で画像をリサイズしています。
