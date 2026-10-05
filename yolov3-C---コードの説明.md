@@ -49,10 +49,10 @@ runYOLO()に追加されたプロファイリング用コードです。
 コードには、プロファイリングのコードとmAP測定用のコードが埋め込まれており、#define PROFILE 1、#define SAVE_LOG 1、でそれぞれ有効になります。そのため、変更して良い部分と変更してはいけない部分（[DO NOT MODIFY] で囲まれた部分）があるので注意してください。またプロファイリングは、yolov3_video_series_profとは違ってもっと簡略化されたものです。  
 まずmain()関数です。  
 <img width="752" height="723" alt="image" src="https://github.com/user-attachments/assets/6fcb8f8d-33ec-4c24-878e-e9315e2968fd" />  
-yolov3_video_seriesと違って、スレッドを４本立てており、内2本はrunYOLO（#define NINFER 2)、他はreadFreme()、displayFrame()です。スレッド間のやりとりは、ConcurrentQueue q1:Read→Infer、q2:Infer→Showを使っています。ConcurrentQueueではQueueの読み書きでConflictが避けられる仕組みを備えています(cpp-lab 4-2参照）。SAVE_LOGのフラグを立てるとプロファイリング結果の表示とmAP測定用データのログ（detection_log.txt）を実行ディレクトリと同じディレクトリに保存します。関数save_log()とreport()はなるべく変更しないでください。特にsave_log()の出力であるdetection_log.txtはmAP測定用に使いますので注意が必要です。  
+yolov3_video_seriesと違って、スレッドを４本立てており、内2本はrunYOLO（#define NINFER 2)、他はreadFreme()、displayFrame()です。スレッド間のやりとりは、ConcurrentQueue q1:Read→Infer、q2:Infer→Showを使っています。ConcurrentQueueではQueueの読み書きでConflictが避けられる仕組みを備えています(cpp-lab 演習[4-2](https://colab.research.google.com/github/takgto/cpp-lab/blob/main/ex04_measure.ipynb#scrollTo=ex04_measure_06)参照）。SAVE_LOGのフラグを立てるとプロファイリング結果の表示とmAP測定用データのログ（detection_log.txt）を実行ディレクトリと同じディレクトリに保存します。関数save_log()とreport()はなるべく変更しないでください。特にsave_log()の出力であるdetection_log.txtはmAP測定用に使いますので注意が必要です。  
 PROFILE=1, SAVE_LOG=1での実行結果の一例を示します。SAVE_LOG=1にした場合は動画再生を途中で止めず、最後まで再生してください。
 <img width="1123" height="181" alt="image" src="https://github.com/user-attachments/assets/f75a788a-3f11-44d0-a332-778b7f7963c8" />  
-結果の解釈の仕方はcpp-lab 演習4-4が参考になります。
+結果の解釈の仕方はcpp-lab [演習4-4](https://colab.research.google.com/github/takgto/cpp-lab/blob/main/ex04_measure.ipynb)が参考になります。
 
 
 
