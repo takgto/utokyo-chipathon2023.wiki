@@ -1,3 +1,4 @@
+## yolov3_video_series.cpp ##
 `kv260： ~/Vitis-AI/examples/VART/yolov3/yolov3_video_series.cpp`　<-- こちらを自分なりに変更する。  
 `WSL2：上 ~/Vitis-AI/examples/VART/yolov3/yolov3_video_series.cpp` <-- こちらは変更しない。  
 の説明です。  
@@ -29,6 +30,13 @@ DPUはKV260の場合、１つしかないので他のタスクが使っている
 <img width="912" height="267" alt="image" src="https://github.com/user-attachments/assets/afb046cb-bec9-4115-a75b-61ba9cf8225e" />  
 runYOLO()の最後の2行で、検出したBboxの情報(results)を元に入力画像上にBboxをClassに基づいた色で描きます。
 <img width="657" height="58" alt="image" src="https://github.com/user-attachments/assets/c2da1fea-15fc-4e70-b907-f490a17e0e19" />  
+
+## yolov3_video_series_prof.cpp ##
+yolov3_video_series.cppにプロファイリング用のコードを付け足したコードです。プロファイリング用コードの詳細はcpp-labの演習４で詳しく学べます。他にmAP計測用のコード（#define SAVE_LOG 1でON）も含まれていますが、ここではプロファイリンクについて説明します。  
+class Profilerはプロファイリングのためのclassです。Profilerの定義の後にグローバルとしてインスタンスを作っています。  
+<img width="663" height="37" alt="image" src="https://github.com/user-attachments/assets/f718d11c-eb93-4fa0-bdf4-735952a5cdc8" />  
+次はmain(){}に追加されたプロファイリングコードがわかりやすいように示したものです。  
+<img width="667" height="832" alt="image" src="https://github.com/user-attachments/assets/6efe623d-d9db-4c15-8e92-4cf626135b06" />  
 
 
 以下の関数は使用されていませんが、`yolov3_video_study.cpp`にあって、`main`関数に組み込めば使うことができます。  
