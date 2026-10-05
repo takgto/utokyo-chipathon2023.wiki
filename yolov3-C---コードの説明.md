@@ -51,7 +51,7 @@ runYOLO()に追加されたプロファイリング用コードです。
 <img width="752" height="723" alt="image" src="https://github.com/user-attachments/assets/6fcb8f8d-33ec-4c24-878e-e9315e2968fd" />  
 yolov3_video_seriesと違って、スレッドを４本立てており、内2本はrunYOLO（#define NINFER 2)、他はreadFreme()、displayFrame()です。スレッド間のやりとりは、ConcurrentQueue q1:Read→Infer、q2:Infer→Showを使っています。ConcurrentQueueではQueueの読み書きでConflictが避けられる仕組みを備えています(cpp-lab [演習4-2](https://colab.research.google.com/github/takgto/cpp-lab/blob/main/ex04_measure.ipynb#scrollTo=ex04_measure_06)参照）。SAVE_LOGのフラグを立てるとプロファイリング結果の表示とmAP測定用データのログ（detection_log.txt）を実行ディレクトリと同じディレクトリに保存します。関数save_log()とreport()はなるべく変更しないでください。特にsave_log()の出力であるdetection_log.txtはmAP測定用に使いますので注意が必要です。  
 PROFILE=1, SAVE_LOG=1での実行結果の一例を示します。SAVE_LOG=1にした場合は動画再生を途中で止めず、最後まで再生してください。
-<img width="1123" height="181" alt="image" src="https://github.com/user-attachments/assets/f75a788a-3f11-44d0-a332-778b7f7963c8" />  
+<img width="955" height="122" alt="image" src="https://github.com/user-attachments/assets/62577344-91bc-4785-a14c-fdfe89f15460" />  
 結果の解釈の仕方はcpp-lab [演習4-4](https://colab.research.google.com/github/takgto/cpp-lab/blob/main/ex04_measure.ipynb)が参考になります。
 
 ## yolov3_video_series_tiny, yolov3_video_study_tiny ##
