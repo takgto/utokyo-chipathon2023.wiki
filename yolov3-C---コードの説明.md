@@ -17,8 +17,11 @@
 以下の行から始まる関数です。この関数内でYOLOV3を処理しています。  
 <img width="697" height="150" alt="image" src="https://github.com/user-attachments/assets/d1ea8bea-f383-42ee-b5a9-80f9f3c5b11e" />  
   
-runYOLOの中で元画像をYOLOv3の既定入力に合うようにresizeします。resizeのためsetInputImageForYOLO()とsetInputPointer()の2種類を用意しており、定数Lbox_on（上の方で#defineされている）で切り替えられます。両関数で得られる返還後の画像の例を以下に示します。setInputImageForYOLO()ではアスペクト比を固定したまま、416×416の画像に変換しています。また両関数とも後半で8ビット量子化を行っています。
+runYOLOの中で元画像をYOLOv3の既定入力に合うようにresizeします。resizeのためsetInputImageForYOLO()とsetInputPointer()の2種類を用意しており、定数Lbox_on（上の方で#defineされている）で切り替えられます。両関数で得られる変換後の画像の例を以下に示します。setInputImageForYOLO()ではアスペクト比を固定したまま、416×416の画像に変換しています。また両関数とも後半で8ビット量子化を行っています。
 <img width="756" height="262" alt="image" src="https://github.com/user-attachments/assets/2e4f44bc-b8e0-424d-a5fd-61a279ab2ed8" />  
+
+<img width="597" height="57" alt="image" src="https://github.com/user-attachments/assets/7a8c4c02-80dc-4851-956d-35cf2c17d968" />  
+
 次はDPUを起動するステップです。118-127行目までは起動に必要な変数とメモリ領域の確保です。ここは通常変更の必要はありません。  
 DPUはKV260の場合、１つしかないので他のタスクが使っているとrunner->wait()で終わるまで待って実行されます。  
 <img width="912" height="267" alt="image" src="https://github.com/user-attachments/assets/afb046cb-bec9-4115-a75b-61ba9cf8225e" />  
