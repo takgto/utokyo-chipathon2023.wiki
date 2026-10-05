@@ -17,13 +17,9 @@
 以下の行から始まる関数です。この関数内でYOLOV3を処理しています。  
 <img width="697" height="150" alt="image" src="https://github.com/user-attachments/assets/d1ea8bea-f383-42ee-b5a9-80f9f3c5b11e" />  
   
-runYOLOの中で元画像をYOLOv3の既定入力に合うようにresizeします。resizeの仕方は次のように2種類用意しており、定数Lbox_on（上の方で#defineされている）で切り替えられます。
+runYOLOの中で元画像をYOLOv3の既定入力に合うようにresizeします。resizeのためsetInputImageForYOLO()とsetInputPointer()の2種類を用意しており、定数Lbox_on（上の方で#defineされている）で切り替えられます。両関数で得られる返還後の画像の例を以下に示します。setInputImageForYOLO()ではアスペクト比を固定したまま、416×416の画像に変換しています。また両関数とも後半で8ビット量子化を行っています。
 <img width="756" height="262" alt="image" src="https://github.com/user-attachments/assets/2e4f44bc-b8e0-424d-a5fd-61a279ab2ed8" />
 
-
-`setInputImageForYOLO`を呼び出します。  
-![image](https://github.com/user-attachments/assets/dc925e32-7111-4314-9fa8-dcdda23be05a)
-この関数で画像をリサイズしています。
 ![image](https://github.com/user-attachments/assets/fe7a989e-a80e-41c4-a3c8-b45c3a7b3018)
 `post_process`を呼び出します。  
 ![image](https://github.com/user-attachments/assets/f6d26490-c24a-41a1-9296-f7aa7784700c)
