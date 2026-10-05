@@ -39,23 +39,20 @@ main()に追加されたプロファイリングでコードです。
 <img width="652" height="835" alt="image" src="https://github.com/user-attachments/assets/2f47682e-f46d-4bd1-8151-2b832934d2b9" />  
 runYOLO()に追加されたプロファイリング用コードです。
 <img width="676" height="441" alt="image" src="https://github.com/user-attachments/assets/48d66908-c348-45a6-af61-54fddb4b9504" />  
-次にKV260での実行結果の例を示す。使うモデルや条件によって結果は異なる。なお、動画再生中に中断してもそれまで再生したフレーム数による統計処理結果が表示される。
+以下はKV260での実行結果の例です。使うモデルや条件によって結果は異なります。なお、動画再生中に中断してもそれまで再生したフレーム数による統計処理結果が表示されます。
 <img width="585" height="200" alt="image" src="https://github.com/user-attachments/assets/92b31e41-d525-4d66-8f98-3b34779215b0" />  
 
 ## yolov3_video_study.cpp ##
 本コードでは並列処理を行うためスレッドを使っています。スレッドとその使用方法については演習形式で[cpp-lab](https://github.com/takgto/cpp-lab)に詳しい解説があります。
 コードの最初のコメント部分をよく読んでください。
 <img width="633" height="557" alt="image" src="https://github.com/user-attachments/assets/eb4075d7-a066-4b0b-b25b-94de576ccd6f" />  
-コードには、プロファイリングのコードとmAP測定用のコードが埋め込まれており、#define PROFILE 1、#define SAVE_LOG 1、でそれぞれ有効になります。そのため、変更して良い部分と変更してはいけない部分（[DO NOT MODIFY] で囲まれた部分）があるので注意してください。またプロファイリングは、yolov3_video_seriesとは違ってもっと簡略化されたものです。
+コードには、プロファイリングのコードとmAP測定用のコードが埋め込まれており、#define PROFILE 1、#define SAVE_LOG 1、でそれぞれ有効になります。そのため、変更して良い部分と変更してはいけない部分（[DO NOT MODIFY] で囲まれた部分）があるので注意してください。またプロファイリングは、yolov3_video_series_profとは違ってもっと簡略化されたものです。  
+まずmain()関数です。  
+<img width="752" height="723" alt="image" src="https://github.com/user-attachments/assets/6fcb8f8d-33ec-4c24-878e-e9315e2968fd" />  
+yolov3_video_seriesと違って、スレッドを４本立てており、内2本はrunYOLO（#define NINFER 2)、他はreadFreme()、displayFrame()です。スレッド間のやりとりは、ConcurrentQueue q1:Read→Infer、q2:Infer→Showを使っています。ConcurrentQueueではQueueの読み書きでConflictが避けられる仕組みを備えています(cpp-lab 4-2参照）。SAVE_LOGのフラグを立てるとプロファイリング結果の表示とmAP測定用データのログ（detection_log.txt）を実行ディレクトリと同じディレクトリに保存します。関数save_log()とreport()はなるべく変更しないでください。特にsave_log()の出力であるdetection_log.txtはmAP測定用に使いますので注意が必要です。  
+PROFILE=1, SAVE_LOG=1での実行結果の一例を示します。SAVE_LOG=1にした場合は動画再生を途中で止めず、最後まで再生してください。
+<img width="1135" height="182" alt="image" src="https://github.com/user-attachments/assets/37c40a67-6b41-4dab-b0e7-97c998dfa083" />  
+結果の解釈の仕方はcpp-lab 演習4-4が参考になります。
 
-以下の関数は使用されていませんが、`yolov3_video_study.cpp`にあって、`main`関数に組み込めば使うことができます。  
 
-## 関数readFrame ##
-![image](https://github.com/user-attachments/assets/c084aee3-0b45-4849-aa04-7f4f8dbaf653)
-動画を読み出す関数です。  
-`fileName`のファイルを読み出してフレームの画像を`out`に出力します。  
 
-## 関数displayFrame ##
-![image](https://github.com/user-attachments/assets/5d8a9335-67b9-4887-b125-d8cba542790a)
-動画を表示する関数です。  
-`in`に渡された画像を表示します。`imshow`が表示するコマンドです。  
