@@ -99,7 +99,8 @@ python3 eval/eval_log.py logs/detection_log.txt
 ```
 detection_log.txtは名前を自由に変えて、そのファイルを上記コマンドで指定すれば問題ないです。
 WSL2のコマンドライン上に次のような結果が表示されるはずです。  
-<img width="1987" height="820" alt="image" src="https://github.com/user-attachments/assets/eeeb1203-2699-41d2-a2d1-fdea06f93482" />  
+<img width="765" height="848" alt="image" src="https://github.com/user-attachments/assets/277e14e1-6357-4ea1-a9df-955113c123ad" />  
+
 
 
 ![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
