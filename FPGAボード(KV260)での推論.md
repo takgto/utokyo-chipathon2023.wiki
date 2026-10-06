@@ -87,7 +87,7 @@ make.shの結果、yolov3(１つ上のカレントディレクトリの名前）
 精度検証を行うには、yolov3のコードの中に動画検出結果をファイルとして保存する機能が必要で、yolov3_video_series.cppには予めそのコードが埋め込まれています。実際にコンパイルした結果を走らせると、同じディレクトリに検出結果の情報が入ったdetection_log.txtというファイルが保存されます。まず、このファイルをWSL2に転送します。WSL2から次のコマンドをタイプします。
 `注：精度検証を行う場合は必ず動画を最後まで走らせてください。途中、ESCやqで抜けないでください`
   
-![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
+![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)  
 ```bash
 cd /home/x-nics-kuroda/Vitis-AI2.5/adas-edge-eval/logs
 scp root@192.168.1.100:/home/root/Vitis-AI/examples/VART/yolov3/detection_log.txt .
