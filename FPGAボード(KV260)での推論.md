@@ -101,19 +101,11 @@ detection_log.txtは名前を自由に変えて、そのファイルを上記コ
 WSL2のコマンドライン上に次のような結果が表示されるはずです。この場合、ログファイル名はdet_log_series.txtとしています。  
 <img width="574" height="636" alt="image" src="https://github.com/user-attachments/assets/277e14e1-6357-4ea1-a9df-955113c123ad" />  
 同時に次のような棒グラフがポップアップとして出てきます。ここで、mAP2はcarとpersonの平均をとったものです。bicycleは高さが12ピクセル前後で非常に小さく、今回は評価対象にしていません。この棒グラフの図は課題提出物の１つとなります。このスクリーンショットを保存し提出してください。  
-<img width="1151" height="643" alt="image" src="https://github.com/user-attachments/assets/7e09d0c9-16c9-49d3-a39c-6ab3ec54c625" />  
+<img width="1151" height="500" alt="image" src="https://github.com/user-attachments/assets/7e09d0c9-16c9-49d3-a39c-6ab3ec54c625" />  
 
 
 
-![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
-```bash
-cd mAP
-python3 main.py -na
-```
 
-mAP/outputディレクトリに結果画像が保存されているので、VSCode等で確認しましょう。  
-![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/d11f1e02-188c-427c-b7e7-82078d781888)
-### 一番左の画像をキャプチャしてアップロードすること。
 
 ## 5. VSCode接続
 ここから本格的に高速化を行います。そのためにはFPGA上にあるソースコード等のファイルを編集する必要があります。  
