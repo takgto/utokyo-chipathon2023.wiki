@@ -1,4 +1,4 @@
-ここで説明するC++コードは、Xilinx(現AMD)の`VART'(Vitis-AI Runtime)ライブラリを使用します。yolov3のC++コードは以下にあります。  
+ここで説明するC++コードは、Xilinx(現AMD)の`VART`(Vitis-AI Runtime)ライブラリを使用します。yolov3のC++コードは以下にあります。  
 `kv260： ~/Vitis-AI/examples/VART/yolov3/`  
 `WSL2：上 ~/Vitis-AI/examples/VART/yolov3/`   
 これらコードではxmodelが必要です。  
