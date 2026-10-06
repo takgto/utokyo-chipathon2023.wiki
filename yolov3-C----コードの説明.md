@@ -56,7 +56,7 @@ PROFILE=1, SAVE_LOG=1での実行結果の一例を示します。SAVE_LOG=1に�
 結果の解釈の仕方はcpp-lab [演習4-4](https://colab.research.google.com/github/takgto/cpp-lab/blob/main/ex04_measure.ipynb)が参考になります。
 
 ## yolov3_video_series_tiny, yolov3_video_study_tiny ##
-ファイル名の最後が*_tiny.cppとなっているコードは、ネットワークモデルがyolov3の*.cppに対し、ネットワークモデルをyolov3-tinyであることを示しています。yolov3とyolov3-tinyのネットワーク構造については、cnn事前問題集の[5章](https://colab.research.google.com/github/takgto/chipathon_homework/blob/main/cnn/cnn_homework.ipynb)に詳しく記述しています。コードに関連する大きな違いは出力解像度です。yolov3では13×13・26×26・52×52 の3つの解像度で出力するのに対し、yolov3-tinyでは13×13・26×26の２つのみです。なので小さい物体の検出精度はyolov3-tinyにすると低下します。  
+ファイル名の最後が*_tiny.cppとなっているコードは、ネットワークモデルがyolov3-tinyであることを示しています。yolov3とyolov3-tinyのネットワーク構造については、cnn事前問題集の[5章](https://colab.research.google.com/github/takgto/chipathon_homework/blob/main/cnn/cnn_homework.ipynb)に詳しく記述しています。コードに関連する大きな違いは出力解像度です。yolov3では13×13・26×26・52×52 の3つの解像度で出力するのに対し、yolov3-tinyでは13×13・26×26の２つのみです。なので小さい物体の検出精度はyolov3-tinyにすると低下します。  
 次はコードの比較です。出力配列の個数、ポインタの数が異なります。
 <img width="887" height="780" alt="image" src="https://github.com/user-attachments/assets/fc16c4ba-797e-4d26-b158-1a9df98d6eed" />  
 <img width="950" height="647" alt="image" src="https://github.com/user-attachments/assets/835e8943-f092-4d60-b200-e31283ab98ea" />  
