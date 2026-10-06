@@ -92,10 +92,15 @@ make.shの結果、yolov3(１つ上のカレントディレクトリの名前）
 cd /home/x-nics-kuroda/Vitis-AI2.5/adas-edge-eval/logs
 scp root@192.168.1.100:/home/root/Vitis-AI/examples/VART/yolov3/detection_log.txt .
 ```
-次に
-このコマンドは、500枚の画像推論を行い、教師ファイルと比較するため、時間が掛かります。（目安：20分程度）  
-画面に推論の進捗状況（ログ）が次々と表示され続けていれば正常に処理中ですので、完了するまで待ちます。  
-次の入力待ち（プロンプト）に戻ったら、次のコマンドを入力すると、結果画像が作られます。  
+次にmAPの計算をします。
+```bash
+cd /home/x-nics-kuroda/Vitis-AI2.5/adas-edge-eval
+python3 eval/eval_log.py logs/detection_log.txt
+```
+detection_log.txtは名前を自由に変えて、そのファイルを上記コマンドで指定すれば問題ないです。
+WSL2のコマンドライン上に次のような結果が表示されるはずです。  
+<img width="1987" height="820" alt="image" src="https://github.com/user-attachments/assets/eeeb1203-2699-41d2-a2d1-fdea06f93482" />  
+
 
 ![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
 ```bash
