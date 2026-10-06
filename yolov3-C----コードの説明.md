@@ -1,7 +1,7 @@
 ここで説明するC++コードは、Xilinx(現AMD)の`VART`(Vitis-AI Runtime)ライブラリを使用します。yolov3のC++コードは以下にあります。  
 `kv260： ~/Vitis-AI/examples/VART/yolov3/`  
 `WSL2：上 ~/Vitis-AI/examples/VART/yolov3/`   
-これらコードではxmodelが必要です。  
+これらコードにおいて、コンパイルして実行するにはxmodelが必要です。  
 
 ## yolov3_video_series.cpp ##
 画像の読み出し --> 前処理 --> 検出(yolov3) --> 後処理 --> 表示を順番に実行していきます。並列処理は行っていません。
