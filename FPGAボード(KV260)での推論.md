@@ -68,7 +68,7 @@ MobaXtermは貼り付けで行が折り返った時、同じ行に上書きし�
 ```bash
 cd ~/Vitis-AI/examples/VART/yolov3
 ln -s /usr/share/vitis_ai_library/models/yolov3-416/yolov3-416.xmodel yolov3-416.xmodel
-./make.sh yolov3_video_subject1.cpp
+./make.sh yolov3_video_series.cpp
 ```
 make.shの結果、yolov3(１つ上のカレントディレクトリの名前）が実行ファイルとしてできます。  
 動画推論を実行するため、次のコマンドをFPGAに接続したMobaXTermのSSHコンソールに入力します。  
@@ -78,7 +78,7 @@ make.shの結果、yolov3(１つ上のカレントディレクトリの名前）
 ./yolov3 yolov3-416.xmodel ./video/adas.webm
 ```
 
-![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/01600ac4-6048-49df-b40a-587027e01052)
+<img width="511" height="274" alt="image" src="https://github.com/user-attachments/assets/452a7212-2f45-4ffd-9865-a8d6b7949eb0" />  
 
 動画をアクティブにしてEscボタンまたはqボタンを押すと動画を閉じます。
 
