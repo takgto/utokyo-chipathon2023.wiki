@@ -59,7 +59,7 @@ VSCodeまたはMobaXtermの左のファイル一覧で0_000000020904_result.jpg�
 
 
 ## 3. 動画推論
-ここではVART(Vitis-AI Runtime Library)を使ったコードをコンパイルします（4.のコードはXilinxの提供するAPIを使うためソースコードレベルの変更が容易ではありません）。
+ここではVART(Vitis-AI Runtime)ライブラリを使ったコードをコンパイルします（4.のコードはXilinxの提供するAPIを使うためソースコードレベルの変更が容易ではありません）。
 FPGAに接続したMobaXTermのSSHコンソールまたはVSCodeのターミナルに以下のコマンドを入力します。  
 ** 注意 **
 MobaXtermは貼り付けで行が折り返った時、同じ行に上書きしてしまいうまくいきません。以下のコマンドの２行目がうまくいかない時は手打ちでコマンドを入力してください。  
@@ -83,7 +83,7 @@ make.shの結果、yolov3(１つ上のカレントディレクトリの名前）
 動画をアクティブにしてEscボタンまたはqボタンを押すと動画を閉じます。
 
 ## 4. 精度検証
-以下でmAPを計算します。  
+精度は上記動画（adas.webm）の正解（Ground Truth）と、実際にyolov3で検出した結果とを比較してmAPによって比較します。
   
 ![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
 ```bash
