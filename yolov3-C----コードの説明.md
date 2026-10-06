@@ -44,7 +44,7 @@ runYOLO()に追加されたプロファイリング用コードです。
 <img width="585" height="200" alt="image" src="https://github.com/user-attachments/assets/92b31e41-d525-4d66-8f98-3b34779215b0" />  
 
 ## yolov3_video_study.cpp ##
-本コードでは並列処理を行うためスレッドを使っています。スレッドとその使用方法については演習形式で[cpp-lab](https://github.com/takgto/cpp-lab)に詳しい解説があります。
+本コードでは高速化のため、並列処理を行うスレッドを使っています。スレッドとその使用方法については演習形式で[cpp-lab](https://github.com/takgto/cpp-lab)に詳しい解説があります。
 コードの最初のコメント部分をよく読んでください。
 <img width="633" height="557" alt="image" src="https://github.com/user-attachments/assets/eb4075d7-a066-4b0b-b25b-94de576ccd6f" />  
 コードには、プロファイリングのコードとmAP測定用のコードが埋め込まれており、#define PROFILE 1、#define SAVE_LOG 1、でそれぞれ有効になります。そのため、変更して良い部分と変更してはいけない部分（[DO NOT MODIFY] で囲まれた部分）があるので注意してください。またプロファイリングは、yolov3_video_series_profとは違ってもっと簡略化されたものです。  
