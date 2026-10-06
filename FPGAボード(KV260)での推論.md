@@ -83,13 +83,16 @@ make.shの結果、yolov3(１つ上のカレントディレクトリの名前）
 動画をアクティブにしてEscボタンまたはqボタンを押すと動画を閉じます。
 
 ## 4. 精度検証
-精度は上記動画（adas.webm）の正解（Ground Truth）と、実際にyolov3で検出した結果とを比較してmAPによって比較します。
+精度は上記動画（adas.webm）の正解（Ground Truth）と、実際にyolov3で検出した結果とを比較して[mAP](https://qiita.com/Matcha_yu/items/f216cafe00d158bb22f1)という精度指標によって評価します。  
+精度検証を行うには、yolov3のコードの中に動画検出結果をファイルとして保存する機能が必要で、yolov3_video_series.cppには予めそのコードが埋め込まれています。実際にコンパイルした結果を走らせると、同じディレクトリに検出結果の情報が入ったdetection_log.txtというファイルが保存されます。まず、このファイルをWSL2に転送します。WSL2から次のコマンドをタイプします。
+`注：精度検証を行う場合は必ず動画を最後まで走らせてください。途中、ESCやqで抜けないでください`
   
 ![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
 ```bash
-cd ~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3
-./test_file_yolov3 dpu_yolov3 val2017_500.txt
+cd /home/x-nics-kuroda/Vitis-AI2.5/adas-edge-eval/logs
+scp root@192.168.1.100:/home/root/Vitis-AI/examples/VART/yolov3/detection_log.txt .
 ```
+次に
 このコマンドは、500枚の画像推論を行い、教師ファイルと比較するため、時間が掛かります。（目安：20分程度）  
 画面に推論の進捗状況（ログ）が次々と表示され続けていれば正常に処理中ですので、完了するまで待ちます。  
 次の入力待ち（プロンプト）に戻ったら、次のコマンドを入力すると、結果画像が作られます。  
