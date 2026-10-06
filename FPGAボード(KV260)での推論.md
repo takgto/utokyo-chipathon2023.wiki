@@ -98,8 +98,10 @@ cd /home/x-nics-kuroda/Vitis-AI2.5/adas-edge-eval
 python3 eval/eval_log.py logs/detection_log.txt
 ```
 detection_log.txtは名前を自由に変えて、そのファイルを上記コマンドで指定すれば問題ないです。
-WSL2のコマンドライン上に次のような結果が表示されるはずです。  
+WSL2のコマンドライン上に次のような結果が表示されるはずです。この場合、ログファイル名はdet_log_series.txtとしています。  
 <img width="574" height="636" alt="image" src="https://github.com/user-attachments/assets/277e14e1-6357-4ea1-a9df-955113c123ad" />  
+同時に次のような棒グラフがポップアップとして出てきます。ここで、mAP2はcarとpersonの平均をとったものです。bicycleは高さが12ピクセル前後で非常に小さく、今回は評価対象にしていません。この棒グラフの図は課題提出物の１つとなります。このスクリーンショットを保存し提出してください。  
+<img width="1151" height="643" alt="image" src="https://github.com/user-attachments/assets/7e09d0c9-16c9-49d3-a39c-6ab3ec54c625" />  
 
 
 
