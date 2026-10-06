@@ -1,9 +1,10 @@
-ここで説明するCコードは、Xilinx(現AMD)のVART(Vitis-AI Runtime)ライブラリを使用します。yolov3のCコードは以下にあります。
+ここで説明するC++コードは、Xilinx(現AMD)のVART(Vitis-AI Runtime)ライブラリを使用します。yolov3のC++コードは以下にあります。  
 `kv260： ~/Vitis-AI/examples/VART/yolov3/`  
 `WSL2：上 ~/Vitis-AI/examples/VART/yolov3/`
+これらコードではxmodelが必要です。  
+
 ## yolov3_video_series.cpp ##
 画像の読み出し --> 前処理 --> 検出(yolov3) --> 後処理 --> 表示を順番に実行していきます。並列処理は行っていません。
-
 ## main関数 ##
 以下の行から始まる関数です。まずこの関数が動作して他の関数を呼び出します。  
 <img width="477" height="22" alt="image" src="https://github.com/user-attachments/assets/19c9475c-c668-4530-8177-d3c2232338cc" />  
