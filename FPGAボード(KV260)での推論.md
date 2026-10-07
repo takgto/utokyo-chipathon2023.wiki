@@ -100,9 +100,25 @@ python3 eval/eval_log.py logs/detection_log.txt
 detection_log.txtは名前を自由に変えて、そのファイルを上記コマンドで指定すれば問題ないです。
 WSL2のコマンドライン上に次のような結果が表示されるはずです。この場合、ログファイル名はdet_log_series.txtとしています。  
 <img width="574" height="636" alt="image" src="https://github.com/user-attachments/assets/277e14e1-6357-4ea1-a9df-955113c123ad" />  
-同時に次のような棒グラフがポップアップとして出てきます。ここで、mAP2はcarとpersonの平均をとったものです。bicycleは高さが12ピクセル前後で非常に小さく、今回は評価対象にしていません。この棒グラフの図は課題提出物の１つとなります。このスクリーンショットを保存し提出してください。  
+ここでいくつかのログ項目について次に説明します。  
+レコード数：検出を行ったフレーム（画像）の数。adas.webmは1616のフレームから成ります。  
+NINFER: 予測に用いたスレッドの数、seriesの場合はスレッドを用いてなくて１になります。  
+SHOW_EVERY: FPSを速くするために表示枚数を減らすことがあります。SHOW_EVERY=4の場合、推論4回に1回の割合で表示します。  
+CAP: スレッドを用いた場合、 Read → Infer → Showの間に挟むキューが何枚まで溜められるかを決める定数です。  
+次にmAP_frame, mAP_display, IoUについて説明します。
+| 指標 | 意味 |
+|---|---|
+| **mAP_frame** | 各フレームの検出結果をそのフレームの GT と照合（モデル＋前後処理の精度） |
+| **mAP_display** | 実際に表示された検出結果を、間引き・逆行を反映して照合（実検出器の精度） |
+mAP_displayは具体的には次の比較を行いAPを計算します。
+<img width="1292" height="215" alt="image" src="https://github.com/user-attachments/assets/2ded99a0-ebd3-499e-a355-4635ebf044e0" />
+
+
+また、同時に次のような棒グラフがポップアップとして出てきます。ここで、mAP2はcarとpersonの平均をとったものです。bicycleは高さが12ピクセル前後で非常に小さく、今回は評価対象にしていません。この棒グラフの図は課題提出物の１つとなります。このスクリーンショットを保存し提出してください。  
 <img width="1151" height="500" alt="image" src="https://github.com/user-attachments/assets/7e09d0c9-16c9-49d3-a39c-6ab3ec54c625" />  
 
+
+IoUとは検出結果のBboxとGTのBboxの重なり具合を示し、大きいほど重なりが大きいということになります。
 
 
 
