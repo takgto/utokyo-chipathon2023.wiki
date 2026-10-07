@@ -98,8 +98,72 @@ cd /home/x-nics-kuroda/Vitis-AI2.5/adas-edge-eval
 python3 eval/eval_log.py logs/detection_log.txt
 ```
 detection_log.txtは名前を自由に変えて、そのファイルを上記コマンドで指定すれば問題ないです。
-WSL2のコマンドライン上に次のような結果が表示されるはずです。この場合、ログファイル名はdet_log_series.txtとしています。  
-<img width="574" height="636" alt="image" src="https://github.com/user-attachments/assets/277e14e1-6357-4ea1-a9df-955113c123ad" />  
+
+### 実行例（yolov3-416、SE=1）
+
+```text
+棒グラフを保存しました: logs/detection_log_map.png
+```
+
+**結果の要約**
+
+| | IoU 0.5（主指標） | IoU 0.75（参考値） |
+|---|---|---|
+| mAP2_frame | 62.84% | 38.96% |
+| mAP2_display | 62.84% | 38.96% |
+| loss（display − frame） | +0.00% | +0.00% |
+
+<details>
+<summary>コンソール出力の全文（クリックで開く）</summary>
+
+```text
+ログ: logs/detection_log.txt
+  レコード数: 1616, 期待フレーム数: 1616
+  ログ検査: OK (1616 レコード, shown=1616)
+  IoU: 0.5 [主], 0.75 [参考]
+
+=== mAP_frame (IoU=0.5) ===
+  mAP2 (car+person)/2 = 62.84%
+    bicycle: AP = 0.00%
+    car: AP = 88.04%
+    person: AP = 37.65%
+  mAP (3cls, ref) = 41.90%
+
+=== mAP_display (IoU=0.5) ===
+  valid: 1616, inversions: 0, avg hold: 1.0 frames
+  mAP2 (car+person)/2 = 62.84%
+    bicycle: AP = 0.00%
+    car: AP = 88.04%
+    person: AP = 37.65%
+  mAP (3cls, ref) = 41.90%
+
+=== mAP_frame (IoU=0.75) [ref] ===
+  mAP2 (car+person)/2 = 38.96%
+    bicycle: AP = 0.00%
+    car: AP = 67.38%
+    person: AP = 10.55%
+  mAP (3cls, ref) = 25.98%
+
+=== mAP_display (IoU=0.75) [ref] ===
+  valid: 1616, inversions: 0, avg hold: 1.0 frames
+  mAP2 (car+person)/2 = 38.96%
+    bicycle: AP = 0.00%
+    car: AP = 67.38%
+    person: AP = 10.55%
+  mAP (3cls, ref) = 25.98%
+
+=== summary (mAP2) ===
+                IoU=0.5       IoU=0.75 [ref]
+    mAP2_frame        62.84%        38.96%
+  mAP2_display        62.84%        38.96%
+          loss        +0.00%        +0.00%
+
+棒グラフを保存しました: logs/detection_log_map.png
+```
+
+</details>
+
+
 ## ログの見方
 
 ### ログの項目
