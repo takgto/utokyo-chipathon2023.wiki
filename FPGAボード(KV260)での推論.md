@@ -155,6 +155,74 @@ GT のフレーム  : 0 1 2 3 | 4 5 6 7 | 8 9 10 11 | 12 13 14 15 | 16 17 18 19 
 **この棒グラフは課題の提出物の 1 つです。スクリーンショットを保存して提出してください。**
 <img width="1151" height="500" alt="image" src="https://github.com/user-attachments/assets/f8fe9213-77ea-437b-b870-7b6566c6d1cf" />  
 
+# 補足
+
+## 複数の結果を比較する（report.py）
+
+`report.py` は、複数の検出ログをまとめて評価し、1 つの表にして比較するためのスクリプトです。モデル、入力サイズ、表示の間引き方などを変えて実行した結果を並べて比べられます。
+
+### 使い方
+
+リポジトリのトップディレクトリで実行します。
+
+```bash
+# ログを並べて指定する
+python3 eval/report.py logs/det_log_series_tiny_show1.txt logs/det_log_series_tiny_show10.txt
+
+# 名前のパターンでまとめて指定する
+python3 eval/report.py logs/det_log_series_*.txt
+
+# 表を Excel ファイルにも保存する
+python3 eval/report.py logs/det_log_series_*.txt --xlsx report.xlsx
+```
+
+ログは 1 つずつ IoU 0.5 と 0.75 の 2 通りで評価するので、ログの数が多いと時間がかかります。
+
+### オプション
+
+| オプション | 意味 |
+|---|---|
+| `logfiles`（必須） | 評価する検出ログ（複数指定できます） |
+| `--xlsx ファイル名` | 表を Excel ファイル（.xlsx）にも保存します |
+| `--tsv ファイル名` | 表をタブ区切りのテキストにも保存します |
+| `--config`、`--gt-dir` | 設定ファイルと GT の場所。通常は指定不要です |
+
+### ログのファイル名
+
+`detection_log.txt` は実行のたびに上書きされます。条件を変えて実行したら、条件が分かる名前に変えて `logs/` に保存してください。
+
+```bash
+mv detection_log.txt logs/det_log_series_tiny_show1.txt     # series 版、tiny モデル、毎フレーム表示
+mv detection_log.txt logs/det_log_series_tiny_show10.txt    # series 版、tiny モデル、10 枚に 1 枚表示
+```
+
+モデル名、入力サイズ、FPS、SHOW_EVERY などはログの先頭行に記録されているので、表には自動で入ります。
+
+### 出力例
+
+```
+model                      input   SE     FPS  car@.50  car@.75  person@.50  person@.75  bicycle@.50  bicycle@.75  mAP2@.50  mAP2@.75     loss   inv
+----------------------------------------------------------------------------------------------------------------------------------------------------
+dpu_yolov3-tiny_best     416x416    1     6.9     63.5     11.5         0.2         0.0          0.0          0.0      31.9       5.7     +0.0     0
+dpu_yolov3-tiny_best     416x416   10    30.3     59.5     10.5         0.4         0.0          0.0          0.0      29.9       5.2     -1.3     0
+dpu_yolov3-tiny_best     416x416    2    11.4     63.6     11.5         0.2         0.0          0.0          0.0      31.9       5.8     +0.0     0
+```
+
+### 表の見方
+
+| 列 | 意味 |
+|---|---|
+| **model、input** | 使ったモデルと入力サイズ |
+| **SE** | SHOW_EVERY（何フレームに 1 回表示したか） |
+| **FPS** | 1 秒あたりに処理したフレーム数 |
+| **car、person、bicycle** | クラスごとの AP（mAP_display の値）。`@.50` は IoU 0.5（主指標）、`@.75` は IoU 0.75（参考値） |
+| **mAP2** | car と person の AP の平均 |
+| **loss** | mAP_display − mAP_frame（IoU 0.5）。表示の間引きや逆転によって失われた精度で、マイナスが大きいほど損失が大きい |
+| **inv** | 表示順が逆転して無効になった回数 |
+
+> ※ 上の例では、SE を 1 → 10 にすると FPS は 6.9 → 30.3 と大きく上がる一方、car@.50 は 63.5 → 59.5 に下がり、loss は −1.3 になっています。表示を間引くと速くなるかわりに、表示されている検出結果が古くなり、精度が下がることが分かります。
+
+
 ## 5. VSCode接続
 ここから本格的に高速化を行います。そのためにはFPGA上にあるソースコード等のファイルを編集する必要があります。  
 ファイルを編集するにはVSCodeでSSHをし、FPGAに接続しましょう。私はVim使いになるんだ！という人は以下の手順は踏まなくても大丈夫です。  
