@@ -200,6 +200,7 @@ GT のフレーム  : 0 1 2 3 | 4 5 6 7 | 8 9 10 11 | 12 13 14 15 | 16 17 18 19 
 ### 棒グラフ（提出物）
 
 実行後、次のような棒グラフがポップアップで表示されます。
+<img width="1643" height="596" alt="image" src="https://github.com/user-attachments/assets/dac891eb-3112-4fb9-94bc-f1d3e94022b4" />  
 
 ### titleの項目
 
