@@ -7,7 +7,7 @@ VSCodeでFPGAに接続し、ターミナルに以下のコマンドを入力し�
 code ~/Vitis-AI/examples/VART/yolov3
 ```
 
-`yolov3_video_subject1.cpp`のソースコードにカメラから映像を取得するコードを追加します。基にするソースコードをコピーし、ファイル名を例えば`yolov3_video_subject1_camera.cpp`等に変更してからコード編集すると安心です。  
+`yolov3_video_series.cpp`のソースコードにカメラから映像を取得するコードを追加します。基にするソースコードをコピーし、ファイル名を例えば`yolov3_video_series_camera.cpp`等に変更してからコード編集すると安心です。  
 カメラ映像は640×480サイズにリサイズしてフレーム取得します。  
 
 動画を読み込んでいる箇所を削除します。以下の行を削除します。  
@@ -66,7 +66,7 @@ SSHコンソールに以下のコマンドを入力します。ファイル名�
 ![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
 ```bash
 cd ~/Vitis-AI/examples/VART/yolov3
-./make.sh yolov3_video_subject1_camera.cpp
+./make.sh yolov3_video_series_camera.cpp
 ```
 実行します。  
 SSHコンソールに以下のコマンドを入力します。  
