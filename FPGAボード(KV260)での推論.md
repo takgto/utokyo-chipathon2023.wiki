@@ -44,6 +44,7 @@ pwd
 (カレントディレクトリは /home/root/Vitis-AI/examples/VART/yolov3 であることを確認）
 ls images
 (000000009615.jpg  000000012896.jpg  000000020904.jpg  list.txt が表示されるはず）
+ln -s /usr/share/vitis_ai_library/models/yolov3-416/yolov3-416.xmodel yolov3-416.xmodel
 ./yolov3 yolov3-416.xmodel ./images/000000020904.jpg
 ```
 上記 `ls images`で表示されるjpgイメージのひとつを2番目の引数として実行する。
@@ -63,9 +64,7 @@ VSCodeまたはMobaXtermの左のファイル一覧で0_000000020904_det.jpgを�
 000000009615_det.jpg  
 <img width="637" height="477" alt="image" src="https://github.com/user-attachments/assets/04e61a47-8423-4d53-be77-41e08584e3e5" />  
 
-
 ## 3. 動画推論
-ここではVART(Vitis-AI Runtime)ライブラリを使ったコードをコンパイルします（4.のコードはXilinxの提供するAPIを使うためソースコードレベルの変更が容易ではありません）。
 FPGAに接続したMobaXTermのSSHコンソールまたはVSCodeのターミナルに以下のコマンドを入力します。  
 ** 注意 **
 MobaXtermは貼り付けで行が折り返った時、同じ行に上書きしてしまいうまくいきません。以下のコマンドの２行目がうまくいかない時は手打ちでコマンドを入力してください。  
@@ -73,7 +72,6 @@ MobaXtermは貼り付けで行が折り返った時、同じ行に上書きし�
 ![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
 ```bash
 cd ~/Vitis-AI/examples/VART/yolov3
-ln -s /usr/share/vitis_ai_library/models/yolov3-416/yolov3-416.xmodel yolov3-416.xmodel
 ./make.sh yolov3_video_series.cpp
 ```
 make.shの結果、yolov3(１つ上のカレントディレクトリの名前）が実行ファイルとしてできます。  
