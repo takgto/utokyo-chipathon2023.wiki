@@ -202,7 +202,7 @@ GT のフレーム  : 0 1 2 3 | 4 5 6 7 | 8 9 10 11 | 12 13 14 15 | 16 17 18 19 
 実行後、次のような棒グラフがポップアップで表示されます。
 <img width="1643" height="400" alt="image" src="https://github.com/user-attachments/assets/dac891eb-3112-4fb9-94bc-f1d3e94022b4" />  
 
-### titleの項目
+### titleの項目（上記棒グラフの中央一番上にグレー文字で表示されている）
 
 | 項目 | 意味 |
 |---|---|
@@ -215,7 +215,6 @@ GT のフレーム  : 0 1 2 3 | 4 5 6 7 | 8 9 10 11 | 12 13 14 15 | 16 17 18 19 
 - bicycle は高さ 12 ピクセル前後と非常に小さいため、今回は評価対象にしていません。
 
 **この棒グラフは課題の提出物の 1 つです。スクリーンショットを保存して提出してください。**
-<img width="1151" height="500" alt="image" src="https://github.com/user-attachments/assets/f8fe9213-77ea-437b-b870-7b6566c6d1cf" />  
 
 # 補足
 
@@ -261,6 +260,7 @@ mv detection_log.txt logs/det_log_series_tiny_show10.txt    # series 版、tiny 
 モデル名、入力サイズ、FPS、SHOW_EVERY などはログの先頭行に記録されているので、表には自動で入ります。
 
 ### 出力例
+SE(SHOW EVERY)=1,10,2と変化させた場合の例：
 
 ```
 model                      input   SE     FPS  car@.50  car@.75  person@.50  person@.75  bicycle@.50  bicycle@.75  mAP2@.50  mAP2@.75     loss   inv
