@@ -48,7 +48,7 @@ ln -s /usr/share/vitis_ai_library/models/yolov3-416/yolov3-416.xmodel yolov3-416
 ./yolov3 yolov3-416.xmodel ./images/000000020904.jpg
 ```
 上記 `ls images`で表示されるjpgイメージのひとつを2番目の引数として実行する。
-すると、yolov3/imagesディレクトリに000000020904_det.jpgが作られます。
+すると、yolov3/imagesディレクトリに検出結果として000000020904_det.jpgが作られます。
 VSCodeで、yolov3ディレクトリを開き、画像を開きます。
 VSCodeのターミナルに以下のコマンドを入力すると、`~/Vitis-AI/examples/VART/yolov3`ディレクトリが開きます。  
   
