@@ -15,17 +15,16 @@ source ./aliases
 （`source ./init260.sh`でも同じです）  
 
 ## 2. 画像推論
-モデルをビルドします。FPGA上で`test_jpeg_yolov3.cpp`と`test_file_yolov3.cpp`をコンパイルしましょう。
+画像推論コードをビルド（コンパイル）します。
 SSHコンソールに以下のコマンドを入力します。  
   
 ![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
 ```bash
-cd ~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3
-（もしくはyolov3s）
-./make.sh test_jpeg_yolov3.cpp
-./make.sh test_file_yolov3.cpp
+cd ~/Vitis-AI/examples/VART/yolov3
+（もしくはyolov3）
+./make.sh yolov3_file_series.cpp
 ```
-できる実行ファイルは拡張子無しの`test_jpeg_yolov3`と`test_file_yolov3`となります。
+できる実行ファイルは拡張子無しの`yolov3`となります。
 
 FPGAに接続したMobaXTermのSSHコンソールまたはVSCodeのターミナルに以下のコマンドを入力します。  
   
@@ -35,26 +34,28 @@ xmutil listapps
 xmutil unloadapp
 xmutil loadapp kv260-benchmark-b4096
 ```
-上記を実行して、ロードしてください。
+上記を実行して、実行環境をロードしてください。
 
 画像に対して推論を行います。FPGAに接続したMobaXTermのSSHコンソールまたはVSCodeのターミナルに以下のコマンドを入力します。  
   
 ![SSH](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/fb7e78bb-3fee-4cdb-bfa3-7563c85a1032)
 ```bash
-cd ~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3
-cp ~/data/COCO_mydata/val2017/000000020904.jpg .
-./test_jpeg_yolov3 yolov3-416 000000020904.jpg
+pwd
+(カレントディレクトリは /home/root/Vitis-AI/examples/VART/yolov3 であることを確認）
+ls images
+(000000009615.jpg  000000012896.jpg  000000020904.jpg  list.txt が表示されるはず）
+./yolov3 yolov3-416.xmodel ./images/000000020904.jpg
 ```
-`~/data/COCO_mydata/val2017`ディレクトリのjpgファイル（上記の例では000000020904.jpg）をコピーして、`test_jpeg_yolov3`を実行しています。
-すると、yolov3ディレクトリに0_000000020904_result.jpgが作られます。`ls`コマンドで確認できます。
+上記 `ls images`で表示されるjpgイメージのひとつを2番目の引数として実行する。
+すると、yolov3/imagesディレクトリに000000020904_det.jpgが作られます。
 VSCodeで、yolov3ディレクトリを開き、画像を開きます。
-VSCodeのターミナルに以下のコマンドを入力すると、`~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3`ディレクトリが開きます。  
+VSCodeのターミナルに以下のコマンドを入力すると、`~/Vitis-AI/examples/VART/yolov3`ディレクトリが開きます。  
   
 ![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)
 ```bash
-code ~/Vitis-AI/examples/Vitis-AI-Library/samples/yolov3
+code ~/Vitis-AI/examples/VART/VART/yolov3
 ```
-VSCodeまたはMobaXtermの左のファイル一覧で0_000000020904_result.jpgをクリックすると、推論結果の画像が表示されます。  
+VSCodeまたはMobaXtermの左のファイル一覧で0_000000020904_det.jpgをクリックすると、推論結果の画像が表示されます。  
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/c02fb4bc-f964-46a4-bb29-203b22e29adc)
 
 
