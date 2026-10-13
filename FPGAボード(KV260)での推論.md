@@ -53,10 +53,12 @@ VSCodeのターミナルに以下のコマンドを入力すると、`~/Vitis-AI
   
 ![VSCode](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/8261d76f-0c53-4abe-8213-dd0550624f2d)
 ```bash
-code ~/Vitis-AI/examples/VART/VART/yolov3
+code ~/Vitis-AI/examples/VART/yolov3
 ```
 VSCodeまたはMobaXtermの左のファイル一覧で0_000000020904_det.jpgをクリックすると、推論結果の画像が表示されます。  
-![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/c02fb4bc-f964-46a4-bb29-203b22e29adc)
+<img width="488" height="732" alt="image" src="https://github.com/user-attachments/assets/52dcb8fd-e700-4367-8958-11a59fc92389" />
+<img width="635" height="427" alt="image" src="https://github.com/user-attachments/assets/3f772f41-0495-49bc-bf12-360722d7145b" />
+<img width="637" height="477" alt="image" src="https://github.com/user-attachments/assets/04e61a47-8423-4d53-be77-41e08584e3e5" />
 
 
 ## 3. 動画推論
