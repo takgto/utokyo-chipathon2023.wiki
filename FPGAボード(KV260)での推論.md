@@ -80,7 +80,7 @@ make.shの結果、yolov3(１つ上のカレントディレクトリの名前）
 
 <img width="511" height="274" alt="image" src="https://github.com/user-attachments/assets/452a7212-2f45-4ffd-9865-a8d6b7949eb0" />  
 
-動画をアクティブにしてEscボタンまたはqボタンを押すと動画を閉じます。
+ここで、次の4.精度検証を行う場合は動画が終了するまで動画を閉じないでください。他の場合、動画をアクティブにしてEscボタンまたはqボタンを押すと動画が閉じます。
 
 ## 4. 精度検証
 精度は上記動画（adas.webm）の正解（Ground Truth）と、実際にyolov3で検出した結果とを比較して[mAP](https://qiita.com/Matcha_yu/items/f216cafe00d158bb22f1)という精度指標によって評価します。  
@@ -200,7 +200,7 @@ GT のフレーム  : 0 1 2 3 | 4 5 6 7 | 8 9 10 11 | 12 13 14 15 | 16 17 18 19 
 ### 棒グラフ（提出物）
 
 実行後、次のような棒グラフがポップアップで表示されます。
-<img width="1643" height="596" alt="image" src="https://github.com/user-attachments/assets/dac891eb-3112-4fb9-94bc-f1d3e94022b4" />  
+<img width="1643" height="400" alt="image" src="https://github.com/user-attachments/assets/dac891eb-3112-4fb9-94bc-f1d3e94022b4" />  
 
 ### titleの項目
 
