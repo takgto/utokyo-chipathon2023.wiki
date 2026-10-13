@@ -103,12 +103,6 @@ python3 eval/eval_log.py logs/detection_log.txt
 ```
 detection_log.txtは名前を自由に変えて、そのファイルを上記コマンドで指定すれば問題ないです。
 
-### 実行例（yolov3-416、SE=1）
-
-```text
-棒グラフを保存しました: logs/detection_log_map.png
-```
-
 **結果の要約**
 
 | | IoU 0.5（主指標） | IoU 0.75（参考値） |
