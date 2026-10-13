@@ -56,9 +56,12 @@ VSCodeのターミナルに以下のコマンドを入力すると、`~/Vitis-AI
 code ~/Vitis-AI/examples/VART/yolov3
 ```
 VSCodeまたはMobaXtermの左のファイル一覧で0_000000020904_det.jpgをクリックすると、推論結果の画像が表示されます。  
-<img width="488" height="732" alt="image" src="https://github.com/user-attachments/assets/52dcb8fd-e700-4367-8958-11a59fc92389" />
-<img width="635" height="427" alt="image" src="https://github.com/user-attachments/assets/3f772f41-0495-49bc-bf12-360722d7145b" />
-<img width="637" height="477" alt="image" src="https://github.com/user-attachments/assets/04e61a47-8423-4d53-be77-41e08584e3e5" />
+000000020904_det.jpg  
+<img width="488" height="732" alt="image" src="https://github.com/user-attachments/assets/52dcb8fd-e700-4367-8958-11a59fc92389" />  
+000000012896_det.jpg  
+<img width="635" height="427" alt="image" src="https://github.com/user-attachments/assets/3f772f41-0495-49bc-bf12-360722d7145b" />  
+000000009615_det.jpg  
+<img width="637" height="477" alt="image" src="https://github.com/user-attachments/assets/04e61a47-8423-4d53-be77-41e08584e3e5" />  
 
 
 ## 3. 動画推論
