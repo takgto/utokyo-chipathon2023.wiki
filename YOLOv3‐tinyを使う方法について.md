@@ -5,11 +5,11 @@ YOLOv3には認識精度が落ちる代わりに高速で動作するYOLOv3-tiny
 マイドライブにアップロードしたdarknetにtinyの環境も含まれています。  
 学習の実行として、以下のコードをGoogle Colaboratoryで実行すると、tinyのための学習が開始されます。  
 ```bash
-!./darknet detector train work/obj.data work/yolov3-tiny.cfg darknet53.conv.74 -dont_show
+!./darknet detector train work/obj.data work/yolov3-tiny.cfg yolov3-tiny.conv.15 -dont_show
 ```
 学習結果の確認では以下のコードを使用します。  
 ```bash
-!./darknet detector map work/obj.data work/yolov3-tiny.cfg work/backup/yolov3-tiny_1000.weights -dont_show -ext_output < work/val.txt
+!./darknet detector map work/obj.data work/yolov3-tiny.cfg work/backup/yolov3-tiny_final.weights -dont_show -ext_output < work/val.txt
 ```  
 
 ## 2.モデル変換(tinyを用いる場合)
