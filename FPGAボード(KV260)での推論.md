@@ -96,9 +96,9 @@ make.shの結果、yolov3(１つ上のカレントディレクトリの名前）
 cd /home/x-nics-kuroda/Vitis-AI2.5/adas-edge-eval/logs
 scp root@192.168.1.100:/home/root/Vitis-AI/examples/VART/yolov3/detection_log.txt .
 ```
-次にmAPの計算をします。
+次にmAPの計算をします。モデル変換の時に使用したdocker内で計算します。
 ```bash
-cd /home/x-nics-kuroda/Vitis-AI2.5/adas-edge-eval
+cd /workspace/adas-edge-eval
 python3 eval/eval_log.py logs/detection_log.txt
 ```
 detection_log.txtは名前を自由に変えて、そのファイルを上記コマンドで指定すれば問題ないです。
@@ -158,8 +158,8 @@ detection_log.txtは名前を自由に変えて、そのファイルを上記コ
 
 棒グラフを保存しました: logs/detection_log_map.png
 ```
-
 </details>
+結果の棒グラフはVS codeかMobaXtermを使って開いてください。
 
 ### 精度の指標
 
