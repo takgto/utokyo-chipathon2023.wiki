@@ -93,7 +93,7 @@ make.shの結果、yolov3(１つ上のカレントディレクトリの名前）
   
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)  
 ```bash
-cd /home/x-nics-kuroda/Vitis-AI2.5/adas-edge-eval/logs
+cd /home/x-nics-kuroda/Vitis-AI/adas-edge-eval/logs
 scp root@192.168.1.100:/home/root/Vitis-AI/examples/VART/yolov3/detection_log.txt .
 ```
 次にmAPの計算をします。モデル変換の時に使用したdocker内で計算します。
